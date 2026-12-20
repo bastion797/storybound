@@ -1,0 +1,7 @@
+{
+  "appId": "app.storybound",
+  "appName": "Storybound",
+  "webDir": "web",
+  "server": { "hostname": "bastion797.github.io", "androidScheme": "https" },
+  "android": { "backgroundColor": "#051652" }
+}

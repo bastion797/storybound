@@ -1,0 +1,89 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK licenses
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)/sdkmanager
+          yes | "$SDKM" --licenses > /dev/null || true
+
+      - name: Create and customize the Android project
+        working-directory: native
+        run: |
+          # the APK carries the whole web app, so it works offline from the first launch
+          mkdir -p web
+          (cd .. && git ls-files | grep -vE '^(native/|tools/|\.github/|\.gitignore|\.nojekyll|README.md|CHANGELOG.md)' | xargs -I{} cp --parents {} native/web/)
+          npm install --no-audit --no-fund
+          npx cap add android
+          VN="$(grep -o 'const VERSION = "[^"]*"' ../js/core.js | cut -d'"' -f2) (build ${{ github.run_number }})"
+          node apply-native.js "${{ github.run_number }}" "$VN"
+          npx cap sync android
+
+      - name: Build
+        working-directory: native/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Sign
+        env:
+          KS: ${{ secrets.STORYBOUND_KEYSTORE_B64 }}
+          KP: ${{ secrets.STORYBOUND_KEYSTORE_PASS }}
+        run: |
+          U=native/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if [ -z "$KS" ]; then
+            echo "No signing key secret yet: keeping an unsigned test build only."
+            echo "NOSIGN=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "$KS" | base64 -d > ks.jks
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/zipalign" -p -f 4 "$U" aligned.apk
+          "$ANDROID_HOME/build-tools/$BT/apksigner" sign --ks ks.jks --ks-pass env:KP --ks-key-alias storybound --key-pass env:KP --out Storybound.apk aligned.apk
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify Storybound.apk
+          rm -f ks.jks
+
+      - name: Publish release
+        if: env.NOSIGN != '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: Storybound for Android (build ${{ github.run_number }})
+          make_latest: true
+          files: Storybound.apk
+          body: |
+            Download Storybound.apk on your Android phone and open it to install or update.
+
+      - name: Keep unsigned test build
+        if: env.NOSIGN == '1'
+        uses: actions/upload-artifact@v6
+        with:
+          name: storybound-unsigned
+          path: native/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 7

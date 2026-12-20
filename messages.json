@@ -1,0 +1,635 @@
+{
+ "_readme": [
+  "Every line the Heart and the spirits say lives in this file. Edit freely; the app never hard-codes these words.",
+  "Each list is a pool: the app picks one line at random. Add or remove lines as you like.",
+  "Variables: {name} your name, {spirit} the spirit's name, {creature} its kind, {stage} its stage name,",
+  "{streak} days in a row, {level} your level, {title} your title, {realm} the realm name, {xp} XP just earned,",
+  "{building} the realm's building, {minutes} minutes, {days} days.",
+  "A missing line shows up in the app as [missing: path], so gaps are easy to spot.",
+  "Suggestions are short tasks the Heart offers; each is \"text\". Accepting one adds it as a quest in that realm."
+ ],
+ "mantras": {
+  "morning": "Small steps — present, not perfect.",
+  "main": "I don't quit. I adjust and continue.",
+  "night": "I did enough — missing isn't failure."
+ },
+ "heart": {
+  "greeting": {
+   "morning": [
+    "Good morning, {name}. One small step is enough to start.",
+    "Morning, {name}. The fire's still warm from yesterday."
+   ],
+   "day": [
+    "Hey, {name}. What's one thing worth doing next?",
+    "You're here, {name}. Pick one small thing."
+   ],
+   "evening": [
+    "Evening, {name}. Dinner, a little rest, and the day is done.",
+    "The light's getting low, {name}. Anything left you want to finish?"
+   ],
+   "night": [
+    "It's late, {name}. The best quest now is sleep.",
+    "Lamps are going out, {name}. Rest counts too."
+   ]
+  },
+  "gentle": [
+   "You're here. That counts.",
+   "Low days happen. A glass of water is a real quest today.",
+   "No pressure today, {name}. One tiny thing, or none."
+  ],
+  "noticed": [
+   "{streak} days in a row now. Look at that.",
+   "You've been showing up, {name}. It shows.",
+   "You cooked at home {cooks} times this week. The salamander noticed."
+  ],
+  "levelup": [
+   "Level {level}, {name}. You're now {title}.",
+   "Something shifted — level {level}. {title} suits you."
+  ],
+  "welcome_back": [
+   "Welcome back, {name}. Nothing was lost. Let's start small.",
+   "There you are. Everything waited for you."
+  ],
+  "first_day": [
+   "There are no spirits here yet, {name}. Do what you'd do anyway — the first nest builds itself from it.",
+   "Every spirit here will come because of something you did. Let's start small."
+  ],
+  "no_spirits": [
+   "Your {building} is almost ready. Spirits will come once there's a nest."
+  ],
+  "gentle_header": "Gentle mode: only tiny steps today. Everything else can wait.",
+  "suggest_header": "A few next steps, if you want them",
+  "core_unlocked": [
+   "Your core has woken up, {name}. Look under You."
+  ],
+  "session_nudge": [
+   "You've been here a while, {name}. Something real is waiting — maybe a glass of water or a short walk?",
+   "Good work in here. The rest of your day is out there."
+  ],
+  "fresh_start": "A fresh start today, {name}. Everything pays a little extra.",
+  "season": "This month is the Month of the {creature}. {realm} essence counts double."
+ },
+ "titles": [
+  "Wanderer",
+  "Kindler",
+  "Pathfinder",
+  "Steadfast",
+  "Keeper",
+  "Warden",
+  "Lightbearer",
+  "Elder",
+  "Luminary",
+  "Heartwood"
+ ],
+ "spirits": {
+  "bear": {
+   "default_name": "Bear",
+   "on_log": [
+    "{spirit} grunts happily. Strong work.",
+    "{spirit} stretches. That counted."
+   ],
+   "hatch": [
+    "The egg cracks — a small bear cub tumbles out. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} has grown. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is pacing, ready for anything.",
+    "content": "{spirit} is resting in the sun.",
+    "sleepy": "{spirit} is dozing. One workout wakes it.",
+    "dormant": "{spirit} is hibernating. It's kept everything — just say hi."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "moth": {
+   "default_name": "Moon-moth",
+   "on_log": [
+    "{spirit} glows a little brighter.",
+    "{spirit} flutters close. Rest is a quest too."
+   ],
+   "hatch": [
+    "The egg splits with a soft light — a tiny moon-moth unfolds. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit}'s wings have grown. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is shimmering like moonlight.",
+    "content": "{spirit} is drifting calmly.",
+    "sleepy": "{spirit}'s glow is dim. An early night would help.",
+    "dormant": "{spirit} is folded up, waiting. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "salamander": {
+   "default_name": "Salamander",
+   "on_log": [
+    "{spirit} crackles warmly.",
+    "{spirit} curls up by the stove. Good food."
+   ],
+   "hatch": [
+    "A spark jumps from the egg — a hearth salamander! Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} burns brighter. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is blazing in the hearth.",
+    "content": "{spirit} is a steady little flame.",
+    "sleepy": "{spirit} is embers. A home-cooked meal would stoke it.",
+    "dormant": "{spirit} is a quiet coal. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "owl": {
+   "default_name": "Owl",
+   "on_log": [
+    "{spirit} hoots approvingly.",
+    "{spirit} ruffles its feathers. Learned something?"
+   ],
+   "hatch": [
+    "The egg cracks and two big eyes blink at you. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} looks wiser. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is wide awake, turning pages.",
+    "content": "{spirit} is perched in the window.",
+    "sleepy": "{spirit} has its eyes half shut. One lesson wakes it.",
+    "dormant": "{spirit} is asleep among the books. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "koi": {
+   "default_name": "Koi",
+   "on_log": [
+    "{spirit} flicks its golden tail.",
+    "{spirit} circles the pond. Coins well kept."
+   ],
+   "hatch": [
+    "The egg dissolves into the pond — a golden koi! Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} gleams brighter. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is leaping in the light.",
+    "content": "{spirit} is swimming slow circles.",
+    "sleepy": "{spirit} is drifting near the bottom.",
+    "dormant": "{spirit} is still under the lilies. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "wolves": {
+   "default_name": "Twin wolves",
+   "on_log": [
+    "{spirit} howl together. Someone's glad you reached out.",
+    "{spirit} wag their tails."
+   ],
+   "hatch": [
+    "Two pups wriggle out of one egg. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} have grown. They're now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} are playing in the yard.",
+    "content": "{spirit} are lying side by side.",
+    "sleepy": "{spirit} are curled up. A quick message would wake them.",
+    "dormant": "{spirit} are asleep by the hall door. They kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "kitsune": {
+   "default_name": "Ink kitsune",
+   "on_log": [
+    "{spirit} leaves inky pawprints everywhere.",
+    "{spirit} swishes its brush-tail."
+   ],
+   "hatch": [
+    "A splash of ink becomes a little fox. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} grows another tail. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is painting on every wall.",
+    "content": "{spirit} is doodling quietly.",
+    "sleepy": "{spirit}'s ink is drying. Make something small.",
+    "dormant": "{spirit} is curled on a blank page. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "parrot": {
+   "default_name": "Echo parrot",
+   "on_log": [
+    "{spirit} repeats your last word, proudly.",
+    "¡{spirit} está contento!"
+   ],
+   "hatch": [
+    "The egg chirps before it opens — an echo parrot! Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit} has new feathers. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} won't stop chattering.",
+    "content": "{spirit} is humming to itself.",
+    "sleepy": "{spirit} is quiet. Five minutes of practice would help.",
+    "dormant": "{spirit} has tucked its head in. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "stag": {
+   "default_name": "Mountain stag",
+   "on_log": [
+    "{spirit} lifts its head toward the hills.",
+    "{spirit} stamps happily. Fresh air."
+   ],
+   "hatch": [
+    "A fawn steps out of the egg on wobbly legs. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit}'s antlers have grown. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is running the ridge.",
+    "content": "{spirit} is grazing.",
+    "sleepy": "{spirit} is lying in the shade. A short walk would help.",
+    "dormant": "{spirit} is resting in the stable. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "tortoise": {
+   "default_name": "Clock tortoise",
+   "on_log": [
+    "{spirit} ticks contentedly.",
+    "{spirit} takes one slow, satisfied step."
+   ],
+   "hatch": [
+    "The egg ticks, then opens — a tiny clock tortoise. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit}'s shell has new gears. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit} is ticking right on time.",
+    "content": "{spirit} is plodding along.",
+    "sleepy": "{spirit} has slowed down. One small to-do wakes it.",
+    "dormant": "{spirit} is inside its shell. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  },
+  "heron": {
+   "default_name": "Lantern heron",
+   "on_log": [
+    "{spirit} lifts its lantern a little higher.",
+    "{spirit} stands quietly beside you."
+   ],
+   "hatch": [
+    "A small light rises from the egg — a lantern heron. Meet {spirit}!"
+   ],
+   "evolve": [
+    "{spirit}'s lantern burns steadier. It's now {stage}."
+   ],
+   "mood": {
+    "radiant": "{spirit}'s lantern lights the whole garden.",
+    "content": "{spirit} is standing still in the pond.",
+    "sleepy": "{spirit}'s lantern is low. A quiet minute would help.",
+    "dormant": "{spirit} is resting in the shrine. It's kept everything."
+   },
+   "arrive": [
+    "Called down by the incense, a star-egg has settled in the {building}.",
+    "The incense drifted toward the {building}, and something answered: a star-egg fell from its stars."
+   ]
+  }
+ },
+ "toasts": {
+  "earned": "+{xp} XP",
+  "undo": "Undone. No harm done.",
+  "quest_added": "Quest added."
+ },
+ "night": {
+  "late_banner": "It's past Moonward. Logging still works — then off to bed.",
+  "lock": [
+   "The lamps are out, {name}. Sleep is the quest now.",
+   "Everything you did today counts. The rest can wait for morning."
+  ],
+  "escape_button": "Log one thing",
+  "escape_toast": "Open for {minutes} minutes. Then rest."
+ },
+ "buildings": {
+  "body": "Training yard",
+  "rest": "Bedchamber",
+  "nourish": "Garden kitchen",
+  "mind": "Library",
+  "wealth": "Treasury",
+  "kin": "Hearth hall",
+  "craft": "Studio",
+  "voices": "Speaking tower",
+  "wander": "Stables",
+  "order": "Clocktower",
+  "inner": "Shrine garden"
+ },
+ "setup": {
+  "intro": "Welcome, {name}. This clearing is empty for now. Spirits come to places that are cared for.",
+  "realms_prompt": "Which parts of life do you want here? You can change this later."
+ },
+ "nest": {
+  "ready": [
+   "The {building} could be rebuilt now."
+  ],
+  "built": [
+   "The {building} stands again. Its scent joins the incense.",
+   "You rebuilt the {building}. Something out there noticed."
+  ]
+ },
+ "incense": {
+  "filling": "The incense fills as you act.",
+  "waiting_nest": "The incense is full. Build a nest so a spirit has somewhere to come.",
+  "waiting_egg": "An egg is still warming, so the incense rests.",
+  "all_found": "Every open nest has its guardian. The incense will call minor spirits later."
+ },
+ "locked": {
+  "teaser": "The {tool} unlocks after {days} more days of doing things.",
+  "skip": "Skip ahead"
+ },
+ "intro": {
+  "welcome": "Hello, {name}. I'm the Heart — the small fire at the center of this place. I'll grow as your life grows. Can I ask you a few things first?",
+  "begin": "Let's begin",
+  "energy_q": "First, how's your energy right now?",
+  "realms_q": "Which parts of life do you want here? Unchosen ones stay out of sight.",
+  "baseline_q": "For each one: how is it going, and how much do you want it to change?",
+  "bigfive_lead": "Now a few statements about you. There are no wrong answers.",
+  "chrono_lead": "Last one, about your natural rhythm.",
+  "focus_lead": "Here's where I'd put our attention first. Up to three — swap any you like.",
+  "focus_note": "Focus realms get plans and suggestions. The others are still there whenever you log something.",
+  "done": "Thank you, {name}. Small steps — we start today.",
+  "done_button": "Light the fire"
+ },
+ "energy": {
+  "prompt": "How's your energy today?",
+  "reply": {
+   "low": [
+    "Thanks for telling me. Today we keep it tiny.",
+    "Low days count too. Let's go gentle."
+   ],
+   "okay": [
+    "Okay is a good place to start from.",
+    "Got it. A few small steps, then."
+   ],
+   "good": [
+    "Good energy — let's use a little of it well.",
+    "Nice. Want to try something that matters?"
+   ]
+  }
+ },
+ "suggestions": {
+  "tiny": [
+   "Drink a glass of water",
+   "Step outside for two minutes",
+   "Stretch for one minute",
+   "Make your bed",
+   "Send someone a kind text",
+   "Eat something simple",
+   "Open a window and breathe"
+  ],
+  "body": [
+   "Take a 10-minute walk",
+   "Do a short workout",
+   "Stretch for 10 minutes"
+  ],
+  "rest": [
+   "Start winding down 30 minutes earlier",
+   "Put your phone in another room tonight",
+   "Take a 20-minute rest"
+  ],
+  "nourish": [
+   "Cook one simple meal at home",
+   "Plan tomorrow's dinner",
+   "Prep a healthy snack"
+  ],
+  "mind": [
+   "Do one Codex lesson",
+   "Read for 15 minutes",
+   "Review your flashcards"
+  ],
+  "wealth": [
+   "Have a no-spend day",
+   "Check your budget for 5 minutes",
+   "Move a little into savings"
+  ],
+  "kin": [
+   "Call someone you miss",
+   "Message a friend you haven't talked to",
+   "Make plans with someone"
+  ],
+  "craft": [
+   "Draw for 15 minutes",
+   "Play guitar for 15 minutes",
+   "Work on your D&D prep"
+  ],
+  "voices": [
+   "15 minutes of Spanish practice",
+   "Learn 5 new words",
+   "Think in Spanish on your walk"
+  ],
+  "wander": [
+   "Go somewhere green",
+   "Try a new route on your walk",
+   "Plan a small outing"
+  ],
+  "order": [
+   "Clear five things off your list",
+   "Tidy one small spot",
+   "Journal for 10 minutes"
+  ],
+  "inner": [
+   "Write three good things",
+   "One minute of slow breathing",
+   "Sit quietly for five minutes"
+  ]
+ },
+ "core": {
+  "locked": "Your core wakes when your first guardian arrives.",
+  "aura_quiet": "Your aura is quiet right now. It brightens with whatever you do next.",
+  "aura": "Your aura carries the scent of {scent} lately."
+ },
+ "chest": {
+  "open": [
+   "The lid creaks open…"
+  ],
+  "gold": "{gold} gold inside.",
+  "decor": "A {item} for your Sanctuary.",
+  "lore": "A torn page of lore: \"{lore}\"",
+  "look": "Something to wear: {item}."
+ },
+ "feat": {
+  "earned": "Feat earned: {feat}!",
+  "rare": "A rare feat: {feat}."
+ },
+ "shadow": {
+  "fed": [
+   "The {shadow} grows a little. That's all — it can always be pushed back.",
+   "The {shadow} stirs. Tomorrow's a new day."
+  ],
+  "pushed": [
+   "One good day — the {shadow} shrinks back.",
+   "The {shadow} retreats into the mist."
+  ],
+  "ready": "The {shadow} has been quiet for 30 days. You can face it in a purification trial.",
+  "tamed": "The {shadow} is tamed. It becomes your {tamed}: {allowance}.",
+  "wild": "The {tamed} has turned wild again after three hard weeks. No harm done — the trial can be won again."
+ },
+ "boss": {
+  "won": [
+   "You beat {boss} this week! Loot's in the chest.",
+   "{boss} falls. Your week did that."
+  ],
+  "lost": [
+   "{boss} got away this time. It'll be back next week — so will you.",
+   "Not this week. You still did {xp} XP of real things."
+  ],
+  "plan": "Plan next week: pick up to three quests to start Monday strong."
+ },
+ "reflection": {
+  "intro": "Here's what you did this week, {name}:",
+  "outro": [
+   "You did more than it felt like.",
+   "Every one of these was real."
+  ]
+ },
+ "checkin": {
+  "q1": "Is this still fun?",
+  "q2": "Is it helping?",
+  "q3": "Anything feeling like pressure? You can turn it off."
+ },
+ "encounter": {
+  "appears": "A {spirit} is riding on \"{quest}\". Finish it to catch it.",
+  "caught": "Caught: {spirit}! It's waiting in the Bestiary.",
+  "moment": "A {spirit} appeared! It's in the Bestiary now."
+ },
+ "challenge": {
+  "q1": "What keeps getting in your way?",
+  "q2": "What would be different if you beat it?",
+  "q3": "When does it show up most?",
+  "intro": "Tell me about something you'd like to work on, in your own words. As much or as little as you like. I'll turn it into a beast we can face together — you approve everything first.",
+  "care": "This isn't a diagnosis or a test. You can pause, edit or remove it any time, and it stays private.",
+  "support": "It sounds like things are really heavy right now. You deserve real support too: talking to a therapist or someone you trust can help, and in the US you can call or text 988 any time. The game will be here whenever you want it."
+ },
+ "capture": {
+  "placeholder": "Type or say anything…",
+  "saved": "Captured. Sort it whenever you like."
+ },
+ "breakthrough": {
+  "ready": "You feel something shift, {name}. A breakthrough is within reach.",
+  "done": "Breakthrough! You are now {rank}."
+ },
+ "bond": {
+  "mark": "{spirit}'s mark appears on you: {mark}."
+ },
+ "lock": {
+  "window_done": "Moonward done. The app will sleep until morning."
+ },
+ "practice": {
+  "suggest": "The {spirit} suggests: {practice}.",
+  "done": "Practice done. The {spirit} glows."
+ },
+ "marks": {
+  "bear": "a broader build",
+  "moth": "calm, bright eyes",
+  "salamander": "a warm, healthy color",
+  "owl": "scholar's spectacles",
+  "koi": "a glint of gold",
+  "wolves": "a wolf-fur collar",
+  "kitsune": "ink-stained fingers",
+  "parrot": "a feather behind your ear",
+  "stag": "travel-worn boots",
+  "tortoise": "a steady brass aura",
+  "heron": "a lantern-light glow"
+ },
+ "day": {
+  "_note": "The adventure day: board, trail, campfire. {xp}, {n}, {journey}, {dest}, {spirit}, {realm}, {day} are filled in.",
+  "spark": [
+   "Spark: +{xp} XP. The rest waits at the campfire.",
+   "+{xp} XP spark. Your full reward is saved for tonight."
+  ],
+  "board_morning": [
+   "The board has fresh notices. Pick what you'll carry today.",
+   "Morning. Choose your road — one small step is enough.",
+   "New day, new notices. What's worth the walk?"
+  ],
+  "board_pick_hint": "Pick about {n} for this road. More is fine; fewer is fine too.",
+  "set_out": [
+   "Off you go. Live your day — the fire will be here tonight.",
+   "The road is yours. Come back and tell the fire how it went."
+  ],
+  "trail": [
+   "You're out on the trail. Close the app and go live; tick things here only if it helps.",
+   "Out on the road. Nothing here needs you right now."
+  ],
+  "quiet_on": "Quiet mode is on: long stretches away from the app add bonus essence tonight. Opening the app never costs you anything.",
+  "quiet_off": "Quiet mode is off. Turn it on if you'd like a nudge toward less screen time.",
+  "fire_open": [
+   "The fire is lit. Come tell it about your day.",
+   "Evening. The fire's warm and your rewards are waiting."
+  ],
+  "fire_header": [
+   "Tell the fire about your day",
+   "Back at camp"
+  ],
+  "log_prompt": "What happened out there today? One line is enough.",
+  "log_saved": "Written in your adventure log.",
+  "carried": "carried from yesterday",
+  "nothing_pending": "Nothing waiting at the fire yet. Tick off what you did, then gather.",
+  "banked": "Rewards from {day} still wait at the fire.",
+  "gathered_title": "By the fire",
+  "gathered": [
+   "The fire crackles. Your day's rewards gather around you.",
+   "You sit by the fire and the day's rewards come home."
+  ],
+  "spirit_came": "{spirit} crept up to the edge of the firelight.",
+  "journey_done": "You reached {dest}! The {journey} journey is complete.",
+  "journey_added": "A new road is drawn on the map: {journey}.",
+  "step_added": "Added to today's board: {step}",
+  "descend_title": "A guardian comes down",
+  "descend": [
+   "A star falls from the {creature} constellation and lands softly in your {building}. It's a star-egg."
+  ],
+  "transcend_ask": "Transcend with {spirit}? You go up to its star-realm. It returns to the stars as a Star-Elder and comes down again as a star-egg with a prestige star. Your {realm} essence and stats stay.",
+  "transcend_done": "You stood among the stars with {spirit}. It will come down again, brighter.",
+  "camp_next": "{left} more essence across all realms grows your camp into: {next}."
+ }
+}

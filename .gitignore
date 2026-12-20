@@ -1,0 +1,7 @@
+native/node_modules/
+native/android/
+native/web/
+__pycache__/
+# signing keys never go in the repo
+*.jks
+*.keystore

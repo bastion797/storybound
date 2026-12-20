@@ -1,0 +1,2370 @@
+{
+ "_readme": [
+  "Game content for Storybound: everything here is data, so you can rename, rebalance or rewrite without touching code.",
+  "Numbers (xp, costs, thresholds) are first-draft balance. Asset names are what your art files should be called.",
+  "Spoken lines live in messages.json; quiz questions in quiz.json; science sources in research.json."
+ ],
+ "realms": {
+  "body": {
+   "name": "Body",
+   "creature": "bear",
+   "scent": "Iron",
+   "stat": "STR",
+   "color": "#c4563f",
+   "building": "Training yard",
+   "tool": "workouts"
+  },
+  "rest": {
+   "name": "Rest",
+   "creature": "moth",
+   "scent": "Moonlight",
+   "stat": "VIT",
+   "color": "#6f8fd8",
+   "building": "Bedchamber",
+   "tool": "sleep"
+  },
+  "nourish": {
+   "name": "Nourish",
+   "creature": "salamander",
+   "scent": "Hearth",
+   "stat": "CON",
+   "color": "#e0873a",
+   "building": "Garden kitchen",
+   "tool": "kitchen"
+  },
+  "mind": {
+   "name": "Mind",
+   "creature": "owl",
+   "scent": "Old paper",
+   "stat": "INT",
+   "color": "#8a6fb3",
+   "building": "Library",
+   "tool": "library"
+  },
+  "wealth": {
+   "name": "Wealth",
+   "creature": "koi",
+   "scent": "Gold",
+   "stat": "PRS",
+   "color": "#d4a94f",
+   "building": "Treasury",
+   "tool": "treasury"
+  },
+  "kin": {
+   "name": "Kin",
+   "creature": "wolves",
+   "scent": "Pine",
+   "stat": "CHA",
+   "color": "#4f9a6a",
+   "building": "Hearth hall",
+   "tool": "people"
+  },
+  "craft": {
+   "name": "Craft",
+   "creature": "kitsune",
+   "scent": "Ink",
+   "stat": "DEX",
+   "color": "#d16aa8",
+   "building": "Studio",
+   "tool": "studio"
+  },
+  "voices": {
+   "name": "Voices",
+   "creature": "parrot",
+   "scent": "Spice",
+   "stat": "LNG",
+   "color": "#3fb3c4",
+   "building": "Speaking tower",
+   "tool": "voices"
+  },
+  "wander": {
+   "name": "Wander",
+   "creature": "stag",
+   "scent": "Rain",
+   "stat": "SPI",
+   "color": "#8fbf5a",
+   "building": "Stables",
+   "tool": "outings"
+  },
+  "order": {
+   "name": "Order",
+   "creature": "tortoise",
+   "scent": "Brass",
+   "stat": "FOC",
+   "color": "#a0a7b0",
+   "building": "Clocktower",
+   "tool": "habits"
+  },
+  "inner": {
+   "name": "Inner",
+   "creature": "heron",
+   "scent": "Lotus",
+   "stat": "WIS",
+   "color": "#c9b6f0",
+   "building": "Shrine garden",
+   "tool": "practices"
+  }
+ },
+ "tools": [
+  {
+   "id": "capture",
+   "name": "Capture inbox",
+   "where": "Campfire",
+   "days": 0,
+   "blurb": "One place to put anything; sort it later."
+  },
+  {
+   "id": "habits",
+   "name": "Rituals & calendar",
+   "where": "Clocktower",
+   "days": 3,
+   "blurb": "Your routine, cues and a streak calendar."
+  },
+  {
+   "id": "focus",
+   "name": "Focus room",
+   "where": "Observatory",
+   "days": 6,
+   "blurb": "Pomodoro timer, ambient sound, calm or black screen."
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "where": "Library",
+   "days": 9,
+   "blurb": "The Codex: AI courses, trials, flashcards, reading list, and the Research Library."
+  },
+  {
+   "id": "kitchen",
+   "name": "Garden kitchen",
+   "where": "Garden kitchen",
+   "days": 12,
+   "blurb": "Groceries, meal ideas, home-cooked counter."
+  },
+  {
+   "id": "workouts",
+   "name": "Workout log",
+   "where": "Training yard",
+   "days": 15,
+   "blurb": "Exercises, sets, weights and personal records."
+  },
+  {
+   "id": "people",
+   "name": "People",
+   "where": "Hearth hall",
+   "days": 18,
+   "blurb": "Who to reach out to, birthdays, last time you talked."
+  },
+  {
+   "id": "treasury",
+   "name": "Treasury",
+   "where": "Treasury",
+   "days": 21,
+   "blurb": "Budget, savings goals, no-spend days, your reward shop."
+  },
+  {
+   "id": "studio",
+   "name": "Idea boards",
+   "where": "Studio",
+   "days": 24,
+   "blurb": "Pin notes and images for art, D&D or projects."
+  },
+  {
+   "id": "campaigns",
+   "name": "Campaigns",
+   "where": "Map room",
+   "days": 27,
+   "blurb": "Big plans as bosses with milestones and WOOP plans."
+  },
+  {
+   "id": "watchtower",
+   "name": "Watchtower",
+   "where": "Watchtower",
+   "days": 30,
+   "blurb": "Screen time and your shadow creatures."
+  },
+  {
+   "id": "practices",
+   "name": "Shrine garden",
+   "where": "Shrine garden",
+   "days": 33,
+   "blurb": "Research-backed practices with 'Why this works' cards."
+  },
+  {
+   "id": "chronicle",
+   "name": "Chronicle",
+   "where": "Campfire",
+   "days": 4,
+   "blurb": "Journal, weekly reflection, monthly check-in, your year."
+  },
+  {
+   "id": "sleep",
+   "name": "Sleep log",
+   "where": "Bedchamber",
+   "days": 36,
+   "blurb": "Bedtime, wake time and your rhythm."
+  },
+  {
+   "id": "voices",
+   "name": "Language practice",
+   "where": "Speaking tower",
+   "days": 39,
+   "blurb": "Practice minutes and a phrasebook."
+  },
+  {
+   "id": "outings",
+   "name": "Outings",
+   "where": "Stables",
+   "days": 42,
+   "blurb": "Nature, museums, concerts and trips."
+  },
+  {
+   "id": "challenges",
+   "name": "Personal challenges",
+   "where": "Heart",
+   "days": 10,
+   "blurb": "Turn what gets in your way into a beast you fight with real actions."
+  },
+  {
+   "id": "bestiary",
+   "name": "Bestiary",
+   "where": "Bestiary hub",
+   "days": 0,
+   "blurb": "Minor spirits you've caught, and the silhouettes still out there."
+  },
+  {
+   "id": "skills",
+   "name": "Meridians",
+   "where": "Observatory",
+   "days": 0,
+   "blurb": "Your skill tree, drawn as channels: spend star shards on powers."
+  },
+  {
+   "id": "shop",
+   "name": "Shop & wardrobe",
+   "where": "Market stall",
+   "days": 0,
+   "blurb": "Decor, outfits and opening chests."
+  }
+ ],
+ "windows": [
+  {
+   "id": "dawn",
+   "name": "Dawn Rite",
+   "start": "06:30",
+   "end": "07:30",
+   "rituals": [
+    "wake"
+   ],
+   "realms": [],
+   "spirit": "moth",
+   "line": "The sky's going pale. Up you get — and pick today's top three."
+  },
+  {
+   "id": "midday",
+   "name": "Midday Wander",
+   "start": "12:00",
+   "end": "14:00",
+   "rituals": [
+    "walk"
+   ],
+   "realms": [
+    "wander"
+   ],
+   "spirit": "stag",
+   "line": "Fresh air's waiting. A short walk?"
+  },
+  {
+   "id": "forge",
+   "name": "Forge Hour",
+   "start": "15:00",
+   "end": "17:00",
+   "rituals": [
+    "gym"
+   ],
+   "realms": [],
+   "spirit": "bear",
+   "line": "Work's done. The yard's open — gym time."
+  },
+  {
+   "id": "hearth",
+   "name": "Hearth Hour",
+   "start": "18:00",
+   "end": "20:00",
+   "rituals": [
+    "cook"
+   ],
+   "realms": [],
+   "spirit": "salamander",
+   "line": "The stove's warm. What are we cooking?"
+  },
+  {
+   "id": "scholar",
+   "name": "Scholar's Lamp",
+   "start": "20:00",
+   "end": "21:30",
+   "rituals": [],
+   "realms": [
+    "mind",
+    "voices"
+   ],
+   "spirit": "owl",
+   "line": "One lesson, or fifteen minutes of Spanish?"
+  },
+  {
+   "id": "moonward",
+   "name": "Moonward",
+   "start": "21:45",
+   "end": "22:15",
+   "rituals": [
+    "screens",
+    "journal"
+   ],
+   "realms": [],
+   "spirit": "moth",
+   "line": "The lamps are going out. Time to start winding down."
+  }
+ ],
+ "rituals": [
+  {
+   "id": "wake",
+   "label": "Up by 7 AM",
+   "cue": "When my alarm rings, I get up and open the curtains.",
+   "realm": "rest",
+   "xp": 25,
+   "time": "07:00"
+  },
+  {
+   "id": "walk",
+   "label": "Workday walk",
+   "cue": "After lunch, I walk for 15 minutes.",
+   "realm": "body",
+   "xp": 15,
+   "time": "12:30"
+  },
+  {
+   "id": "gym",
+   "label": "Gym after work",
+   "cue": "After work, I go to the workplace gym.",
+   "realm": "body",
+   "xp": 40,
+   "time": "15:30"
+  },
+  {
+   "id": "cook",
+   "label": "Cook dinner at home",
+   "cue": "When I get home, I start dinner before opening my phone.",
+   "realm": "nourish",
+   "xp": 20,
+   "time": "18:30"
+  },
+  {
+   "id": "screens",
+   "label": "Screens off by 10 PM",
+   "cue": "At 10 PM, I put my phone on the charger outside the bedroom.",
+   "realm": "rest",
+   "xp": 25,
+   "time": "22:00"
+  },
+  {
+   "id": "journal",
+   "label": "Journal 10 minutes",
+   "cue": "After screens off, I journal for 10 minutes.",
+   "realm": "order",
+   "xp": 15,
+   "time": "22:05"
+  }
+ ],
+ "economy": {
+  "questSizes": {
+   "tiny": 5,
+   "small": 10,
+   "medium": 20,
+   "big": 40
+  },
+  "windowMult": 1.5,
+  "windowChestChance": 0.1,
+  "streakPerDay": 0.05,
+  "streakCap": 0.5,
+  "diminishing": [
+   1,
+   1,
+   0.7,
+   0.5,
+   0.3
+  ],
+  "goldShare": 0.5,
+  "wealthGoldBonus": 0.5,
+  "freshStartBonus": 0.25,
+  "seasonEssenceMult": 2,
+  "verifiedBonus": 0.1
+ },
+ "nests": {
+  "first": 30,
+  "later": 150
+ },
+ "incense": {
+  "first": 40,
+  "later": 150,
+  "scentDays": 7,
+  "pityShare": 0.3,
+  "pityMisses": 2
+ },
+ "eggHeadStart": 10,
+ "stages": [
+  {
+   "n": 1,
+   "name": "Star-egg",
+   "at": 0
+  },
+  {
+   "n": 2,
+   "name": "Hatchling",
+   "at": 100
+  },
+  {
+   "n": 3,
+   "name": "Young",
+   "at": 400
+  },
+  {
+   "n": 4,
+   "name": "Grown",
+   "at": 1200
+  },
+  {
+   "n": 5,
+   "name": "Legendary",
+   "at": 3000
+  }
+ ],
+ "buildingTiers": [
+  {
+   "tier": 1,
+   "name": "Rebuilt",
+   "essence": 0,
+   "gold": 0
+  },
+  {
+   "tier": 2,
+   "name": "Furnished",
+   "essence": 300,
+   "gold": 150
+  },
+  {
+   "tier": 3,
+   "name": "Grand",
+   "essence": 900,
+   "gold": 500
+  },
+  {
+   "tier": 4,
+   "name": "Majestic",
+   "essence": 2000,
+   "gold": 1200
+  },
+  {
+   "tier": 5,
+   "name": "Legendary",
+   "essence": 4000,
+   "gold": 2500
+  }
+ ],
+ "scenery": [
+  "Garden",
+  "Pond",
+  "Lookout"
+ ],
+ "forms": {
+  "bear": [
+   [
+    "Iron Bear",
+    "armored, from heavy lifting"
+   ],
+   [
+    "Wind Bear",
+    "lean and fast, from cardio"
+   ],
+   [
+    "Elder Bear",
+    "rune-marked, from a balanced mix"
+   ]
+  ],
+  "moth": [
+   [
+    "Lantern Moth",
+    "glows brightest after early nights"
+   ],
+   [
+    "Dream Moth",
+    "patterned like a night sky"
+   ],
+   [
+    "Dawn Moth",
+    "gold-dusted, a morning flier"
+   ]
+  ],
+  "salamander": [
+   [
+    "Ember Salamander",
+    "a steady home cook"
+   ],
+   [
+    "Spice Salamander",
+    "loves trying new recipes"
+   ],
+   [
+    "Garden Salamander",
+    "green-scaled, fresh food"
+   ]
+  ],
+  "owl": [
+   [
+    "Lore Owl",
+    "from lessons"
+   ],
+   [
+    "Memory Owl",
+    "from flashcard reviews"
+   ],
+   [
+    "Night Owl",
+    "from reading"
+   ]
+  ],
+  "koi": [
+   [
+    "Gold Koi",
+    "from saving"
+   ],
+   [
+    "Dragon Koi",
+    "from investing; becomes a dragon at stage 5"
+   ],
+   [
+    "Moon Koi",
+    "from no-spend days"
+   ]
+  ],
+  "wolves": [
+   [
+    "Hearth Wolves",
+    "close family"
+   ],
+   [
+    "Pack Wolves",
+    "a wide circle of friends"
+   ],
+   [
+    "Bridge Wolves",
+    "reconnecting with old friends"
+   ]
+  ],
+  "kitsune": [
+   [
+    "Ink Kitsune",
+    "drawing"
+   ],
+   [
+    "Chord Kitsune",
+    "music"
+   ],
+   [
+    "Tale Kitsune",
+    "stories and D&D"
+   ]
+  ],
+  "parrot": [
+   [
+    "Echo Parrot",
+    "speaking practice"
+   ],
+   [
+    "Scribe Parrot",
+    "reading and writing"
+   ],
+   [
+    "Wayfarer Parrot",
+    "learning while traveling"
+   ]
+  ],
+  "stag": [
+   [
+    "Mountain Stag",
+    "hikes and nature"
+   ],
+   [
+    "Gallery Stag",
+    "museums and shows"
+   ],
+   [
+    "Roaming Stag",
+    "trips"
+   ]
+  ],
+  "tortoise": [
+   [
+    "Clock Tortoise",
+    "routines"
+   ],
+   [
+    "Ledger Tortoise",
+    "to-do lists"
+   ],
+   [
+    "Quill Tortoise",
+    "journaling"
+   ]
+  ],
+  "heron": [
+   [
+    "Lantern Heron",
+    "gratitude"
+   ],
+   [
+    "Still Heron",
+    "meditation"
+   ],
+   [
+    "Mirror Heron",
+    "reflection and reframing"
+   ]
+  ]
+ },
+ "powers": [
+  {
+   "id": "rest1",
+   "realm": "rest",
+   "ring": 1,
+   "name": "Early Riser",
+   "desc": "+25% XP on everything logged before 9 AM.",
+   "fx": {
+    "type": "beforeHour",
+    "hour": 9,
+    "mult": 1.25
+   }
+  },
+  {
+   "id": "rest2",
+   "realm": "rest",
+   "ring": 2,
+   "name": "Soft Landing",
+   "desc": "Rest actions pay +50% gold.",
+   "fx": {
+    "type": "realmGold",
+    "realm": "rest",
+    "mult": 1.5
+   }
+  },
+  {
+   "id": "rest3",
+   "realm": "rest",
+   "ring": 3,
+   "name": "Moonward",
+   "desc": "Screens off on time 5 nights in a row doubles Rest essence for a week.",
+   "fx": {
+    "type": "moonward"
+   }
+  },
+  {
+   "id": "body1",
+   "realm": "body",
+   "ring": 1,
+   "name": "Warm Muscles",
+   "desc": "+15% Body XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "body",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "body2",
+   "realm": "body",
+   "ring": 2,
+   "name": "Second Wind",
+   "desc": "A Body action after 2+ quiet Body days pays +50%.",
+   "fx": {
+    "type": "secondWind",
+    "realm": "body",
+    "mult": 1.5
+   }
+  },
+  {
+   "id": "body3",
+   "realm": "body",
+   "ring": 3,
+   "name": "Iron Will",
+   "desc": "Once a week, one missed day doesn't break your streak.",
+   "fx": {
+    "type": "streakShield"
+   }
+  },
+  {
+   "id": "nourish1",
+   "realm": "nourish",
+   "ring": 1,
+   "name": "Full Pantry",
+   "desc": "+15% Nourish XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "nourish",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "nourish2",
+   "realm": "nourish",
+   "ring": 2,
+   "name": "Hearthkeeper",
+   "desc": "Cooking also pays 30% as Wealth essence (money saved).",
+   "fx": {
+    "type": "splash",
+    "from": "nourish",
+    "to": "wealth",
+    "share": 0.3
+   }
+  },
+  {
+   "id": "nourish3",
+   "realm": "nourish",
+   "ring": 3,
+   "name": "Feast Day",
+   "desc": "Your 3rd Nourish action of a day drops a chest.",
+   "fx": {
+    "type": "nthChest",
+    "realm": "nourish",
+    "n": 3
+   }
+  },
+  {
+   "id": "mind1",
+   "realm": "mind",
+   "ring": 1,
+   "name": "Quick Study",
+   "desc": "+15% Mind XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "mind",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "mind2",
+   "realm": "mind",
+   "ring": 2,
+   "name": "Compound Interest",
+   "desc": "Flashcard reviews pay +1 XP per day of streak, up to +10.",
+   "fx": {
+    "type": "compound"
+   }
+  },
+  {
+   "id": "mind3",
+   "realm": "mind",
+   "ring": 3,
+   "name": "Scholar's Focus",
+   "desc": "Focus-room sessions pay double essence.",
+   "fx": {
+    "type": "kindEssence",
+    "kind": "focus",
+    "mult": 2
+   }
+  },
+  {
+   "id": "wealth1",
+   "realm": "wealth",
+   "ring": 1,
+   "name": "Pocket Change",
+   "desc": "+20% gold from everything.",
+   "fx": {
+    "type": "goldMult",
+    "mult": 1.2
+   }
+  },
+  {
+   "id": "wealth2",
+   "realm": "wealth",
+   "ring": 2,
+   "name": "Merchant's Eye",
+   "desc": "Shop prices −15%.",
+   "fx": {
+    "type": "shopDiscount",
+    "pct": 0.15
+   }
+  },
+  {
+   "id": "wealth3",
+   "realm": "wealth",
+   "ring": 3,
+   "name": "Golden Touch",
+   "desc": "Each no-spend day adds 50 gold to a chest you open on Sunday.",
+   "fx": {
+    "type": "goldenTouch",
+    "gold": 50
+   }
+  },
+  {
+   "id": "kin1",
+   "realm": "kin",
+   "ring": 1,
+   "name": "Warm Welcome",
+   "desc": "+15% Kin XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "kin",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "kin2",
+   "realm": "kin",
+   "ring": 2,
+   "name": "Bonds",
+   "desc": "Time with someone also wakes your sleepiest spirit.",
+   "fx": {
+    "type": "bonds"
+   }
+  },
+  {
+   "id": "kin3",
+   "realm": "kin",
+   "ring": 3,
+   "name": "Open Door",
+   "desc": "Visitors leave a small gift: +30 gold per Kin action.",
+   "fx": {
+    "type": "realmFlatGold",
+    "realm": "kin",
+    "gold": 30
+   }
+  },
+  {
+   "id": "craft1",
+   "realm": "craft",
+   "ring": 1,
+   "name": "Steady Hand",
+   "desc": "+15% Craft XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "craft",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "craft2",
+   "realm": "craft",
+   "ring": 2,
+   "name": "Muse",
+   "desc": "1 in 5 creative sessions drops a rare studio item.",
+   "fx": {
+    "type": "muse",
+    "chance": 0.2
+   }
+  },
+  {
+   "id": "craft3",
+   "realm": "craft",
+   "ring": 3,
+   "name": "Masterwork",
+   "desc": "Creative sessions over 30 minutes pay double XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "craft",
+    "mult": 1.5
+   }
+  },
+  {
+   "id": "voices1",
+   "realm": "voices",
+   "ring": 1,
+   "name": "Tongue Twister",
+   "desc": "+15% Voices XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "voices",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "voices2",
+   "realm": "voices",
+   "ring": 2,
+   "name": "Echo",
+   "desc": "Voices practice also pays 30% Mind essence.",
+   "fx": {
+    "type": "splash",
+    "from": "voices",
+    "to": "mind",
+    "share": 0.3
+   }
+  },
+  {
+   "id": "voices3",
+   "realm": "voices",
+   "ring": 3,
+   "name": "Native Ear",
+   "desc": "Voices actions during Scholar's Lamp pay triple instead of 1.5×.",
+   "fx": {
+    "type": "windowRealm",
+    "realm": "voices",
+    "mult": 3
+   }
+  },
+  {
+   "id": "wander1",
+   "realm": "wander",
+   "ring": 1,
+   "name": "Fresh Air",
+   "desc": "+15% Wander XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "wander",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "wander2",
+   "realm": "wander",
+   "ring": 2,
+   "name": "Trailblazer",
+   "desc": "Outings also pay 30% Body essence.",
+   "fx": {
+    "type": "splash",
+    "from": "wander",
+    "to": "body",
+    "share": 0.3
+   }
+  },
+  {
+   "id": "wander3",
+   "realm": "wander",
+   "ring": 3,
+   "name": "Far Horizons",
+   "desc": "Weekend actions pay +30% XP.",
+   "fx": {
+    "type": "weekend",
+    "mult": 1.3
+   }
+  },
+  {
+   "id": "order1",
+   "realm": "order",
+   "ring": 1,
+   "name": "Tidy Mind",
+   "desc": "+15% Order XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "order",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "order2",
+   "realm": "order",
+   "ring": 2,
+   "name": "Momentum",
+   "desc": "Every 3rd quest finished in a day pays double.",
+   "fx": {
+    "type": "momentum"
+   }
+  },
+  {
+   "id": "order3",
+   "realm": "order",
+   "ring": 3,
+   "name": "Clean Slate",
+   "desc": "On Mondays and the 1st of the month, every sleepy spirit counts as content.",
+   "fx": {
+    "type": "cleanSlate"
+   }
+  },
+  {
+   "id": "inner1",
+   "realm": "inner",
+   "ring": 1,
+   "name": "Stillness",
+   "desc": "+15% Inner XP.",
+   "fx": {
+    "type": "realmXp",
+    "realm": "inner",
+    "mult": 1.15
+   }
+  },
+  {
+   "id": "inner2",
+   "realm": "inner",
+   "ring": 2,
+   "name": "Gentle Strength",
+   "desc": "On low-energy days, everything pays +30%.",
+   "fx": {
+    "type": "lowEnergy",
+    "mult": 1.3
+   }
+  },
+  {
+   "id": "inner3",
+   "realm": "inner",
+   "ring": 3,
+   "name": "Clear Water",
+   "desc": "A good day pushes each shadow back two levels instead of one.",
+   "fx": {
+    "type": "shadowPush",
+    "levels": 2
+   }
+  }
+ ],
+ "ringCosts": {
+  "1": 1,
+  "2": 2,
+  "3": 4
+ },
+ "ringStage": {
+  "1": 2,
+  "2": 3,
+  "3": 4
+ },
+ "synergies": [
+  {
+   "id": "ironSleep",
+   "a": "body",
+   "b": "rest",
+   "name": "Iron Sleep",
+   "desc": "Body actions pay +20% on days you were up by 7.",
+   "fx": {
+    "type": "synergy",
+    "realm": "body",
+    "ifRitual": "wake",
+    "mult": 1.2
+   }
+  },
+  {
+   "id": "forgeFuel",
+   "a": "nourish",
+   "b": "body",
+   "name": "Forge Fuel",
+   "desc": "Body actions pay +20% on days you cooked.",
+   "fx": {
+    "type": "synergy",
+    "realm": "body",
+    "ifRitual": "cook",
+    "mult": 1.2
+   }
+  },
+  {
+   "id": "silverTongue",
+   "a": "mind",
+   "b": "voices",
+   "name": "Silver Tongue",
+   "desc": "Voices actions pay +20% on days you studied.",
+   "fx": {
+    "type": "synergy",
+    "realm": "voices",
+    "ifRealm": "mind",
+    "mult": 1.2
+   }
+  },
+  {
+   "id": "quietHearth",
+   "a": "inner",
+   "b": "kin",
+   "name": "Quiet Hearth",
+   "desc": "Kin actions pay +20% on days you did a practice.",
+   "fx": {
+    "type": "synergy",
+    "realm": "kin",
+    "ifKind": "practice",
+    "mult": 1.2
+   }
+  }
+ ],
+ "ranks": [
+  {
+   "n": 0,
+   "name": "Mortal",
+   "realms": 0,
+   "essence": 0,
+   "trial": false
+  },
+  {
+   "n": 1,
+   "name": "Awakened",
+   "realms": 3,
+   "essence": 100,
+   "trial": false
+  },
+  {
+   "n": 2,
+   "name": "Tempered",
+   "realms": 4,
+   "essence": 400,
+   "trial": true
+  },
+  {
+   "n": 3,
+   "name": "Ascendant",
+   "realms": 5,
+   "essence": 1000,
+   "trial": true
+  },
+  {
+   "n": 4,
+   "name": "Radiant",
+   "realms": 6,
+   "essence": 2500,
+   "trial": true
+  },
+  {
+   "n": 5,
+   "name": "Transcendent",
+   "realms": 7,
+   "essence": 5000,
+   "trial": true
+  }
+ ],
+ "breakthroughTrial": "A week where each of your focus realms gets at least 3 actions.",
+ "feats": [
+  {
+   "id": "firstLight",
+   "name": "First Light",
+   "desc": "Up by 7 AM, 7 days in a row.",
+   "reward": {
+    "shards": 1,
+    "title": "of the Dawn",
+    "decor": "dawnBanner"
+   }
+  },
+  {
+   "id": "ironWeek",
+   "name": "Iron Week",
+   "desc": "4 gym sessions in one week.",
+   "reward": {
+    "shards": 1,
+    "chest": 1
+   }
+  },
+  {
+   "id": "hearthMonth",
+   "name": "Hearth Month",
+   "desc": "20 home-cooked dinners in a month.",
+   "reward": {
+    "shards": 2,
+    "title": "Hearthkeeper"
+   }
+  },
+  {
+   "id": "cleanExit",
+   "name": "Clean Exit",
+   "desc": "Screens off by 10 PM on a Friday and Saturday.",
+   "reward": {
+    "shards": 1,
+    "decor": "nightSky"
+   }
+  },
+  {
+   "id": "scholarsHundred",
+   "name": "Scholar's Hundred",
+   "desc": "100 lessons completed.",
+   "reward": {
+    "shards": 3,
+    "decor": "libraryStatue"
+   }
+  },
+  {
+   "id": "untouchedCoin",
+   "name": "Untouched Coin",
+   "desc": "7 no-spend days in a month.",
+   "reward": {
+    "shards": 1,
+    "chest": 1
+   }
+  },
+  {
+   "id": "bridgeBuilder",
+   "name": "Bridge Builder",
+   "desc": "Talk with 5 different people in a week.",
+   "reward": {
+    "shards": 1,
+    "decor": "visitorBanner"
+   }
+  },
+  {
+   "id": "polyglotsStep",
+   "name": "Polyglot's Step",
+   "desc": "A whole conversation in Spanish (claim it in Language practice).",
+   "reward": {
+    "shards": 2,
+    "title": "Polyglot"
+   }
+  },
+  {
+   "id": "comeback",
+   "name": "Comeback",
+   "desc": "Return after 14+ quiet days and log 3 actions.",
+   "reward": {
+    "chest": 1,
+    "title": "Unbroken"
+   }
+  },
+  {
+   "id": "balancedSoul",
+   "name": "Balanced Soul",
+   "desc": "Log in 6 realms in one day (or all of yours, if you chose fewer).",
+   "reward": {
+    "shards": 3
+   }
+  },
+  {
+   "id": "firstNest",
+   "name": "Nestmaker",
+   "desc": "Build your first nest.",
+   "reward": {
+    "shards": 1
+   }
+  },
+  {
+   "id": "firstHatch",
+   "name": "First Hatch",
+   "desc": "Hatch your first guardian.",
+   "reward": {
+    "chest": 1
+   }
+  },
+  {
+   "id": "rooted",
+   "name": "Rooted",
+   "desc": "Keep one ritual going for 66 days.",
+   "reward": {
+    "shards": 3,
+    "title": "Rooted"
+   },
+   "hidden": true
+  },
+  {
+   "id": "deepFocus",
+   "name": "Deep Focus",
+   "desc": "10 focus-room sessions.",
+   "reward": {
+    "shards": 1,
+    "decor": "starLamp"
+   }
+  },
+  {
+   "id": "bossSlayer",
+   "name": "Boss Slayer",
+   "desc": "Win a weekly boss.",
+   "reward": {
+    "shards": 1
+   }
+  },
+  {
+   "id": "campaignDone",
+   "name": "Campaign's End",
+   "desc": "Finish a campaign.",
+   "reward": {
+    "shards": 2,
+    "chest": 1
+   }
+  },
+  {
+   "id": "purifier",
+   "name": "Purifier",
+   "desc": "Tame a shadow.",
+   "reward": {
+    "shards": 3,
+    "title": "Shadowtamer"
+   },
+   "hidden": true
+  },
+  {
+   "id": "collector",
+   "name": "Collector",
+   "desc": "Catch 10 different minor spirits.",
+   "reward": {
+    "shards": 2,
+    "decor": "spiritShelf"
+   },
+   "hidden": true
+  },
+  {
+   "id": "allWindows",
+   "name": "Clockwork Day",
+   "desc": "Hit all six routine windows in one day.",
+   "reward": {
+    "shards": 3,
+    "chest": 1
+   },
+   "hidden": true,
+   "rare": true
+  },
+  {
+   "id": "seasonDevotion",
+   "name": "Season's Devotion",
+   "desc": "15 actions in the month's featured realm.",
+   "reward": {
+    "shards": 1,
+    "chest": 1
+   }
+  },
+  {
+   "id": "breakthrough",
+   "name": "Breakthrough",
+   "desc": "Reach your first cultivation rank.",
+   "reward": {
+    "shards": 1,
+    "title": "Awakened"
+   }
+  },
+  {
+   "id": "legendary",
+   "name": "Legend Born",
+   "desc": "Grow a guardian to Legendary.",
+   "reward": {
+    "shards": 5,
+    "title": "Legend-keeper"
+   },
+   "hidden": true,
+   "rare": true
+  }
+ ],
+ "shadows": [
+  {
+   "id": "hound",
+   "vice": "Late-night screens",
+   "name": "Glow-eyed hound",
+   "fedBy": "Screens after Moonward",
+   "dims": "Dark mist creeps in from the edges",
+   "realm": "rest",
+   "tamed": "Night guard",
+   "allowance": "One planned late night a week"
+  },
+  {
+   "id": "goblin",
+   "vice": "Delivery food",
+   "name": "Hungry goblin",
+   "fedBy": "Delivery over your weekly allowance",
+   "dims": "The kitchen's lights flicker",
+   "realm": "nourish",
+   "tamed": "Feast spirit",
+   "allowance": "One guilt-free delivery night a week"
+  },
+  {
+   "id": "wraith",
+   "vice": "Doomscrolling",
+   "name": "Thread wraith",
+   "fedBy": "Social media past your limit",
+   "dims": "Grey threads wrap the clocktower",
+   "realm": "order",
+   "tamed": "Weaver",
+   "allowance": "A set time for scrolling, guilt-free"
+  },
+  {
+   "id": "mimic",
+   "vice": "Impulse spending",
+   "name": "Gilded mimic",
+   "fedBy": "Unplanned purchases",
+   "dims": "Coins vanish from the treasury pond",
+   "realm": "wealth",
+   "tamed": "Coin-keeper",
+   "allowance": "One planned treat a month"
+  }
+ ],
+ "shadowRules": {
+  "maxLevel": 5,
+  "pureDays": 30,
+  "trialDays": 7,
+  "wildWeeks": 3,
+  "feedsPerLevel": {
+   "cozy": 2,
+   "standard": 1,
+   "heroic": 1
+  }
+ },
+ "minorSpirits": [
+  {
+   "id": "sparrow",
+   "name": "Dawn sparrow",
+   "realm": "rest",
+   "rarity": "common",
+   "trigger": "dawn",
+   "lore": "Sings only for people already awake."
+  },
+  {
+   "id": "nightwisp",
+   "name": "Night wisp",
+   "realm": "rest",
+   "rarity": "uncommon",
+   "trigger": "moonward",
+   "lore": "Follows whoever puts the lamps out on time."
+  },
+  {
+   "id": "beetle",
+   "name": "Iron beetle",
+   "realm": "body",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Can lift a hundred times its weight, and brags about it."
+  },
+  {
+   "id": "hare",
+   "name": "Sprint hare",
+   "realm": "body",
+   "rarity": "uncommon",
+   "trigger": "realm",
+   "lore": "Never walks anywhere."
+  },
+  {
+   "id": "imp",
+   "name": "Kettle imp",
+   "realm": "nourish",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Lives in pots that get used."
+  },
+  {
+   "id": "sprout",
+   "name": "Basil sprout",
+   "realm": "nourish",
+   "rarity": "uncommon",
+   "trigger": "realm",
+   "lore": "Smells like a good dinner."
+  },
+  {
+   "id": "mite",
+   "name": "Ink mite",
+   "realm": "mind",
+   "rarity": "common",
+   "trigger": "lesson",
+   "lore": "Eats margins, leaves notes."
+  },
+  {
+   "id": "lampfly",
+   "name": "Lampfly",
+   "realm": "mind",
+   "rarity": "uncommon",
+   "trigger": "focus",
+   "lore": "Hovers near anyone who's concentrating."
+  },
+  {
+   "id": "coinmouse",
+   "name": "Coin mouse",
+   "realm": "wealth",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Hoards one coin at a time."
+  },
+  {
+   "id": "pup",
+   "name": "Hearth pup",
+   "realm": "kin",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Wags at every visitor."
+  },
+  {
+   "id": "lark",
+   "name": "Letter lark",
+   "realm": "kin",
+   "rarity": "uncommon",
+   "trigger": "realm",
+   "lore": "Carries messages you meant to send."
+  },
+  {
+   "id": "brushfox",
+   "name": "Brush kit",
+   "realm": "craft",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Paints with its tail."
+  },
+  {
+   "id": "chordbat",
+   "name": "Chord bat",
+   "realm": "craft",
+   "rarity": "rare",
+   "trigger": "realm",
+   "lore": "Hums whatever you last played."
+  },
+  {
+   "id": "mynah",
+   "name": "Phrase mynah",
+   "realm": "voices",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Repeats one new word a day."
+  },
+  {
+   "id": "raintoad",
+   "name": "Rain toad",
+   "realm": "wander",
+   "rarity": "uncommon",
+   "trigger": "realm",
+   "lore": "Only comes out for people who walk in the rain."
+  },
+  {
+   "id": "pathmoth",
+   "name": "Trail moth",
+   "realm": "wander",
+   "rarity": "common",
+   "trigger": "weekend",
+   "lore": "Flutters along new paths."
+  },
+  {
+   "id": "gearsnail",
+   "name": "Gear snail",
+   "realm": "order",
+   "rarity": "common",
+   "trigger": "realm",
+   "lore": "Slow, but it always finishes."
+  },
+  {
+   "id": "quillwren",
+   "name": "Quill wren",
+   "realm": "order",
+   "rarity": "uncommon",
+   "trigger": "realm",
+   "lore": "Nests in journals."
+  },
+  {
+   "id": "lotuskoi",
+   "name": "Lotus minnow",
+   "realm": "inner",
+   "rarity": "common",
+   "trigger": "practice",
+   "lore": "Rises when the water is still."
+  },
+  {
+   "id": "candle",
+   "name": "Candle sprite",
+   "realm": "inner",
+   "rarity": "uncommon",
+   "trigger": "practice",
+   "lore": "Burns brighter after gratitude."
+  },
+  {
+   "id": "moonhare",
+   "name": "Moon hare",
+   "realm": "rest",
+   "rarity": "mythic",
+   "trigger": "fullmoon",
+   "lore": "Seen only on full-moon nights, by those who rest well."
+  },
+  {
+   "id": "phoenixchick",
+   "name": "Phoenix chick",
+   "realm": "body",
+   "rarity": "mythic",
+   "trigger": "streak30",
+   "lore": "Hatches from a 30-day streak's embers."
+  },
+  {
+   "id": "starfox",
+   "name": "Star fox",
+   "realm": "mind",
+   "rarity": "rare",
+   "trigger": "streak7",
+   "lore": "Appears on the seventh day of a streak."
+  },
+  {
+   "id": "shadowpup",
+   "name": "Freed shadow-pup",
+   "realm": "inner",
+   "rarity": "rare",
+   "trigger": "purify",
+   "lore": "Was trapped inside a shadow. Now it's yours."
+  }
+ ],
+ "rarityWeights": {
+  "common": 60,
+  "uncommon": 28,
+  "rare": 10,
+  "mythic": 2
+ },
+ "encounterChance": 0.15,
+ "encountersPerDay": 2,
+ "practices": [
+  {
+   "id": "threeGood",
+   "name": "Three good things",
+   "spirit": "heron",
+   "realm": "inner",
+   "when": "evening",
+   "minutes": 3,
+   "fields": [
+    "Good thing 1",
+    "Good thing 2",
+    "Good thing 3"
+   ],
+   "steps": "Write down three things that went well today, and why each happened.",
+   "research": [
+    "seligman2005",
+    "emmons2003"
+   ],
+   "evidence": "Several studies"
+  },
+  {
+   "id": "mantras",
+   "name": "Your mantras",
+   "spirit": "heart",
+   "realm": "inner",
+   "when": "morning",
+   "minutes": 1,
+   "fields": [],
+   "steps": "Read your mantra slowly, and think of one moment today where it applies.",
+   "research": [
+    "wood2009",
+    "cohen2014"
+   ],
+   "evidence": "Several studies"
+  },
+  {
+   "id": "mindful",
+   "name": "Mindfulness",
+   "spirit": "heron",
+   "realm": "inner",
+   "when": "midday",
+   "minutes": 5,
+   "timer": 300,
+   "fields": [],
+   "steps": "Sit comfortably. Notice your breath. When your mind wanders, gently come back. That's the whole practice.",
+   "research": [
+    "khoury2015"
+   ],
+   "evidence": "Meta-analysis"
+  },
+  {
+   "id": "breathing",
+   "name": "Slow breathing",
+   "spirit": "moth",
+   "realm": "rest",
+   "when": "winddown",
+   "minutes": 3,
+   "timer": 180,
+   "breath": true,
+   "fields": [],
+   "steps": "Follow the circle: breathe in as it grows, out as it shrinks. About 6 breaths a minute.",
+   "research": [
+    "zaccaro2018"
+   ],
+   "evidence": "Systematic review"
+  },
+  {
+   "id": "selfComp",
+   "name": "Self-compassion break",
+   "spirit": "heron",
+   "realm": "inner",
+   "when": "slip",
+   "minutes": 2,
+   "fields": [
+    "What happened?",
+    "What would you say to a friend?"
+   ],
+   "steps": "This is hard right now. Everyone slips. Speak to yourself the way you'd speak to a friend.",
+   "research": [
+    "breines2012"
+   ],
+   "evidence": "Single study (several experiments)"
+  },
+  {
+   "id": "reframe",
+   "name": "Thought reframe",
+   "spirit": "heron",
+   "realm": "inner",
+   "when": "rough",
+   "minutes": 5,
+   "fields": [
+    "The thought",
+    "Evidence for and against",
+    "A fairer version"
+   ],
+   "steps": "Write the thought, weigh the evidence, then write a fairer version. A core CBT tool.",
+   "research": [],
+   "evidence": "Established clinical practice"
+  },
+  {
+   "id": "bestSelf",
+   "name": "Best possible self",
+   "spirit": "heart",
+   "realm": "inner",
+   "when": "monthly",
+   "minutes": 10,
+   "fields": [
+    "Imagine your life going as well as it could. Describe it."
+   ],
+   "steps": "Imagine a future where things went well. Write about it for a few minutes.",
+   "research": [
+    "king2001"
+   ],
+   "evidence": "Single study"
+  },
+  {
+   "id": "woop",
+   "name": "WOOP plan",
+   "spirit": "tortoise",
+   "realm": "order",
+   "when": "boss",
+   "minutes": 5,
+   "fields": [
+    "Wish",
+    "Best outcome",
+    "Main inner obstacle",
+    "Plan: If (obstacle), then I will…"
+   ],
+   "steps": "Wish, Outcome, Obstacle, Plan. Mental contrasting plus an if-then plan.",
+   "research": [
+    "oettingen2012",
+    "gollwitzer2006"
+   ],
+   "evidence": "Several studies"
+  },
+  {
+   "id": "pleasant",
+   "name": "Pleasant-activity plan",
+   "spirit": "heart",
+   "realm": "inner",
+   "when": "low",
+   "minutes": 3,
+   "fields": [
+    "One small enjoyable thing",
+    "When will you do it?"
+   ],
+   "steps": "Pick one small enjoyable thing and give it a time today.",
+   "research": [
+    "ekers2014"
+   ],
+   "evidence": "Meta-analysis (depression treatment)"
+  },
+  {
+   "id": "kindness",
+   "name": "Act of kindness",
+   "spirit": "wolves",
+   "realm": "kin",
+   "when": "any",
+   "minutes": 5,
+   "fields": [
+    "What did you do?"
+   ],
+   "steps": "Do one kind thing for someone today, big or small.",
+   "research": [
+    "curry2018"
+   ],
+   "evidence": "Meta-analysis (small effect)"
+  },
+  {
+   "id": "reachOut",
+   "name": "Reach out",
+   "spirit": "wolves",
+   "realm": "kin",
+   "when": "any",
+   "minutes": 5,
+   "fields": [
+    "Who?"
+   ],
+   "steps": "Message someone who hasn't heard from you in a while.",
+   "research": [
+    "holtlunstad2010"
+   ],
+   "evidence": "Meta-analysis"
+  },
+  {
+   "id": "savor",
+   "name": "Savoring",
+   "spirit": "stag",
+   "realm": "wander",
+   "when": "walk",
+   "minutes": 2,
+   "fields": [
+    "What did you notice?"
+   ],
+   "steps": "On your walk, stop for a moment and fully notice something good.",
+   "research": [
+    "bryant2007"
+   ],
+   "evidence": "Book / several studies"
+  },
+  {
+   "id": "nature",
+   "name": "Time in nature",
+   "spirit": "stag",
+   "realm": "wander",
+   "when": "weekend",
+   "minutes": 30,
+   "fields": [],
+   "steps": "Spend time somewhere green. About two hours across a week is linked to better well-being.",
+   "research": [
+    "white2019"
+   ],
+   "evidence": "Large survey (association)"
+  },
+  {
+   "id": "expressive",
+   "name": "Expressive writing",
+   "spirit": "heron",
+   "realm": "inner",
+   "when": "hard",
+   "minutes": 15,
+   "fields": [
+    "Write about what's on your mind"
+   ],
+   "steps": "Write freely about something difficult for 15 minutes. No one will read it.",
+   "research": [
+    "frattaroli2006"
+   ],
+   "evidence": "Meta-analysis (small effect)"
+  },
+  {
+   "id": "mindfulEat",
+   "name": "Mindful eating",
+   "spirit": "salamander",
+   "realm": "nourish",
+   "when": "dinner",
+   "minutes": 10,
+   "fields": [],
+   "steps": "Eat dinner without a screen. Notice taste, and when you start to feel full.",
+   "research": [
+    "robinson2013"
+   ],
+   "evidence": "Meta-analysis"
+  },
+  {
+   "id": "exSnack",
+   "name": "Exercise snack",
+   "spirit": "bear",
+   "realm": "body",
+   "when": "sitting",
+   "minutes": 3,
+   "fields": [],
+   "steps": "Stand up and move for 2–3 minutes: squats, stairs, a brisk lap.",
+   "research": [
+    "reed2006"
+   ],
+   "evidence": "Meta-analysis"
+  },
+  {
+   "id": "frog",
+   "name": "Eat the frog",
+   "spirit": "tortoise",
+   "realm": "order",
+   "when": "morning",
+   "minutes": 1,
+   "fields": [
+    "Today's hardest task"
+   ],
+   "steps": "Name the hardest task and do it first.",
+   "research": [
+    "tracy2001"
+   ],
+   "evidence": "Practice, not research"
+  },
+  {
+   "id": "weeklyReview",
+   "name": "Weekly review",
+   "spirit": "tortoise",
+   "realm": "order",
+   "when": "sunday",
+   "minutes": 15,
+   "fields": [
+    "What's done?",
+    "What's next week's focus?"
+   ],
+   "steps": "Empty your inbox, look over the week, pick next week's focus.",
+   "research": [
+    "allen2001"
+   ],
+   "evidence": "Practice, not research"
+  },
+  {
+   "id": "values",
+   "name": "Values check",
+   "spirit": "heart",
+   "realm": "inner",
+   "when": "season",
+   "minutes": 5,
+   "fields": [
+    "What matters most to you right now?",
+    "Which quests serve it?"
+   ],
+   "steps": "Name what matters most. Keep the quests that serve it.",
+   "research": [
+    "hayes2006"
+   ],
+   "evidence": "Several studies (ACT)"
+  }
+ ],
+ "practicesPerDay": 2,
+ "shop": [
+  {
+   "id": "lantern",
+   "kind": "decor",
+   "name": "Paper lantern",
+   "price": 60,
+   "tier": 0
+  },
+  {
+   "id": "bench",
+   "kind": "decor",
+   "name": "Mossy bench",
+   "price": 90,
+   "tier": 0
+  },
+  {
+   "id": "pathStones",
+   "kind": "decor",
+   "name": "Stone path",
+   "price": 120,
+   "tier": 0
+  },
+  {
+   "id": "cherryTree",
+   "kind": "decor",
+   "name": "Cherry tree",
+   "price": 250,
+   "tier": 0
+  },
+  {
+   "id": "windChime",
+   "kind": "decor",
+   "name": "Wind chime",
+   "price": 140,
+   "tier": 0
+  },
+  {
+   "id": "banner",
+   "kind": "decor",
+   "name": "Realm banner",
+   "price": 180,
+   "tier": 1
+  },
+  {
+   "id": "fountain",
+   "kind": "decor",
+   "name": "Koi fountain",
+   "price": 600,
+   "tier": 2
+  },
+  {
+   "id": "goldStatue",
+   "kind": "decor",
+   "name": "Golden statue",
+   "price": 1500,
+   "tier": 3
+  },
+  {
+   "id": "alchemist",
+   "kind": "outfit",
+   "name": "Alchemist outfit set",
+   "price": 400,
+   "tier": 0
+  },
+  {
+   "id": "knight",
+   "kind": "outfit",
+   "name": "Lore Knight outfit set",
+   "price": 400,
+   "tier": 0
+  },
+  {
+   "id": "necro",
+   "kind": "outfit",
+   "name": "Bone Mage outfit set",
+   "price": 400,
+   "tier": 1
+  },
+  {
+   "id": "silverHair",
+   "kind": "look",
+   "name": "Silver hair dye",
+   "price": 150,
+   "tier": 0,
+   "look": {
+    "hair": "silver"
+   }
+  },
+  {
+   "id": "spiritSkinGold",
+   "kind": "skin",
+   "name": "Gilded spirit skin",
+   "price": 800,
+   "tier": 2
+  }
+ ],
+ "shopTierNote": "Tier = Treasury building tier needed. Wealth unlocks the finer goods.",
+ "freeOutfits": [
+  "scholar"
+ ],
+ "decorDrops": [
+  "dawnBanner",
+  "nightSky",
+  "libraryStatue",
+  "visitorBanner",
+  "starLamp",
+  "spiritShelf",
+  "studioEasel",
+  "rareVase",
+  "moonBanner",
+  "lanternString"
+ ],
+ "decorNames": {
+  "dawnBanner": "Dawn banner",
+  "nightSky": "Night-sky canopy",
+  "libraryStatue": "Library statue",
+  "visitorBanner": "Visitor banner",
+  "starLamp": "Star lamp",
+  "spiritShelf": "Spirit shelf",
+  "studioEasel": "Studio easel",
+  "rareVase": "Rare vase",
+  "moonBanner": "Moon banner",
+  "lanternString": "String of lanterns",
+  "lantern": "Paper lantern",
+  "bench": "Mossy bench",
+  "pathStones": "Stone path",
+  "cherryTree": "Cherry tree",
+  "windChime": "Wind chime",
+  "banner": "Realm banner",
+  "fountain": "Koi fountain",
+  "goldStatue": "Golden statue"
+ },
+ "chestLoot": {
+  "gold": [
+   40,
+   120
+  ],
+  "weights": {
+   "gold": 45,
+   "decor": 30,
+   "lore": 15,
+   "look": 10
+  }
+ },
+ "streakChests": [
+  3,
+  7,
+  14,
+  30,
+  60,
+  100
+ ],
+ "origins": [
+  {
+   "id": "tidecaller",
+   "name": "Tidecaller",
+   "fits": "Calm, reflective, steady",
+   "world": "An island sanctuary; ocean spirits",
+   "tone": "Gentle, patient",
+   "accent": "#4fb3c4",
+   "story": [
+    "The lighthouse on your island went dark long ago. Tonight, a single ember answers your care.",
+    "The tide brings driftwood shaped like stairs. The lighthouse can be climbed again.",
+    "The lamp at the top flickers. Ships far out turn toward it."
+   ]
+  },
+  {
+   "id": "ironblood",
+   "name": "Ironblood",
+   "fits": "Driven, physical, competitive",
+   "world": "A mountain warhold; beast spirits",
+   "tone": "Bold, challenging",
+   "accent": "#c4563f",
+   "story": [
+    "The hold fell quiet when its keeper stopped training. You've come to wake the forge.",
+    "The gates swing again. Beasts gather at the walls, curious.",
+    "Banners rise on the battlements. The hold is yours."
+   ]
+  },
+  {
+   "id": "lorekeeper",
+   "name": "Lorekeeper",
+   "fits": "Curious, analytical, solitary",
+   "world": "A cliffside library; arcane spirits",
+   "tone": "Wry, encouraging",
+   "accent": "#8a6fb3",
+   "story": [
+    "The cliff library's pages blew away in a storm. Each thing you learn brings one back.",
+    "Whole shelves are filled now. The owl reads aloud at night.",
+    "A hidden wing opens, full of books no one has written yet."
+   ]
+  },
+  {
+   "id": "wildheart",
+   "name": "Wildheart",
+   "fits": "Social, spontaneous, warm",
+   "world": "A festival village; fey spirits",
+   "tone": "Playful, upbeat",
+   "accent": "#d16aa8",
+   "story": [
+    "The village festival was cancelled years ago. The lanterns are still strung up, waiting.",
+    "Music drifts in from somewhere. Fey lights dance between the stalls.",
+    "The festival returns, and everyone you've cared for is there."
+   ]
+  },
+  {
+   "id": "ashwalker",
+   "name": "Ashwalker",
+   "fits": "Intense, private, resilient",
+   "world": "A volcanic forge; ember spirits",
+   "tone": "Quiet, steadfast",
+   "accent": "#e0873a",
+   "story": [
+    "The forge in the ash fields is cold, but the stone remembers heat.",
+    "Embers catch. A phoenix feather appears on the anvil.",
+    "The forge roars. What you make here is made to last."
+   ]
+  }
+ ],
+ "bossNames": [
+  "The Sloth of Sundays",
+  "Gravel Golem",
+  "The Fog Knight",
+  "Mire Serpent",
+  "Clockwork Ogre",
+  "The Grey Tide",
+  "Lantern-eater",
+  "The Hollow King"
+ ],
+ "difficulty": {
+  "cozy": {
+   "name": "Cozy",
+   "bossHp": 0.7,
+   "desc": "Smaller bosses, slower shadows."
+  },
+  "standard": {
+   "name": "Standard",
+   "bossHp": 1.0,
+   "desc": "The default."
+  },
+  "heroic": {
+   "name": "Heroic",
+   "bossHp": 1.4,
+   "desc": "Bigger bosses, faster shadows, bigger loot."
+  }
+ },
+ "bodyBuilds": [
+  "Average",
+  "Fit",
+  "Strong",
+  "Athletic"
+ ],
+ "bodyBuildWeeks": 6,
+ "platformLimits": [
+  {
+   "feature": "Spirits popping up over other apps",
+   "needs": "Desktop companion app (Windows/Mac) or Android app. iPhone allows notifications only."
+  },
+  {
+   "feature": "Phone notifications at routine windows",
+   "needs": "Installed phone app (or installable web app with push)."
+  },
+  {
+   "feature": "Automatic screen-time tracking",
+   "needs": "Native app: Apple Screen Time API on iPhone, usage access on Android."
+  },
+  {
+   "feature": "GPS triggers (e.g. arriving at the gym)",
+   "needs": "Phone app with location permission."
+  },
+  {
+   "feature": "NFC sticker taps",
+   "needs": "Phone app."
+  },
+  {
+   "feature": "Steps and workouts from your phone",
+   "needs": "Phone app with Apple Health / Health Connect."
+  },
+  {
+   "feature": "Weather encounters",
+   "needs": "Standalone app with a weather service."
+  },
+  {
+   "feature": "Calendar-aware suggestions",
+   "needs": "A calendar connection."
+  },
+  {
+   "feature": "Guilds, raids, world bosses, sharing with friends",
+   "needs": "A server with accounts (later, when public)."
+  },
+  {
+   "feature": "Offline use and an app icon",
+   "needs": "The standalone web app (installable)."
+  }
+ ],
+ "campfire": {
+  "_note": "The adventure day. sparkShare = share of XP given instantly when you tick something; the rest waits at the campfire.",
+  "sparkShare": 0.1,
+  "stepXp": 20,
+  "journeyXp": 100,
+  "quiet": {
+   "freeHours": 2,
+   "pctPerHour": 5,
+   "maxPct": 25
+  },
+  "fireHour": 17,
+  "distances": [
+   {
+    "id": "short",
+    "name": "Short trek",
+    "energy": "low",
+    "quests": 3
+   },
+   {
+    "id": "day",
+    "name": "Day's journey",
+    "energy": "okay",
+    "quests": 5
+   },
+   {
+    "id": "long",
+    "name": "Great expedition",
+    "energy": "good",
+    "quests": 8
+   }
+  ],
+  "camp": [
+   {
+    "id": "campfire",
+    "name": "Campfire and tent",
+    "at": 0
+   },
+   {
+    "id": "sapling",
+    "name": "Hearth-tree sapling",
+    "at": 300
+   },
+   {
+    "id": "tree",
+    "name": "The Hearth-Tree",
+    "at": 1500
+   },
+   {
+    "id": "village",
+    "name": "Thornwick village",
+    "at": 3000,
+    "guardians": 3
+   }
+  ]
+ },
+ "journeyTemplates": [
+  {
+   "id": "spanish",
+   "name": "Learn Spanish",
+   "realm": "voices",
+   "dest": "The Peak of Fluency",
+   "steps": [
+    "Pick one course or app and stick with it",
+    "Learn greetings and your first 50 words",
+    "Present tense of ser, estar, tener and ir",
+    "Talk to yourself in Spanish for 10 minutes",
+    "First conversation with a tutor or friend",
+    "Watch an episode with Spanish subtitles",
+    "Learn the two past tenses",
+    "Write a short diary entry in Spanish",
+    "Hold a 20-minute conversation"
+   ]
+  },
+  {
+   "id": "5k",
+   "name": "Run your first 5K",
+   "realm": "body",
+   "dest": "The Five-League Stone",
+   "steps": [
+    "Walk 20 minutes, three times this week",
+    "Alternate 1 minute running, 2 walking, for 20 minutes",
+    "Run 3 minutes at a time",
+    "Run 5 minutes at a time",
+    "Run 10 minutes without stopping",
+    "Run 20 minutes without stopping",
+    "Sign up for a 5K",
+    "Run the 5K"
+   ]
+  },
+  {
+   "id": "books",
+   "name": "Read six books",
+   "realm": "mind",
+   "dest": "The Hollow Library",
+   "steps": [
+    "Choose your six books",
+    "Finish book one",
+    "Finish book two",
+    "Finish book three",
+    "Finish book four",
+    "Finish book five",
+    "Finish book six"
+   ]
+  },
+  {
+   "id": "skill",
+   "name": "Learn a skill with the Library",
+   "realm": "mind",
+   "dest": "The Lantern Tower",
+   "steps": [
+    "Make a course in the Library",
+    "Finish lessons 1 to 3",
+    "Pass a trial",
+    "Finish lessons 4 to 6",
+    "Teach one idea to someone else",
+    "Finish the course"
+   ]
+  },
+  {
+   "id": "fund",
+   "name": "Build a starter emergency fund",
+   "realm": "wealth",
+   "dest": "The Dragon's Hoard",
+   "steps": [
+    "Track one month of spending",
+    "Open a separate savings account",
+    "Set up an automatic transfer",
+    "Save your first $500",
+    "Reach $1,000",
+    "Reach one month of expenses"
+   ]
+  },
+  {
+   "id": "cook",
+   "name": "Cook ten new dishes",
+   "realm": "nourish",
+   "dest": "The Feast Hall",
+   "steps": [
+    "Pick ten recipes",
+    "Dish one",
+    "Dish two",
+    "Dish three",
+    "Dish four",
+    "Dish five",
+    "Dish six",
+    "Dish seven",
+    "Dish eight",
+    "Dish nine",
+    "Dish ten"
+   ]
+  },
+  {
+   "id": "clear",
+   "name": "Clear out the home",
+   "realm": "order",
+   "dest": "The Quiet House",
+   "steps": [
+    "Bedroom",
+    "Closet",
+    "Kitchen",
+    "Bathroom",
+    "Living room",
+    "Desk and papers",
+    "Donate or sell what's left"
+   ]
+  },
+  {
+   "id": "make",
+   "name": "Finish a creative piece",
+   "realm": "craft",
+   "dest": "The Gallery",
+   "steps": [
+    "Write the idea in one sentence",
+    "Gather references",
+    "Make a rough version",
+    "Make the full draft",
+    "Polish it",
+    "Share it with one person"
+   ]
+  }
+ ]
+}

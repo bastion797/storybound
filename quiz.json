@@ -1,0 +1,531 @@
+{
+  "_readme": [
+    "Quiz content for the Heart's introduction and its later chapters.",
+    "BIG FIVE ITEMS: these are the Mini-IPIP (Donnellan, Oswald, Baird and Lucas, 2006), from the public-domain International Personality Item Pool (ipip.ori.org). Keep their wording as is: the scores are only valid with the original items. You can freely rewrite the 'intro' text around them.",
+    "CHRONOTYPE: uses the standard idea of measuring sleep on free days (mid-sleep point). The wording is ours.",
+    "CHAPTERS (types, drive, element): written for Life RPG, just for fun. Rewrite anything. Results only set looks and story, never rewards or advice."
+  ],
+  "bigfive": {
+    "intro": "A few quick statements. Tap how well each one describes you, generally — not how you wish you were.",
+    "scale": [
+      "Very inaccurate",
+      "Moderately inaccurate",
+      "Neither",
+      "Moderately accurate",
+      "Very accurate"
+    ],
+    "items": [
+      {
+        "n": 1,
+        "text": "Am the life of the party.",
+        "trait": "E",
+        "rev": false
+      },
+      {
+        "n": 2,
+        "text": "Sympathize with others' feelings.",
+        "trait": "A",
+        "rev": false
+      },
+      {
+        "n": 3,
+        "text": "Get chores done right away.",
+        "trait": "C",
+        "rev": false
+      },
+      {
+        "n": 4,
+        "text": "Have frequent mood swings.",
+        "trait": "N",
+        "rev": false
+      },
+      {
+        "n": 5,
+        "text": "Have a vivid imagination.",
+        "trait": "O",
+        "rev": false
+      },
+      {
+        "n": 6,
+        "text": "Don't talk a lot.",
+        "trait": "E",
+        "rev": true
+      },
+      {
+        "n": 7,
+        "text": "Am not interested in other people's problems.",
+        "trait": "A",
+        "rev": true
+      },
+      {
+        "n": 8,
+        "text": "Often forget to put things back in their proper place.",
+        "trait": "C",
+        "rev": true
+      },
+      {
+        "n": 9,
+        "text": "Am relaxed most of the time.",
+        "trait": "N",
+        "rev": true
+      },
+      {
+        "n": 10,
+        "text": "Am not interested in abstract ideas.",
+        "trait": "O",
+        "rev": true
+      },
+      {
+        "n": 11,
+        "text": "Talk to a lot of different people at parties.",
+        "trait": "E",
+        "rev": false
+      },
+      {
+        "n": 12,
+        "text": "Feel others' emotions.",
+        "trait": "A",
+        "rev": false
+      },
+      {
+        "n": 13,
+        "text": "Like order.",
+        "trait": "C",
+        "rev": false
+      },
+      {
+        "n": 14,
+        "text": "Get upset easily.",
+        "trait": "N",
+        "rev": false
+      },
+      {
+        "n": 15,
+        "text": "Have difficulty understanding abstract ideas.",
+        "trait": "O",
+        "rev": true
+      },
+      {
+        "n": 16,
+        "text": "Keep in the background.",
+        "trait": "E",
+        "rev": true
+      },
+      {
+        "n": 17,
+        "text": "Am not really interested in others.",
+        "trait": "A",
+        "rev": true
+      },
+      {
+        "n": 18,
+        "text": "Make a mess of things.",
+        "trait": "C",
+        "rev": true
+      },
+      {
+        "n": 19,
+        "text": "Seldom feel blue.",
+        "trait": "N",
+        "rev": true
+      },
+      {
+        "n": 20,
+        "text": "Do not have a good imagination.",
+        "trait": "O",
+        "rev": true
+      }
+    ],
+    "traits": {
+      "O": {
+        "name": "Imagination",
+        "high": "You enjoy ideas, art and new things.",
+        "low": "You like what's concrete and proven."
+      },
+      "C": {
+        "name": "Orderliness",
+        "high": "You like plans, order and finishing things.",
+        "low": "You work in bursts and keep things flexible."
+      },
+      "E": {
+        "name": "Sociability",
+        "high": "People give you energy.",
+        "low": "Quiet time gives you energy."
+      },
+      "A": {
+        "name": "Warmth",
+        "high": "You tune in to how others feel.",
+        "low": "You're direct and independent."
+      },
+      "S": {
+        "name": "Calm",
+        "high": "Your mood stays fairly steady.",
+        "low": "You feel things strongly, and your mood moves."
+      }
+    },
+    "note": "These are tendencies, not grades. Every score is a fine place to be."
+  },
+  "chronotype": {
+    "intro": "Think of a day off with no alarm.",
+    "sleep_q": "When do you naturally fall asleep?",
+    "wake_q": "When do you naturally wake up?",
+    "types": {
+      "early": "You lean toward mornings.",
+      "middle": "You're somewhere in the middle.",
+      "late": "You lean toward evenings."
+    }
+  },
+  "chapters": {
+    "types": {
+      "title": "Your type",
+      "label": "Just for fun · a 16-type style quiz written for Life RPG",
+      "intro": "Twelve quick pairs. Pick the one that sounds more like you.",
+      "questions": [
+        {
+          "text": "After a long week, you recharge by…",
+          "options": [
+            {
+              "text": "Seeing people",
+              "axis": "E"
+            },
+            {
+              "text": "Time alone",
+              "axis": "I"
+            }
+          ]
+        },
+        {
+          "text": "In a group, you usually…",
+          "options": [
+            {
+              "text": "Think out loud",
+              "axis": "E"
+            },
+            {
+              "text": "Think first, then speak",
+              "axis": "I"
+            }
+          ]
+        },
+        {
+          "text": "A free Saturday sounds best…",
+          "options": [
+            {
+              "text": "Out somewhere busy",
+              "axis": "E"
+            },
+            {
+              "text": "Home, with a project",
+              "axis": "I"
+            }
+          ]
+        },
+        {
+          "text": "You trust…",
+          "options": [
+            {
+              "text": "What you can see and test",
+              "axis": "S"
+            },
+            {
+              "text": "Patterns and hunches",
+              "axis": "N"
+            }
+          ]
+        },
+        {
+          "text": "When learning something new, you want…",
+          "options": [
+            {
+              "text": "The steps",
+              "axis": "S"
+            },
+            {
+              "text": "The big picture",
+              "axis": "N"
+            }
+          ]
+        },
+        {
+          "text": "You'd rather talk about…",
+          "options": [
+            {
+              "text": "What happened",
+              "axis": "S"
+            },
+            {
+              "text": "What could happen",
+              "axis": "N"
+            }
+          ]
+        },
+        {
+          "text": "A tough decision is settled by…",
+          "options": [
+            {
+              "text": "Logic",
+              "axis": "T"
+            },
+            {
+              "text": "How people will feel",
+              "axis": "F"
+            }
+          ]
+        },
+        {
+          "text": "A friend shares a plan with a flaw. You…",
+          "options": [
+            {
+              "text": "Point out the flaw",
+              "axis": "T"
+            },
+            {
+              "text": "Encourage them first",
+              "axis": "F"
+            }
+          ]
+        },
+        {
+          "text": "You'd rather be seen as…",
+          "options": [
+            {
+              "text": "Fair",
+              "axis": "T"
+            },
+            {
+              "text": "Kind",
+              "axis": "F"
+            }
+          ]
+        },
+        {
+          "text": "Your ideal week is…",
+          "options": [
+            {
+              "text": "Planned out",
+              "axis": "J"
+            },
+            {
+              "text": "Left open",
+              "axis": "P"
+            }
+          ]
+        },
+        {
+          "text": "Deadlines are…",
+          "options": [
+            {
+              "text": "Something to beat early",
+              "axis": "J"
+            },
+            {
+              "text": "Where the energy kicks in",
+              "axis": "P"
+            }
+          ]
+        },
+        {
+          "text": "Your desk is…",
+          "options": [
+            {
+              "text": "Sorted",
+              "axis": "J"
+            },
+            {
+              "text": "Sorted in a way only you understand",
+              "axis": "P"
+            }
+          ]
+        }
+      ],
+      "result": "Your type is {code}. It will tint your origin and the Heart's voice — just for fun."
+    },
+    "drive": {
+      "title": "Your drive",
+      "label": "Just for fun · inspired by nine-type systems, written for Life RPG",
+      "intro": "Two questions about what moves you.",
+      "questions": [
+        {
+          "text": "When things go wrong, what do you reach for first?",
+          "options": [
+            {
+              "text": "Action — fix it",
+              "group": "gut"
+            },
+            {
+              "text": "People — talk it through",
+              "group": "heart"
+            },
+            {
+              "text": "Thinking — understand it",
+              "group": "head"
+            }
+          ]
+        }
+      ],
+      "followups": {
+        "gut": {
+          "text": "Which sounds most like you?",
+          "options": [
+            {
+              "text": "I protect what's mine and push through",
+              "type": 8
+            },
+            {
+              "text": "I keep the peace and go with the flow",
+              "type": 9
+            },
+            {
+              "text": "I want things done right",
+              "type": 1
+            }
+          ]
+        },
+        "heart": {
+          "text": "Which sounds most like you?",
+          "options": [
+            {
+              "text": "I take care of the people around me",
+              "type": 2
+            },
+            {
+              "text": "I want to achieve and be seen doing it",
+              "type": 3
+            },
+            {
+              "text": "I want to be true to who I really am",
+              "type": 4
+            }
+          ]
+        },
+        "head": {
+          "text": "Which sounds most like you?",
+          "options": [
+            {
+              "text": "I need to understand before I act",
+              "type": 5
+            },
+            {
+              "text": "I plan for what could go wrong",
+              "type": 6
+            },
+            {
+              "text": "I chase the next good thing",
+              "type": 7
+            }
+          ]
+        }
+      },
+      "types": {
+        "1": "The Lantern-keeper: you want the world set right.",
+        "2": "The Hearthfriend: you look after others.",
+        "3": "The Banner-bearer: you rise and want it to count.",
+        "4": "The Tidepoet: you seek what's truly yours.",
+        "5": "The Stargazer: you understand before you move.",
+        "6": "The Watchkeeper: you prepare and stay loyal.",
+        "7": "The Wayfarer: you follow joy and new roads.",
+        "8": "The Ironheart: you protect and push through.",
+        "9": "The Stillwater: you bring peace with you."
+      },
+      "result": "{title} This will shape your origin story and, later, your personal challenge beast."
+    },
+    "element": {
+      "title": "Your element",
+      "label": "Just for fun · inspired by Ayurveda's three doshas, written for Life RPG",
+      "intro": "Five quick picks. Go with your first instinct.",
+      "questions": [
+        {
+          "text": "Your energy is usually…",
+          "options": [
+            {
+              "text": "Quick and changeable",
+              "el": "air"
+            },
+            {
+              "text": "Intense and focused",
+              "el": "fire"
+            },
+            {
+              "text": "Steady and slow to start",
+              "el": "earth"
+            }
+          ]
+        },
+        {
+          "text": "Under stress you tend to…",
+          "options": [
+            {
+              "text": "Worry and scatter",
+              "el": "air"
+            },
+            {
+              "text": "Get irritable",
+              "el": "fire"
+            },
+            {
+              "text": "Withdraw and dig in",
+              "el": "earth"
+            }
+          ]
+        },
+        {
+          "text": "You'd pick a day that's…",
+          "options": [
+            {
+              "text": "Breezy and varied",
+              "el": "air"
+            },
+            {
+              "text": "Bright and active",
+              "el": "fire"
+            },
+            {
+              "text": "Calm and cozy",
+              "el": "earth"
+            }
+          ]
+        },
+        {
+          "text": "You learn best when…",
+          "options": [
+            {
+              "text": "It's new and exciting",
+              "el": "air"
+            },
+            {
+              "text": "There's a challenge",
+              "el": "fire"
+            },
+            {
+              "text": "You can take your time",
+              "el": "earth"
+            }
+          ]
+        },
+        {
+          "text": "Your sleep is…",
+          "options": [
+            {
+              "text": "Light",
+              "el": "air"
+            },
+            {
+              "text": "Short but deep",
+              "el": "fire"
+            },
+            {
+              "text": "Long and heavy",
+              "el": "earth"
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "air": "Air — light, quick and creative.",
+        "fire": "Fire — bright, driven and sharp.",
+        "earth": "Earth — steady, warm and patient."
+      },
+      "result": "Your element is {element} It will color your Sanctuary and your spirits' look."
+    }
+  }
+}

@@ -1,0 +1,158 @@
+# Storybound — changelog
+
+## 2.0 preview — Cartoon Stickers and a real app (Dec 20, 2026)
+- New art direction: **Cartoon Stickers**. Bold dark contours, warm ivory sticker rims, saturated blue paper night, gold candy buttons. The whole app is restyled to match: cards, buttons, bottom bar, toasts and dialogs.
+- **Camp home** rebuilt from Sebastian's mockup: full-screen scene from `Camp.png` and `Valley.png`, with drag-to-explore parallax (valley 3 px, pine ridge 7, campsite and firelight 14, framing branches 34), flickering glow and sparks. The HUD and buttons stay still.
+  - HUD shows your real level, title, XP, gold, star shards, streak and today's energy (tap to check in).
+  - "Plan today's quests" opens a sheet with your real board notices and journey steps; the plan is saved with the same day plan the quest board uses, so it survives closing the app.
+  - Tap the bear to talk to your guardian, the egg for spirits and nests, "Look up" for the constellation and camp growth, and the sliders button for the motion switch and links to Tools, You, Bestiary, Market and Settings.
+  - Reduced motion turns parallax and firelight off by default. Phones fill the screen; wide screens get a centered stage.
+- Quest board, potion cabinet, map and campfire are redrawn in CSS/SVG in the new style (wooden board with ivory notices, sticker bottles on cabinet shelves, ivory map, camp scene banner at the campfire).
+- Works as a real app: installable (web manifest, new bear icon), works offline (service worker caches every file; `tools/build-sw.py` regenerates it), and saves flush when the app is closed or hidden. No external fonts, so nothing needs the internet.
+- The felt guardian art is kept as a stand-in until the sticker versions are drawn. Art for minor spirits, nests and the Heart shows as labeled placeholders for now.
+- Saved progress from 1.x carries over.
+
+## 1.5 — The full art set (Nov 21, 2026)
+- All 79 generated assets are in (`art/`, WebP, about 6 MB), plus a cropped board top, cork tile and board legs, and app icons.
+- Camp: night sky, paper-star constellations, far hills, fog, treeline and clearing; the hearth-tree seed, sapling, Hearth-Tree and village cottages; real nests for Body, Rest, Nourish, Mind and Order with guardians standing on them.
+- Guardians show their real art at every stage: star-egg, hatchling, young, grown, legendary. The guardian-comes-down scene uses each guardian's descent art. Minor spirits, the Heart and the messenger owl use their art too.
+- Potion cabinet: bottles stand on the cabinet's real shelves, tinted to each realm's color; a Labels list underneath holds Drink, Edit and the 7-day dots.
+- Quest board: the lantern-lit board with notices on parchment cards with pins. Map: journeys drawn on the real parchment map with peak landmarks.
+- App icon set as the page icon. Star-egg arrival lines updated.
+- Not used yet (no screen for them): adventure-log-page, storybook-cover, bookshelf, the full board-cork image, the constellations layer, the foreground layer and the young back views (they're used in the parallax test).
+
+## 1.4 — First real art (Nov 21, 2026)
+- Sebastian's hero art set is in: treeline, clearing, tent, campfire, the Heart, the young Iron Bear and young Moon-Moth, and the evening campfire scene. Files live in `art/` as WebP, named by asset id.
+- Placeholders swap to real art automatically when a file is listed in `ART` (ui-base.js). Guardians at Young stage and above use their Young art until later stages are drawn.
+- Camp: nests now sit around the fire instead of on top of it.
+
+## 1.3 — Placeholder name: Storybound (Nov 21, 2026)
+- The app is called **Storybound** for now (title, loading screen, version label, import message). Saved progress carries over.
+
+## 1.2 — The potion cabinet (Nov 20, 2026)
+- Potions (daily habits) have their own tab: a wooden cabinet with a bottle per potion. Tap a bottle to set it out for today, **Drink** when it's done, **Edit** to relabel or pour it out. Dots show the last 7 days.
+- The quest board is now only quests and journey steps; it shows how many potions are set out, with a link to the cabinet.
+- Trail and campfire list potions and quests separately; the campfire also lists potions you didn't set out, in case you took one anyway.
+- Bottom bar: Camp · Potions · + · Board · Map · Campfire.
+
+## 1.1 — The adventure day (Nov 20, 2026)
+- New daily loop. Morning: pick today's quests on the **quest board** and choose how far you'll travel (Short trek / Day's journey / Great expedition; this also sets your energy). Day: you're **out on the trail**; ticking is optional. Evening: at the **campfire**, tick what you did, write the **adventure log**, then **gather** the day's rewards.
+- Rewards: ticking something gives a small spark (10% of the XP) right away; the full XP, gold, essence and incense wait at the campfire. Skipped campfire? They stay banked until you gather.
+- Spirits arrive when you gather: minor spirits at the edge of the firelight, and guardians **come down from their constellations** (replaces "an egg arrived").
+- Habits are **potions**, tasks are **quests**, projects are **journeys** on a parchment **map**, with waypoints. 8 suggested roads (Learn Spanish, first 5K, six books, Library skill, emergency fund, ten dishes, clear the home, creative piece). AI can chart a route.
+- Unfinished quests and journey steps carry to tomorrow's board with no penalty.
+- **Quiet mode** (opt-in, off by default): long stretches away from the app add up to +25% essence. Opening the app never costs anything.
+- Home starts as a **campfire and tent**, then grows into a sapling, the Hearth-Tree, and a village once 3 guardians live there. Guardians' constellations fill the sky above the camp.
+- Prestige is now **Transcend**. Egg stage is now **Star-egg**.
+- New tabs: Camp · Board · Map · Campfire (Tools and You are buttons on Camp). New look: MedievalSharp + Alegreya, wood, parchment and lantern amber.
+- Debug: Gather now, Pretend 6 h away, Reset today's board, Quiet mode, camp stages.
+- Fixed: a `.wrap` style clash added 96px of empty space under some rows.
+
+## 1.0 · 2026-11-20 · first full draft
+Everything in the design doc, at first-draft depth, in one app. Placeholder art throughout (labeled boxes with asset names and sizes); your pixel avatar from avatar-engine.js is real.
+
+**Structure**
+- Files: `index.html`, `js/` (core engine, UI, tools, library, debug, avatar engine) and four content files you can edit without code: `content.json` (realms, tools, windows, powers, feats, spirits, practices, shop, origins, balance numbers), `messages.json` (every spoken line), `quiz.json`, `research.json`.
+- Navigation: Sanctuary · Today · Tools · You, plus a ＋ Capture button everywhere. Today shows up to 5 pinned tools.
+- Fresh saved data (new storage key). Export, import and download are in Settings.
+
+**Home and loop**
+- **Sanctuary scene:**
+  - 11 plots around the Heart: ruins, nests, tiers 1–5 and scenery for realms you turned off.
+  - Sky follows the time of day, with clear skies when every ritual is done, fog after a quiet week, shadow darkness, vines on neglected buildings, visitors, monuments and placed decor.
+  - Tap a plot to build, upgrade (essence threshold plus gold), rename or rebirth its spirit, or turn it into scenery.
+- **Rewards:**
+  - Routine windows (1.5× XP plus a chest chance), a streak bonus capped at +50%, and diminishing returns per realm per day.
+  - Fresh-start days (Monday, the 1st, your birthday) pay +25%. The monthly season realm earns double essence.
+- **Currencies:** gold (spend in the shop or your real-world reward shop), star shards (1 per level plus feats) and chests (windows, streak milestones, feats, bosses, challenges; never bought).
+- **Guardians:** incense attraction and nests, 5 stages, a choice of 3 forms at Young, moods, bonds, marks at Grown, and prestige rebirth at Legendary.
+- **Cultivation:** core stats, an aura (plus a ring per rank), body looks (build, eyes, color, a health bar) and breakthrough ranks with a focus-realm trial.
+- **Meridians (skill tree):** 33 powers across 3 rings per realm that open with guardian stages, 4 synergies and a weekly re-align. All 33 power effects work.
+- **Feats:** 22 (some hidden, rare ones get a full-screen moment) and equippable titles.
+- **Minor spirits:** 24 spirits, encounters that ride on quests you chose or suggestions you accepted, moment catches (dawn, Moonward, lessons, focus, practices, weekends, full moon, streaks, purification) and the Bestiary.
+- **Weekly boss:** HP from your recent weeks times difficulty. Your damage is multiplied by building tiers and rank. Resolved on Sunday.
+- **Shadows (Watchtower):** 4 templates or custom ones, feeding, levels 0–5, a good day pushes them back, purification after 30 quiet days plus a 7-day trial, tamed companions with allowances, and turning wild again after 3 hard weeks.
+- **Heart:** daily energy check-in, gentle mode, 1–3 suggestions from focus realms, up to 2 practice suggestions a day (skipped ones show up less), and read-aloud.
+- **Guardrails:** night lock with a 2-minute escape, a 10-minute session nudge, a monthly check-in and a Sunday reflection. Rest and sick days count.
+- **Settings:** accountability mode (decision 9) and difficulty (Cozy, Standard, Heroic).
+
+**Tools (gradual unlock; Skip ahead always works)**
+- **Capture inbox** with voice dictation and a suggested destination for each item.
+- **Rituals:** edit and add your own as "After X, I…" cues, a calendar and 66-day "rooted" progress.
+- **Focus room:** Pomodoro timer, live-generated ambient sound (rain, brown noise, fire, forest), calm or black full screen, and spirit company.
+- **Codex Library:** AI course writer, streamed lessons, trials, spaced-repetition flashcards, ask the tutor, read-aloud, a reading list, and "make it a skill boss".
+- **Research Library:** 41 entries (4 verified), search, a personal shelf, flags and a submission queue.
+- **Life tools:** Garden kitchen, Workout log (personal records), People (cadence, birthdays), Treasury (budget, no-spend days, savings, reward shop, golden chest) and Idea boards (images).
+- **Campaigns:** project and skill bosses with WOOP plans and monuments.
+- **Shrine garden:** 19 practices with guided steps, timers, a breathing circle and "Why this works" cards.
+- **Chronicle:** journal, weekly reflection, monthly check-in and your year.
+- **Smaller logs:** Sleep log, Language practice (phrasebook, Polyglot's Step) and Outings (nature minutes against 120 a week).
+- **Personal challenges:** the Heart turns your words into a beast (AI, or a template without it) that you approve and fight with real actions. Includes a care note and a 988 support message if serious words appear.
+- **Shop and wardrobe:** chests, decor (tiered by the Treasury), the 4 hero classes as outfit sets, looks, and placing decor.
+- **Origins and chapters:** 5 origins suggested from your traits and chapters, with an origin story that unlocks with progress.
+- **Platform page:** what waits for a phone or desktop app.
+
+**Debug** (tap the version label 5 times): clock, night lock, per-realm essence, nest, egg and grow, incense, XP, gold, shards, chests, feats, spirits, shadows, bosses, energy, unlock all, intro skip, presets (day 1, two weeks in, a month in, returning) and reset.
+
+**Known limits in this draft:** messengers are in-app banners, not pop-ups. Screen time is entered by hand. Social features, guilds and raids are not built yet. Balance numbers are first guesses.
+
+## 0.3 · 2026-11-19
+The Heart introduces itself, asks about you, and starts adjusting to you.
+
+- **The Heart's introduction** replaces the setup screen. It takes about 3 minutes and walks through: energy, then which realms you want, then how each one is going and whether you want to change it, then a 20-question Big Five, then your natural sleep times on free days, then up to 3 suggested focus realms you can swap.
+- **Big Five:** the Mini-IPIP (Donnellan and colleagues, 2006), from the public-domain IPIP. The items are word-for-word and checked against the published list. They live in `quiz.json`; keep their wording as is.
+- **Chronotype:** mid-sleep on free days, the standard measure, with our own wording. The early/middle/late cut-offs are approximate.
+- **Focus realms (max 3)** get the Heart's suggestions. The cap is based on Dalton and Spiller (2012); the number 3 itself is a design choice. You can edit them under You.
+- **Daily energy check-in** on the Heart card, with a "change" link.
+  - Low switches on **gentle mode**: gentle Heart lines, 2 tiny steps (+5 XP each, no realm), the incense and nests hidden, and quests folded away under "can wait".
+  - Okay or good gives 2–3 suggestions from your focus realms. Add one as a quest, or × to skip it for today.
+  - Suggestions stay the same all day. Add or × removes one; nothing replaces it.
+- **Traits gently shape the app:**
+  - High orderliness: 3 suggestions on good days instead of 2.
+  - Lower calm: a tiny step first on okay days.
+  - High sociability: Kin suggestions even outside your focus.
+- **New "You" tab:**
+  - Core stats per realm: the square root of half its lifetime essence, never shrinking. Each realm gets a stat label; Wealth uses PRS (prosperity) for now, because "Gold" is already the currency.
+  - An aura glow on the avatar placeholder, from your last 10 days. Both unlock with your first guardian.
+  - Focus realms, traits with "backed by research" labels, rhythm, and three just-for-fun chapters.
+- **Chapters,** written for Life RPG and stored in `quiz.json`: Your type (16-type style, 12 pairs), Your drive (nine-type style, 2 questions) and Your element (Air, Fire or Earth, 5 questions). Results only set looks and story, later.
+- **Message file:** new Heart lines for the intro, energy replies, suggestion pools per realm, and core and aura lines.
+- **Debug:** energy now sets today's check-in. Added "Redo Heart intro" and "Skip intro (sample answers)". Presets keep your intro answers.
+- **Fresh data:** 0.3 starts with fresh saved data (new storage key).
+
+## 0.2 · 2026-11-19
+Spirits are now attracted, not handed out. Plus a calendar, gradual unlocking and the night lock.
+
+- **Setup** asks which realms you want. Unchosen realms never appear. There's no starting spirit.
+- **Realm essence:** every action feeds its own realm (gym → Body, cooking → Nourish).
+- **Nests:** each realm's building can be built once its essence reaches a total. The first nest needs 30, later ones 150. Essence isn't spent. Building names come from `messages.json` (Bedchamber for Rest, Speaking tower for Voices, as suggested in the design doc's Review first section).
+- **Incense:** every action fills one burner. It shows the scent mix of the last 7 days as odds, e.g. "Iron 60%". When it's full, an egg arrives at an open nest with no guardian, picked by those odds. A realm with at least 30% share that misses twice is guaranteed the next time. The first egg needs only 40 incense; later ones need 150.
+- **Guardians:** several spirits, each grown by its own realm's essence since its egg arrived, with a 10-essence head start. Only one egg waits at a time. Each guardian has its own mood. There are scenes for a nest built, an egg arriving, hatching and evolving.
+- **Calendar tab:** 5 weeks, Monday first, shaded by how much you did. You can filter by ritual. It also shows your streak.
+- **Gradual unlocking:** Calendar unlocks after 3 active days, Focus after 6, Library after 9. Locked tabs show "unlocks in N days" and a Skip ahead button. Focus and Library are still empty slots.
+- **Night lock:** the app shows a calm sleep screen from 11 PM, or from when you check "Screens off" after 9 PM, until 6 AM. "Log one thing" opens it for 2 minutes.
+- **Debug additions:** a night lock switch; per-realm essence, a free nest, spawn egg and grow; fill incense; redo realm setup; unlocks back to automatic.
+- **Fresh data:** 0.2 starts with fresh saved data (new storage key). XP now goes 100% to the action's realm essence.
+
+Not yet: minor spirits, the Bestiary, encounters and gold. They come after the Sanctuary.
+
+## 0.1 · 2026-11-19
+First playable slice: one Today screen.
+
+- **Today screen:** a line from the Heart, your mantra for the time of day, level, XP bar, title and streak.
+- **Rituals:** your six routine targets, one tap each (tap again to undo). Each has a realm and an XP value.
+- **Quests:** add a task with a size (small 10, medium 20, big 40 XP) and a realm. Check it off or delete it.
+- **One spirit:** you pick its realm at setup (Rest is preselected). Every check-off feeds it essence: 50% of the XP for its own realm, 10% for others. Five stages (hatches at 100 essence) and a mood based on days since you last did something. The hatch and evolve scenes use lines from the message file.
+- **Message file:** every Heart and spirit line, the mantras and the titles live in `messages.json`, grouped by speaker and situation, with variables. Missing lines show as `[missing: …]`.
+- **Placeholder art:** each image is a labeled box with its asset name and size, e.g. `spirit-moth-stage1 · 128×128`, `heart-ember · 64×64`, `egg-bear · 96×96`.
+- **Log-based data:** every action is one log entry (what, when, realm, XP, essence). XP, essence, streak and mood are all computed from the log.
+- **Debug panel:** tap "Life RPG 0.1" at the bottom 5 times, or add `#debug` to the link. It has a fake clock (set the time, jump hours or days), XP and essence, level up, grow spirit, a preview of any message, an energy override, unlock switches, presets (day 1, two weeks in, back after 14 quiet days), a full reset and a live log.
+- **Unlock slots:** the habit calendar, focus room and library appear as tabs when switched on in debug. They are empty slots for now.
+
+Saved in this browser only. Tuning numbers (XP, essence shares, stage thresholds) are at the top of the script under CONFIG.
+
+### Next
+- 0.2: streak calendar and the night lock after Moonward.
+- 0.3: the Heart's energy check-in and gentle mode.
+- 0.4: focus room.
+- 0.5: the Codex moves in as the Library.
