@@ -16,7 +16,7 @@ function chronoOf(sleep, wake) {
 }
 function timeOptions(fromH, toH, sel) { const out = [], end = (toH <= fromH ? toH + 24 : toH) * 60; for (let m = fromH * 60; m <= end; m += 30) { const v = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`; out.push(`<option value="${v}" ${v === sel ? "selected" : ""}>${fmtMin(m)}</option>`); } return out.join(""); }
 const shortTime = (hhmm) => fmtTime(hhmm).replace(":00", "").replace(":30", ":30");
-let introShownStep = -1; // the card slides in only when the step changes, not on every tap
+let introShownStep = -1, introEnter = true; // the card slides in only when the step changes, not on every tap
 function introRerender(act, arg) { // redraw in place after a tap, keeping focus and scroll
   const card = $(".intro-card"), top = card ? card.scrollTop : 0, y = window.scrollY;
   render();
@@ -24,7 +24,7 @@ function introRerender(act, arg) { // redraw in place after a tap, keeping focus
   const b = $(`.intro [data-act="${act}"][data-arg="${CSS.escape(arg)}"]`); if (b) b.focus({ preventScroll: true });
 }
 function introCard(title, line, body, foot) {
-  const st = introState(), enter = st.step !== introShownStep; introShownStep = st.step;
+  const st = introState(), enter = st.step !== introShownStep; introShownStep = st.step; introEnter = enter;
   const dots = INTRO_STEPS.map((_, i) => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("");
   return `<div class="intro"><div class="intro-art" aria-hidden="true"></div>
     <section class="intro-card${enter ? " enter" : ""}" aria-labelledby="inTitle"><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
@@ -45,7 +45,10 @@ function renderIntro() {
       `<button class="gold wide" data-act="inNext" ${st.wake && st.sleep ? "" : "disabled"}>Next</button><button class="linkish" data-act="inSkipTime">Skip for now</button>`);
   } else h = introCard("Last one: how's your energy today?", "Low days count too. I'll keep today's suggestions the right size.",
     `<div class="intro-energy">${[["low", "Low", "Keep it tiny"], ["okay", "Okay", "A few small steps"], ["good", "Good", "Ready for more"]].map(([v, l, d]) => `<button data-act="inEnergy" data-arg="${v}"><b>${l}</b><small>${d}</small></button>`).join("")}</div>`);
-  $("#app").innerHTML = h;
+  const card = $("#app .intro-card");
+  if (card && !introEnter) { // same step: swap only the card's contents so nothing flashes or slides in again
+    const tmp = document.createElement("div"); tmp.innerHTML = h; card.innerHTML = tmp.querySelector(".intro-card").innerHTML;
+  } else $("#app").innerHTML = h;
   const f = $("#inName"); if (f && !st.name) f.focus({ preventScroll: true });
 }
 const introGo = (d) => { const st = introState(); st.step = clamp(st.step + d, 0, INTRO_STEPS.length - 1); persist(); render(); window.scrollTo(0, 0); };

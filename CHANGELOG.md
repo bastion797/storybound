@@ -1,5 +1,8 @@
 # Storybound — changelog
 
+## 2.0 preview 3.1 — Steady intro (Dec 20, 2026)
+- Tapping an option in the intro now only updates that card in place. The card no longer redraws, fades or slides in again; it only animates when you move to the next step.
+
 ## 2.0 preview 3 — Sebastian's sticker art (Dec 20, 2026)
 - **Living camp:** the camp is now built from Sebastian's separate layers. The bear breathes, tilts its head and blinks, the fire flickers, the star-egg rocks with a pulsing glow, and the tent sways a little. All of it stops when motion is off or the device asks for reduced motion.
 - **All five guardians in all five stages** (star-egg, hatchling, young, grown, legendary) in the new sticker style, replacing the felt stand-ins.
