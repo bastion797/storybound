@@ -119,7 +119,7 @@ function mapSvg(list) {
       <path d="M${end[0] - 16} ${end[1] - 8}L${end[0] - 4} ${end[1] - 34} ${end[0] + 3} ${end[1] - 22} ${end[0] + 8} ${end[1] - 28} ${end[0] + 17} ${end[1] - 8}Z" fill="#6f86c9" stroke="#1a1430" stroke-width="2.4" stroke-linejoin="round"/><path d="M${end[0] - 9} ${end[1] - 20}L${end[0] - 4} ${end[1] - 34} ${end[0] + 1} ${end[1] - 25}Z" fill="#fff1cd"/><text x="${end[0]}" y="${end[1] - 44}" text-anchor="middle" class="mapt">${esc(j.dest.length > 22 ? j.dest.slice(0, 21) + "…" : j.dest)}</text>
       <text x="${pts[0][0]}" y="${pts[0][1] + 22}" text-anchor="middle" class="maps">${esc(j.name.length > 20 ? j.name.slice(0, 19) + "…" : j.name)}</text></g>`;
   }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" class="sanct parchment" role="img" aria-label="Parchment map of your journeys"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="16" fill="#fff1cd" stroke="#1a1430" stroke-width="5"/><rect x="12" y="12" width="${W - 24}" height="${H - 24}" rx="10" fill="none" stroke="#d9b98a" stroke-width="2" stroke-dasharray="7 6"/>${routes || `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="maps">No roads drawn yet. Chart one below or take a suggested road.</text>`}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="sanct parchment" role="img" aria-label="Parchment map of your journeys"><image href="art/map-parchment.webp" width="${W}" height="${H}" preserveAspectRatio="none"/>${routes || `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="maps">No roads drawn yet. Chart one below or take a suggested road.</text>`}</svg>`;
 }
 function journeyPanel(j) {
   const nx = nextStep(j), walked = j.steps.filter((s) => s.entry).length, k = "j:" + j.id;
@@ -190,9 +190,9 @@ function renderCampfire() {
 }
 
 /* =================== Potion cabinet (daily habits, kept apart from the quest board) =================== */
-const BOTTLE_SVG = `<svg class="bottle" viewBox="0 0 40 50" aria-hidden="true"><path d="M15 3h10v10l9 12a14 14 0 0 1-11 22h-6A14 14 0 0 1 6 25l9-12z" fill="#e8f1ff" stroke="#1a1430" stroke-width="3" stroke-linejoin="round"/><path d="M8 29h24a12 12 0 0 1-10 16h-4A12 12 0 0 1 8 29z" fill="var(--c)"/><path d="M13 1h14v6H13z" fill="#b5754a" stroke="#1a1430" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 27q-2 6 1 11" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+const BOTTLE_IMG = `<i class="liq"></i><img class="bottle" src="art/potion-bottle.webp" alt="" draggable="false">`;
 function bottleArt(col, state, size = 46) { // state: "rest" (on the shelf), "chosen" (set out for today), "taken" (drunk today)
-  return `<span class="pbt ${state}" style="--c:${col};width:${size}px;height:${Math.round(size * 1.25)}px">${BOTTLE_SVG}${state === "taken" ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10" fill="none" stroke="#f2e6cc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</span>`;
+  return `<span class="pbt ${state}" style="--c:${col};width:${size}px;height:${Math.round(size * 1.25)}px">${BOTTLE_IMG}${state === "taken" ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10" fill="none" stroke="#f2e6cc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</span>`;
 }
 const potionWeek = (id) => [...Array(7)].map((_, i) => !!ritualEntry(id, addDays(clock.today(), i - 6)));
 ACT.drink = (id) => { const k = "p:" + id; if (!isPicked(k)) togglePick(k); ACT.ritual(id); };
@@ -210,11 +210,11 @@ ACT.pourOut = async (id) => {
   if (!(await confirmBox(`Pour out ${r.label}? Days you already took it keep their rewards.`, "Pour it out", "Keep it"))) return;
   S.rituals = S.rituals.filter((x) => x.id !== id); for (const d of Object.keys(S.plans)) S.plans[d].picks = S.plans[d].picks.filter((k) => k !== "p:" + id); persist(); render();
 };
-const SHELF_Y = [36, 55, 77, 93]; // where the shelves are in potion-cabinet art, % from the top
+const SHELF_Y = [33.8, 48.8, 63.2, 77.9]; // where the shelves are in potion-cabinet art, % from the top
 function potionState(r) { return ritualEntry(r.id) ? "taken" : isPicked("p:" + r.id) ? "chosen" : "rest"; }
 function potionBottle(r, slot) {
   const st = potionState(r), row = Math.floor(slot / 3), col = slot % 3;
-  return `<button class="pslot ${st}" style="left:${[23, 50, 77][col]}%;top:${SHELF_Y[row]}%" data-act="pick" data-arg="p:${r.id}" ${st === "taken" ? "disabled" : ""} aria-pressed="${st !== "rest"}" aria-label="${st === "chosen" ? "Put back" : "Set out for today"}: ${esc(r.label)}">${bottleArt(R(r.realm).color, st, 50)}<span class="pname">${esc(r.label)}</span></button>`;
+  return `<button class="pslot ${st}" style="left:${[33, 50, 67][col]}%;top:${SHELF_Y[row]}%" data-act="pick" data-arg="p:${r.id}" ${st === "taken" ? "disabled" : ""} aria-pressed="${st !== "rest"}" aria-label="${st === "chosen" ? "Put back" : "Set out for today"}: ${esc(r.label)}">${bottleArt(R(r.realm).color, st, 46)}<span class="pname">${esc(r.label)}</span></button>`;
 }
 function potionRow(r) {
   const st = potionState(r), wk = potionWeek(r.id);

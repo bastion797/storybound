@@ -146,7 +146,7 @@ function incenseCard() {
 }
 function nestsCard() {
   const cost = nestCost(), open = chosenRealms().filter((r) => !S.nests[r]).sort((a, b) => lifetimeEssence(b) - lifetimeEssence(a));
-  const row = (r) => { const es = lifetimeEssence(r); return `<div class="li row"><div class="grow"><b>${esc(R(r).building)}</b> ${realmChip(r)}${bar((es / cost) * 100)}<div class="small muted">${Math.min(es, cost)} / ${cost} essence</div></div>${es >= cost ? `<button class="btn sm" data-act="build" data-arg="${r}">Build</button>` : ""}</div>`; };
+  const row = (r) => { const es = lifetimeEssence(r); return `<div class="li row">${artFor("nest-" + r) ? ph("nest-" + r, 52, 52, 1, "flex:0 0 52px;" + (S.nests[r] ? "" : "filter:grayscale(.7) brightness(.8)")) : ""}<div class="grow"><b>${esc(R(r).building)}</b> ${realmChip(r)}${bar((es / cost) * 100)}<div class="small muted">${Math.min(es, cost)} / ${cost} essence</div></div>${es >= cost ? `<button class="btn sm" data-act="build" data-arg="${r}">Build</button>` : ""}</div>`; };
   return `<div class="card list">${open.slice(0, 3).map(row).join("") || `<div class="li small muted">Every chosen realm has a nest.</div>`}${open.length > 3 ? `<details><summary>${open.length - 3} more</summary>${open.slice(3).map(row).join("")}</details>` : ""}</div>
     <div class="small muted" style="margin:6px 2px">Building needs essence but doesn't spend it. ${Object.keys(S.nests).length ? "Later nests need " + C.nests.later + "." : "Your first nest only needs " + C.nests.first + "."}</div>`;
 }

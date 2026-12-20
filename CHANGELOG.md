@@ -1,5 +1,12 @@
 # Storybound — changelog
 
+## 2.0 preview 3 — Sebastian's sticker art (Dec 20, 2026)
+- **Living camp:** the camp is now built from Sebastian's separate layers. The bear breathes, tilts its head and blinks, the fire flickers, the star-egg rocks with a pulsing glow, and the tent sways a little. All of it stops when motion is off or the device asks for reduced motion.
+- **All five guardians in all five stages** (star-egg, hatchling, young, grown, legendary) in the new sticker style, replacing the felt stand-ins.
+- New art for the minor spirits (10 so far), the five nests (shown in Spirits and nests), the Heart ember, the quest board header, the potion cabinet, potion bottles (filled with each realm's colour), the map parchment and the evening campfire.
+- New app icon from Sebastian's art.
+- Still stand-ins: the "a guardian comes down" scenes, the other 14 minor spirits, and nests for the other 6 realms.
+
 ## 2.0 preview 2 — No AI, smoother intro (Dec 20, 2026)
 - **No AI anywhere.** The AI tutor, course writer, "ask the tutor", AI journey routes, AI quest breakdowns and AI challenge beasts are gone. The Library now has a **Course shelf** of pre-written courses from `content.json` ("courses"), each with its own lessons, trial questions and flashcards, added only after review. Quest breakdown and challenges use their built-in templates.
 - **New intro:** four quick taps over the camp scene instead of the long quiz. Your name, up to three things to grow, rough wake and sleep times (skippable), and today's energy, then straight to camp. The 20-statement traits quiz is now optional, under You.

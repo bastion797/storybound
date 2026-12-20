@@ -15,6 +15,13 @@ const PINE = '<g id="pine" stroke="#020f30" stroke-width="4" stroke-linejoin="ro
 function ridgeTrees() { let s = ""; for (let i = 0; i < 27; i++) s += `<path fill="#06367a" transform="translate(${i * 18} ${(55 + 65 * Math.sin(i / 8) + 17 * Math.sin(i * 5)).toFixed(1)})" d="M0 0L16 35 9 32 23 58 14 55 29 85H-29L-14 55 -23 58 -9 32 -16 35Z"/>`; return s; }
 const CAMP_RIDGE = ridgeTrees();
 
+/* Sebastian's camp layers (941×1672 space, cropped; x y w h). Back to front: tent, flames, logs, egg + glow, bear body, head (blink swaps the whole head). */
+const CL = { tent: [412, 483, 529, 614], flames: [364, 787, 254, 356], logs: [287, 1092, 405, 166], egg: [675, 968, 221, 257], glow: [679, 921, 220, 231], body: [8, 889, 366, 323], head: [36, 722, 361, 294] };
+const clImg = (file, k, cls = "") => { const [x, y, w, h] = CL[k]; return `<image ${cls ? `class="${cls}" ` : ""}href="art/camp-${file}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`; };
+const CAMP_LAYERS = `<g class="cl-tent">${clImg("tent", "tent")}</g><g class="cl-flames">${clImg("flames", "flames")}</g>${clImg("fire-logs", "logs")}
+  <g class="cl-egg">${clImg("egg", "egg")}${clImg("egg-glow", "glow", "cl-glow")}</g>
+  <g class="cl-bear"><g class="cl-body">${clImg("bear-body", "body")}</g><g class="cl-head">${clImg("bear-head", "head", "cl-open")}${clImg("bear-eyes-closed", "head", "cl-shut")}</g></g>`;
+
 const ICON = {
   gold: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffa82c"/><circle cx="10" cy="10" r="6" fill="#ffe867"/></svg>',
   shard: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#9ff9ff" d="M10 0L19 9 10 20 1 9Z"/><path fill="#6297fb" d="M10 0V20L19 9Z"/></svg>',
@@ -57,7 +64,7 @@ function campScene() {
   return `<div class="camp-board" id="campBoard">
     <img id="cValley" class="plane" data-depth="3" src="art/scene-valley.webp" alt="" draggable="false">
     <svg class="plane" data-depth="7" width="460" height="250" style="top:260px;left:-35px" viewBox="0 0 460 250" aria-hidden="true"><path fill="#092766" d="M0 16L36 88 48 76 68 110 100 120 127 149 156 137 182 167 231 134 245 141 300 107 329 95 352 111 460 0V250H0Z"/>${CAMP_RIDGE}</svg>
-    <svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true"><clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/scene-camp.webp" width="941" height="1672" clip-path="url(#campEdge)"/></svg>
+    <svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true"><clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/camp-clearing.webp" width="941" height="1672" clip-path="url(#campEdge)"/>${CAMP_LAYERS}</svg>
     <div class="plane" id="cGlow" data-depth="14"></div><div class="plane" id="cSparks" data-depth="14">${sparks}</div>
     <svg class="plane" id="cNear" data-depth="34" viewBox="0 0 470 550" aria-hidden="true"><defs>${PINE}</defs><use href="#pine" transform="translate(0 36) scale(.79 .68)"/><use href="#pine" transform="translate(470 -48) scale(-.83 .78)"/></svg>
     <button class="hot" id="cStars" data-act="campSheet" data-arg="stars" aria-label="The Iron Bear constellation"></button>

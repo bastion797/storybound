@@ -54,8 +54,8 @@ nav.tabs .dot { background: #ff7751; box-shadow: 0 0 0 2px var(--contour); }
 
 /* quest board: wooden frame, cork, ivory notice stickers */
 .board-art { margin: 0; }
-.board-roof { background: #a8582e; border: 3px solid var(--contour); border-radius: 18px 18px 6px 6px; box-shadow: inset 0 4px #d07a45; padding: 8px; text-align: center; }
-.board-roof span { display: inline-block; background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 12px; padding: 3px 16px; font: 700 18px var(--title); transform: rotate(-2deg); }
+.board-roof { position: relative; z-index: 1; aspect-ratio: 4 / 1; background: url(../art/board-header.webp) center / 100% 100% no-repeat; margin-bottom: -5.5%; pointer-events: none; }
+.board-roof span { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); white-space: nowrap; color: var(--ink); font: 700 clamp(15px, 4.6vw, 22px) var(--title); }
 .corkboard { margin: 0 4%; background: radial-gradient(circle at 50% 0%, #ffce5140, transparent 60%), radial-gradient(#b5753f 1.2px, transparent 1.6px) 0 0 / 9px 9px, #c98a52; border-left: 9px solid #8a4524; border-right: 9px solid #8a4524; outline: 3px solid var(--contour); box-shadow: inset 0 0 0 3px #6d3519; }
 .cb-h { font: 700 16px var(--title); color: var(--ivory); text-shadow: 0 2px 0 var(--contour); } .cb-h span { color: #ffe9c0; font-weight: 600; }
 .notice-card { background: var(--ivory); border: 3px solid var(--contour); border-radius: 12px; padding: 22px 10px 12px; box-shadow: 0 4px 0 #6d3519; filter: none; }
@@ -67,11 +67,13 @@ nav.tabs .dot { background: #ff7751; box-shadow: 0 0 0 2px var(--contour); }
 .setout { border-color: var(--contour); box-shadow: 0 6px 0 #030a24, 0 10px 24px #000a; }
 
 /* potion cabinet: drawn in CSS so it matches the sticker style */
-.cabinet-art { aspect-ratio: 3 / 3.6; background-color: #5a2f1c; background-image: linear-gradient(transparent calc(36% - 1px), #1a1430 calc(36% - 1px) 36%, #c97a45 36% calc(36% + 9px), #1a1430 calc(36% + 9px) calc(36% + 12px), transparent calc(36% + 12px)), linear-gradient(transparent calc(55% - 1px), #1a1430 calc(55% - 1px) 55%, #c97a45 55% calc(55% + 9px), #1a1430 calc(55% + 9px) calc(55% + 12px), transparent calc(55% + 12px)), linear-gradient(transparent calc(77% - 1px), #1a1430 calc(77% - 1px) 77%, #c97a45 77% calc(77% + 9px), #1a1430 calc(77% + 9px) calc(77% + 12px), transparent calc(77% + 12px)), linear-gradient(transparent calc(93% - 1px), #1a1430 calc(93% - 1px) 93%, #c97a45 93% calc(93% + 9px), #1a1430 calc(93% + 9px) calc(93% + 12px), transparent calc(93% + 12px)), radial-gradient(ellipse at 50% 20%, #ffce5126, transparent 60%); border: 4px solid var(--contour); border-radius: 26px 26px 12px 12px; box-shadow: inset 0 0 0 8px #a8582e, inset 0 0 0 11px var(--contour), 0 5px 0 #030a24; background-clip: padding-box; }
-.cabinet-art::before { content: "Potions"; position: absolute; top: 18px; left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 12px; padding: 2px 14px; font: 700 17px var(--title); }
-.pslot .pname { font: 800 11px var(--head); color: var(--ivory); text-shadow: 0 2px 0 var(--contour); }
-.pbt svg.bottle { position: static; width: 100%; height: 100%; filter: drop-shadow(0 3px 0 #030a24); }
-.pbt.taken svg.bottle { opacity: .55; }
+.cabinet-art { aspect-ratio: 900 / 1100; background: url(../art/potion-cabinet.webp) center / 100% 100% no-repeat; border: 0; box-shadow: none; border-radius: 0; }
+.pslot { width: 17%; }
+.pslot .pname { font: 800 10.5px var(--head); color: var(--ivory); text-shadow: 0 2px 0 var(--contour); }
+.pbt img.bottle { position: relative; z-index: 1; filter: drop-shadow(0 3px 0 #030a24); }
+.pbt i.liq { display: block; position: absolute; left: 22%; right: 16%; top: 40%; bottom: 14%; border-radius: 50%; background: linear-gradient(#e6f0ff66 0 26%, color-mix(in srgb, var(--c) 55%, #fff) 26% 33%, var(--c) 33%); mix-blend-mode: normal; opacity: 1; z-index: 0; }
+.pbt.rest i.liq { filter: saturate(1.2); } .pbt.taken i.liq { background: linear-gradient(#e6f0ff66 0 76%, var(--c) 76%); } .pbt.taken img.bottle { opacity: .85; }
+.pbt > svg { z-index: 2; }
 .pslot.chosen .pbt { filter: drop-shadow(0 0 8px #ffe58a); }
 .pweek i { border: 2px solid #3a4f8a; } .pweek i.on { background: var(--ok); border-color: var(--contour); }
 .cab-empty { color: var(--ivory); text-shadow: 0 2px 0 var(--contour); }
@@ -79,7 +81,7 @@ nav.tabs .dot { background: #ff7751; box-shadow: 0 0 0 2px var(--contour); }
 /* map and campfire */
 .maptable { border-radius: 18px; box-shadow: 0 5px 0 #030a24; }
 .mapt { font: 700 11px var(--title); fill: #26192f; } .maps { font: 600 9.5px var(--head); fill: #6a5a44; }
-.fire-banner { height: 210px; background: url(../art/scene-camp.webp) 50% 56% / 150% auto no-repeat, #051652; }
+.fire-banner { aspect-ratio: 16 / 9; background: url(../art/campfire-evening.webp) center / cover no-repeat, #051652; }
 .parchment-card { background: var(--ivory); border-color: var(--contour); color: var(--ink); }
 .parchment-card textarea { background: var(--ivory2); border-color: #c9a87a; color: var(--ink); }
 .parchment-card .pin { background: var(--ivory2); color: var(--ink); border-color: #c9a87a; }
@@ -105,7 +107,25 @@ body.camp-mode #app { max-width: none; padding: 0; margin: 0; }
 #cSparks i { position: absolute; width: 4px; height: 7px; background: #ffe572; border-radius: 70% 10%; box-shadow: 0 0 6px orange; animation: campRise 3s linear infinite; }
 @keyframes campPulse { to { opacity: .27; } }
 @keyframes campRise { from { opacity: 0; } 25% { opacity: 1; } to { opacity: 0; transform: translate(18px, -108px) rotate(180deg); } }
-.camp.still #cGlow, .camp.still #cSparks i { animation: none; } .camp.still #cSparks { display: none; }
+/* living camp layers */
+#cCamp g { transform-box: fill-box; }
+.cl-tent { transform-origin: 100% 100%; animation: clTent 6s ease-in-out infinite alternate; }
+.cl-flames { transform-origin: 50% 100%; animation: clFlame .9s ease-in-out infinite alternate; }
+.cl-egg { transform-origin: 50% 100%; animation: clEgg 3.2s ease-in-out infinite; }
+.cl-glow { mix-blend-mode: screen; animation: clGlow 1.6s ease-in-out infinite alternate; }
+.cl-body { transform-origin: 50% 100%; animation: clBreath 3.6s ease-in-out infinite; }
+.cl-head { transform-origin: 50% 90%; animation: clHead 3.6s ease-in-out infinite; }
+.cl-shut { opacity: 0; animation: clBlink 5.3s steps(1) infinite; }
+.cl-open { animation: clBlinkOpen 5.3s steps(1) infinite; }
+@keyframes clTent { from { transform: skewX(0deg); } to { transform: skewX(-.8deg); } }
+@keyframes clFlame { 0% { transform: scale(1, 1) skewX(0); } 40% { transform: scale(1.03, .96) skewX(1.5deg); } 100% { transform: scale(.98, 1.05) skewX(-1.5deg); } }
+@keyframes clEgg { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } 90% { transform: rotate(-1.5deg); } }
+@keyframes clGlow { from { opacity: 1; } to { opacity: .35; } }
+@keyframes clBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.03); } }
+@keyframes clHead { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(-1.5deg); } }
+@keyframes clBlink { 0% { opacity: 0; } 92% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes clBlinkOpen { 0% { opacity: 1; } 92% { opacity: 0; } 95% { opacity: 1; } }
+.camp.still #cGlow, .camp.still #cSparks i, .camp.still #cCamp g, .camp.still #cCamp image { animation: none; } .camp.still #cSparks { display: none; } .camp.still .cl-shut { opacity: 0; } .camp.still .cl-glow { opacity: .8; }
 .camp-board .hot { position: absolute; border: 0; background: transparent; border-radius: 30px; cursor: pointer; }
 .camp-board .hot:focus-visible { outline: 3px solid #5fe0ff; }
 #cStars { top: 136px; left: 220px; width: 135px; height: 115px; }
