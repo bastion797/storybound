@@ -5,6 +5,7 @@
 - **All five guardians in all five stages** (star-egg, hatchling, young, grown, legendary) in the new sticker style, replacing the felt stand-ins.
 - New art for the minor spirits (10 so far), the five nests (shown in Spirits and nests), the Heart ember, the quest board header, the potion cabinet, potion bottles (filled with each realm's colour), the map parchment and the evening campfire.
 - New app icon from Sebastian's art.
+- The intro no longer slides in again on every tap; it only animates when you move to the next step, and keeps your place.
 - Still stand-ins: the "a guardian comes down" scenes, the other 14 minor spirits, and nests for the other 6 realms.
 
 ## 2.0 preview 2 — No AI, smoother intro (Dec 20, 2026)

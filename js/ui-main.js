@@ -16,11 +16,18 @@ function chronoOf(sleep, wake) {
 }
 function timeOptions(fromH, toH, sel) { const out = [], end = (toH <= fromH ? toH + 24 : toH) * 60; for (let m = fromH * 60; m <= end; m += 30) { const v = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`; out.push(`<option value="${v}" ${v === sel ? "selected" : ""}>${fmtMin(m)}</option>`); } return out.join(""); }
 const shortTime = (hhmm) => fmtTime(hhmm).replace(":00", "").replace(":30", ":30");
+let introShownStep = -1; // the card slides in only when the step changes, not on every tap
+function introRerender(act, arg) { // redraw in place after a tap, keeping focus and scroll
+  const card = $(".intro-card"), top = card ? card.scrollTop : 0, y = window.scrollY;
+  render();
+  const c2 = $(".intro-card"); if (c2) c2.scrollTop = top; window.scrollTo(0, y);
+  const b = $(`.intro [data-act="${act}"][data-arg="${CSS.escape(arg)}"]`); if (b) b.focus({ preventScroll: true });
+}
 function introCard(title, line, body, foot) {
-  const st = introState();
+  const st = introState(), enter = st.step !== introShownStep; introShownStep = st.step;
   const dots = INTRO_STEPS.map((_, i) => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("");
   return `<div class="intro"><div class="intro-art" aria-hidden="true"></div>
-    <section class="intro-card" aria-labelledby="inTitle"><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
+    <section class="intro-card${enter ? " enter" : ""}" aria-labelledby="inTitle"><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
       <h1 id="inTitle">${esc(title)}</h1>${line ? `<p class="intro-line">${esc(line)}</p>` : ""}${body}${foot || ""}</section></div>`;
 }
 function renderIntro() {
@@ -45,8 +52,8 @@ const introGo = (d) => { const st = introState(); st.step = clamp(st.step + d, 0
 ACT.inBack = () => introGo(-1);
 ACT.inNext = () => introGo(1);
 SUB.inName = (d) => { const st = introState(); st.name = (d.name || "").trim().slice(0, 24); persist(); introGo(1); };
-ACT.inFocus = (r) => { const st = introState(); if (st.focus.includes(r)) st.focus = st.focus.filter((x) => x !== r); else if (st.focus.length < FOCUS_MAX) st.focus.push(r); else toast(`Up to ${FOCUS_MAX}. Tap one to swap it out.`); persist(); render(); };
-ACT.inTime = (a) => { const [k, t] = a.split("|"), st = introState(); st[k] = t; persist(); render(); };
+ACT.inFocus = (r) => { const st = introState(); if (st.focus.includes(r)) st.focus = st.focus.filter((x) => x !== r); else if (st.focus.length < FOCUS_MAX) st.focus.push(r); else toast(`Up to ${FOCUS_MAX}. Tap one to swap it out.`); persist(); introRerender("inFocus", r); };
+ACT.inTime = (a) => { const [k, t] = a.split("|"), st = introState(); st[k] = t; persist(); introRerender("inTime", a); };
 ACT.inSkipTime = () => { const st = introState(); st.wake = ""; st.sleep = ""; introGo(1); };
 ACT.inEnergy = (e) => { finishIntro(e); };
 function finishIntro(energy) {
