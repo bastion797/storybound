@@ -163,7 +163,35 @@ async function boot() {
 }
 window.addEventListener("hashchange", () => { if (location.hash === "#debug") openDebug(true); });
 boot();
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if (window.Capacitor) { // the Android app ships its files inside the APK, so it needs no offline cache; clear any old one
+    navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+    if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {});
+  } else {
+    const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; if (typeof flushSave === "function") flushSave(); location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => { r.update(); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update(); }); }).catch(() => {});
+  }
+}
+</script>
+<script>
+/* Android: check for a newer build each time the app opens or comes back, and offer it. Android only lets the person install it. */
+(() => {
+  if (!window.Capacitor) return;
+  let shown = false;
+  const check = () => {
+    if (shown || !navigator.onLine) return;
+    fetch("https://bastion797.github.io/storybound/version.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((v) => {
+      if (!v || !v.version || v.version === VERSION || shown) return;
+      shown = true;
+      const d = document.createElement("div"); d.className = "update-bar"; d.setAttribute("role", "status");
+      d.innerHTML = `<span>Storybound ${v.version.replace(/[<>&"]/g, "")} is ready.</span><a class="gold" href="${v.apk.startsWith("https://github.com/bastion797/") ? v.apk : "https://github.com/bastion797/storybound/releases/latest"}">Update</a><button aria-label="Later">✕</button>`;
+      d.querySelector("button").onclick = () => d.remove();
+      document.body.append(d);
+    }).catch(() => {});
+  };
+  check(); document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+})();
 </script>
 </body>
 </html>

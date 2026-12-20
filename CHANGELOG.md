@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 3.2 — Updates arrive on their own (Dec 20, 2026)
+- **Website and installed PC/Mac/Linux app:** code is now fetched fresh whenever you're online, with the saved copy kept only for offline use. A new version shows the next time you open the app, or reloads itself straight away if it arrives while the app is open. Before this, an update only appeared on the second launch.
+- **Android:** each time the app opens, it checks for a newer build and shows an "Update" bar that downloads it. Android requires you to confirm the install unless the app comes from the Play Store. The Android app also no longer keeps an offline web cache, since its files are inside the APK. That old cache is what kept showing the previous version after an update.
+
 ## 2.0 preview 3.1 — Steady intro (Dec 20, 2026)
 - Tapping an option in the intro now only updates that card in place. The card no longer redraws, fades or slides in again; it only animates when you move to the next step.
 

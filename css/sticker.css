@@ -219,3 +219,9 @@ body.intro-mode #app { max-width: none; padding: 0; margin: 0; }
 .intro button:focus-visible, .intro input:focus-visible { outline: 3px solid #0a8bd8; outline-offset: 2px; }
 .camp.still ~ .intro-card, .reduce .intro-card { animation: none; }
 @media (prefers-reduced-motion: reduce) { .intro-card { animation: none; } .intro-tile.on { transform: none; } }
+
+/* Android update offer */
+.update-bar { position: fixed; z-index: 90; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 18px; box-shadow: 0 5px 0 #030a24; font: 700 14px var(--head); }
+.update-bar span { flex: 1; }
+.update-bar a.gold { flex: 0 0 auto; text-decoration: none; padding: 8px 14px; border-radius: 14px; background: #ffce51; color: #231935; border: 2px solid #16122a; box-shadow: inset 0 3px #ffed99, 0 3px #bd6b26; }
+.update-bar button { background: none; border: 0; font-size: 16px; color: var(--ink); cursor: pointer; padding: 4px; }
