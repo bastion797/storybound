@@ -11,18 +11,28 @@ document.addEventListener("change", (ev) => { const el = ev.target.closest("[dat
 document.addEventListener("submit", (ev) => { const f = ev.target.closest("form[data-sub]"); if (!f) return; ev.preventDefault(); const fn = SUB[f.dataset.sub]; if (fn) fn(Object.fromEntries(new FormData(f).entries()), f, ev); });
 
 /* real art: drop a file into art/ named after its asset id and list it here; everything else stays a labeled placeholder */
-const ART_ALIAS = { "campfire-gathering": "campfire-evening", "night-moth-sleep": "spirit-moth-young" };
+const ART_ALIAS = { "campfire-gathering": "campfire-evening" };
 const STAGE_ART = ["", "star-egg", "hatchling", "young", "grown", "legendary"];
+const has = (a) => (ART.includes(a) ? a : null);
 function artFor(name) {
   if (ART.includes(name)) return name;
   if (ART_ALIAS[name]) return ART_ALIAS[name];
-  let m = /^spirit-([a-z]+)(?:-[a-z]+)?-stage(\d)$/.exec(name); // guardian stages; forms share the base art for now
-  if (m) { const a = `spirit-${m[1]}-${STAGE_ART[Number(m[2])] || "young"}`; return ART.includes(a) ? a : null; }
-  if ((m = /^egg-([a-z]+)$/.exec(name))) return ART.includes(`spirit-${m[1]}-star-egg`) ? `spirit-${m[1]}-star-egg` : null;
-  if ((m = /^spirit-([a-z]+)-messenger$/.exec(name))) return ART.includes(`spirit-${m[1]}-young`) ? `spirit-${m[1]}-young` : null;
-  if ((m = /^building-([a-z]+)-tier\d$/.exec(name))) return ART.includes(`nest-${m[1]}`) ? `nest-${m[1]}` : null;
+  let m = /^spirit-([a-z]+)-stage(\d)$/.exec(name); // a guardian stage with no form
+  if (m) return has(`spirit-${m[1]}-${STAGE_ART[Number(m[2])] || "young"}`);
+  if ((m = /^spirit-([a-z]+)-([a-z]+)-stage(\d)$/.exec(name))) { // a form: Young keeps the base look, Grown shows the form, Legendary adds the constellation glow to the base
+    const n = Number(m[3]);
+    if (n === 3) return (FORM_PREVIEW && has(`spirit-${m[1]}-${m[2]}-grown`)) || has(`spirit-${m[1]}-young`);
+    if (n === 4) return has(`spirit-${m[1]}-${m[2]}-grown`) || has(`spirit-${m[1]}-grown`);
+    return has(`spirit-${m[1]}-${STAGE_ART[n] || "young"}`);
+  }
+  if ((m = /^egg-([a-z]+)$/.exec(name))) return has(`spirit-${m[1]}-star-egg`);
+  if ((m = /^spirit-([a-z]+)-messenger$/.exec(name))) return has(`spirit-${m[1]}-young`);
+  if ((m = /^building-([a-z]+)-tier(\d)$/.exec(name))) { const t = Number(m[2]); return (t >= 5 && has(`nest-${m[1]}-legendary`)) || (t >= 3 && has(`nest-${m[1]}-grand`)) || has(`nest-${m[1]}`); }
+  if ((m = /^shadow-([a-z]+)-l(\w+)$/.exec(name))) return has(`shadow-${m[1]}-${m[2] === "tamed" ? "tamed" : Number(m[2]) >= 5 ? "huge" : Number(m[2]) >= 3 ? "strong" : "weak"}`);
+  if (/^beast-/.test(name)) return has("beast-generic");
   return null;
 }
+let FORM_PREVIEW = false; // true only while the form picker is drawing its choices
 const artSrc = (name) => { const a = artFor(name); return a ? `art/${a}.webp` : null; };
 const ph = (name, w, h, scale = 1, extra = "") => artFor(name) ? `<img class="art" src="${artSrc(name)}" alt="" style="width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;${extra}">` : `<div class="ph" style="width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;${extra}" title="${esc(name)}">${esc(name)}<br>${w}×${h}</div>`;
 const chip = (t, cls = "") => `<span class="chip ${cls}">${esc(t)}</span>`;
@@ -65,7 +75,7 @@ function formChoice(r, then) {
   const forms = (C.forms || {})[creatureOf(r)] || [];
   overlay(`<div class="px" style="font-size:20px;color:var(--brass)">${esc(S.guardians[r].name)} is growing up</div>
     <p class="small">At this stage it takes a form. Pick the one that fits how you've been living.</p>
-    <div style="display:flex;flex-direction:column;gap:8px">${forms.map((f, i) => `<button class="btn ghost" data-act="pickForm" data-arg="${r}|${i}">${ph(`spirit-${creatureOf(r)}-${f[0].split(" ")[0].toLowerCase()}-stage3`, 64, 64, 0.6, "display:inline-flex;vertical-align:middle;margin-right:8px")}<b>${esc(f[0])}</b> <span class="small muted">${esc(f[1])}</span></button>`).join("")}</div>`, then);
+    <div style="display:flex;flex-direction:column;gap:8px">${(FORM_PREVIEW = true, "")}${forms.map((f, i) => `<button class="btn ghost" data-act="pickForm" data-arg="${r}|${i}">${ph(`spirit-${creatureOf(r)}-${f[0].split(" ")[0].toLowerCase()}-stage3`, 64, 64, 0.6, "display:inline-flex;vertical-align:middle;margin-right:8px")}<b>${esc(f[0])}</b> <span class="small muted">${esc(f[1])}</span></button>`).join("")}${(FORM_PREVIEW = false, "")}</div>`, then);
 }
 ACT.pickForm = (arg) => { const [r, i] = arg.split("|"); S.guardians[r].form = C.forms[creatureOf(r)][Number(i)][0]; persist(); ACT.ovClose(); render(); toast(spiritMsg(r, "evolve")); };
 function confirmBox(text, yes = "Yes", no = "No") {
@@ -105,7 +115,12 @@ function avatarStateFor() {
            owl: Object.keys(S.guardians).some((r) => guardianStage(r).n >= 2), medal: Object.keys(S.feats).length >= 5, ember: st >= 3, flame: st >= 7, blue: st >= 30 };
 }
 const REDUCE = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
-function avatarCanvas(px = 4) { return typeof drawAvatar === "function" ? `<canvas class="avatar" data-av="1" data-px="${px}" width="${32 * px}" height="${40 * px}"></canvas>` : ph("avatar-base", 128, 160, px / 4); }
+const OUTFITS = { scholar: "avatar-scholar", alchemist: "avatar-alchemist", knight: "avatar-knight", necro: "avatar-necro" };
+function avatarCanvas(px = 4) { // Sebastian's sticker traveler, with the outfit set you wear and your rank's aura behind
+  const a = OUTFITS[(S.look || {}).cls] || "avatar-base", rank = (S.profile && S.profile.rank) || 0, w = 32 * px, h = 40 * px;
+  if (!has(a)) return typeof drawAvatar === "function" ? `<canvas class="avatar" data-av="1" data-px="${px}" width="${w}" height="${h}"></canvas>` : ph("avatar-base", 128, 160, px / 4);
+  return `<span class="avatar-st" style="width:${w}px;height:${h}px">${rank && has("aura-rank" + Math.min(5, rank)) ? `<img class="aura" src="art/aura-rank${Math.min(5, rank)}.webp" alt="">` : ""}<img class="av" src="art/${a}.webp" alt="Your traveler"></span>`;
+}
 function avatarLoop(t) {
   if (typeof drawAvatar === "function" && S && S.introDone) {
     const st = avatarStateFor();

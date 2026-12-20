@@ -14,6 +14,29 @@ const CAMP_EDGE = "M0 465L64 630 102 550 120 580 135 504 175 590 155 585 191 636
 const PINE = '<g id="pine" stroke="#020f30" stroke-width="4" stroke-linejoin="round"><path fill="#034c74" d="M0 0Q31 83 97 113L63 112 76 136 39 112Q42 161 96 203L63 194 74 211 33 187Q48 238 76 268L38 251 0 273Z"/><path fill="#078a9b" stroke="none" d="M0 8Q30 77 80 105L53 98 60 114 30 94Q33 149 80 192L43 172 30 148 0 189Z"/></g>';
 function ridgeTrees() { let s = ""; for (let i = 0; i < 27; i++) s += `<path fill="#06367a" transform="translate(${i * 18} ${(55 + 65 * Math.sin(i / 8) + 17 * Math.sin(i * 5)).toFixed(1)})" d="M0 0L16 35 9 32 23 58 14 55 29 85H-29L-14 55 -23 58 -9 32 -16 35Z"/>`; return s; }
 const CAMP_RIDGE = ridgeTrees();
+const CLEARING = { campfire: "camp-clearing", sapling: "camp-clearing-sapling", tree: "camp-clearing-tree", village: "camp-clearing-village" };
+
+/* ---------- the village: Sebastian's 3200×1672 panorama with one plot per realm ---------- */
+let campVillage = false;
+const VILLAGE_W = 3200, VILLAGE_H = 1672;
+const PLOTS = {"body": {"x": 168, "y": 1030}, "rest": {"x": 454, "y": 1195}, "nourish": {"x": 740, "y": 1030}, "mind": {"x": 1026, "y": 1195}, "order": {"x": 1312, "y": 1054}, "wealth": {"x": 1598, "y": 1195}, "kin": {"x": 1884, "y": 1054}, "craft": {"x": 2170, "y": 1195}, "voices": {"x": 2456, "y": 1030}, "wander": {"x": 2742, "y": 1195}, "inner": {"x": 3028, "y": 1030}};
+const DECOR_SLOTS = [[330, 1360], [610, 1395], [890, 1350], [1180, 1390], [2020, 1390], [2310, 1350], [2600, 1395], [2880, 1360]];
+function nestArt(r) { const t = S.nests[r] ? tierInfo(r).cur || 1 : 1; return artFor(`building-${r}-tier${t}`); }
+function guardianArtAt(r) { const g = S.guardians[r]; if (!g || guardianStage(r).n < 2) return null; return artFor(spiritAsset(r)); }
+function villageHtml() {
+  const pct = (x, w) => (x / w * 100).toFixed(2) + "%";
+  const plots = REALM_IDS().filter((r) => PLOTS[r]).map((r) => {
+    const { x, y } = PLOTS[r], built = !!S.nests[r], off = S.realms[r] === false, art = nestArt(r), g = guardianArtAt(r);
+    const label = off ? esc(S.scenery[r] || "Garden") : `${esc(R(r).building)}${built ? "" : " · empty plot"}`;
+    return `<button class="v-plot ${built ? "built" : "empty"}" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)}" data-act="villagePlot" data-arg="${r}" aria-label="${label}">
+      ${art ? `<img class="v-nest" src="art/${art}.webp" alt="" draggable="false">` : ""}${g ? `<img class="v-guard" src="art/${g}.webp" alt="" draggable="false">` : ""}<span class="v-name">${label}</span></button>`;
+  }).join("");
+  const decor = S.placed.slice(0, DECOR_SLOTS.length).map((d, i) => artFor("decor-" + d) ? `<img class="v-decor" src="art/decor-${d}.webp" alt="${esc(decorName(d))}" title="${esc(decorName(d))}" style="left:${pct(DECOR_SLOTS[i][0], VILLAGE_W)};top:${pct(DECOR_SLOTS[i][1], VILLAGE_H)}" draggable="false">` : "").join("");
+  return `<div class="village" id="village" role="region" aria-label="Your village"><div class="v-board" style="aspect-ratio:${VILLAGE_W} / ${VILLAGE_H}"><img class="v-bg" src="art/village-panorama.webp" alt="" draggable="false">${decor}${plots}</div></div>`;
+}
+ACT.village = () => { campVillage = true; campSheet = null; render(); const v = $("#village"); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; };
+ACT.campBack = () => { campVillage = false; campSheet = null; render(); };
+ACT.villagePlot = (r) => { campSheet = "spirits"; S.selPlot = r; render(); };
 
 /* Sebastian's camp layers (941×1672 space, cropped; x y w h). Back to front: tent, flames, logs, egg + glow, bear body, head (blink swaps the whole head). */
 const CL = { tent: [412, 483, 529, 614], flames: [364, 787, 254, 356], logs: [287, 1092, 405, 166], egg: [675, 968, 221, 257], glow: [679, 921, 220, 231], body: [8, 889, 366, 323], head: [36, 722, 361, 294] };
@@ -27,6 +50,7 @@ const ICON = {
   shard: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#9ff9ff" d="M10 0L19 9 10 20 1 9Z"/><path fill="#6297fb" d="M10 0V20L19 9Z"/></svg>',
   flame: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ff7751" d="M9 0Q22 12 16 17C8 25 -1 15 5 7L7 11Q11 7 9 0"/></svg>',
   heart: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#82e3af" d="M10 18L2 10C-3 2 7 0 10 5C15 -1 23 4 18 10Z"/></svg>',
+  house: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L10 3 18 10V18H12V13H8V18H2Z" fill="#ffce51"/></svg>',
   star: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 0L11 7 18 9 11 11 9 18 7 11 0 9 7 7Z" fill="#ffda65"/></svg>',
   sliders: '<svg width="23" height="23" stroke="white" stroke-width="2" fill="#162347" aria-hidden="true"><path d="M1 6H22M1 17H22"/><circle cx="7" cy="6" r="3"/><circle cx="16" cy="17" r="3"/></svg>',
 };
@@ -64,7 +88,7 @@ function campScene() {
   return `<div class="camp-board" id="campBoard">
     <img id="cValley" class="plane" data-depth="3" src="art/scene-valley.webp" alt="" draggable="false">
     <svg class="plane" data-depth="7" width="460" height="250" style="top:260px;left:-35px" viewBox="0 0 460 250" aria-hidden="true"><path fill="#092766" d="M0 16L36 88 48 76 68 110 100 120 127 149 156 137 182 167 231 134 245 141 300 107 329 95 352 111 460 0V250H0Z"/>${CAMP_RIDGE}</svg>
-    <svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true"><clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/camp-clearing.webp" width="941" height="1672" clip-path="url(#campEdge)"/>${CAMP_LAYERS}</svg>
+    <svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true"><clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/${CLEARING[campStage().id] || "camp-clearing"}.webp" width="941" height="1672" clip-path="url(#campEdge)"/>${CAMP_LAYERS}</svg>
     <div class="plane" id="cGlow" data-depth="14"></div><div class="plane" id="cSparks" data-depth="14">${sparks}</div>
     <svg class="plane" id="cNear" data-depth="34" viewBox="0 0 470 550" aria-hidden="true"><defs>${PINE}</defs><use href="#pine" transform="translate(0 36) scale(.79 .68)"/><use href="#pine" transform="translate(470 -48) scale(-.83 .78)"/></svg>
     <button class="hot" id="cStars" data-act="campSheet" data-arg="stars" aria-label="The Iron Bear constellation"></button>
@@ -110,13 +134,14 @@ function campSheetHtml(kind) {
 function renderCamp() {
   const m = campMessage(), sheet = campSheet ? campSheetHtml(campSheet) : null;
   const banner = messengerBanner();
-  return `<div class="camp ${campMotion() ? "" : "still"}" id="camp">
+  return `<div class="camp ${campMotion() ? "" : "still"} ${campVillage ? "in-village" : ""}" id="camp">
     <div class="camp-world" id="campWorld">${campScene()}</div>
     ${campHud()}
     ${banner ? `<div class="camp-banner">${banner}</div>` : ""}
     <div class="camp-hint" id="campHint" ${campMotion() && !S.seenCampHint ? "" : "hidden"}>Drag to explore Camp</div>
-    <footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
-      <div class="foot-row"><button class="gold" data-act="${m.act}" data-arg="${m.arg}">${esc(m.btn)}</button><button class="look" data-act="campSheet" data-arg="stars">${ICON.star}Look up</button></div></footer>
+    ${campVillage ? villageHtml() : ""}
+    ${campVillage ? `<footer class="camp-foot v-foot"><h1>${esc(campStage().name)}</h1><p>Tap a plot to build, upgrade or visit its guardian.</p><div class="foot-row"><button class="gold" data-act="campBack">Back to the fire</button></div></footer>` : `<footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
+      <div class="foot-row"><button class="gold" data-act="${m.act}" data-arg="${m.arg}">${esc(m.btn)}</button><button class="look" data-act="village" aria-label="Walk to the village">${ICON.house}Village</button><button class="look" data-act="campSheet" data-arg="stars" aria-label="Look up at the stars">${ICON.star}</button></div></footer>`}
     ${sheet ? `<div class="camp-scrim" data-act="campClose"></div><section class="camp-sheet" role="dialog" aria-modal="true" aria-labelledby="campSheetTitle"><button class="sheet-x" data-act="campClose" aria-label="Close">×</button><h2 id="campSheetTitle">${esc(sheet.title)}</h2><div class="sheet-body">${sheet.body}</div></section>` : ""}
   </div>`;
 }
@@ -136,7 +161,7 @@ SUB.campPost = (d) => { const l = (d.label || "").trim(); if (!l) return; addQue
 ACT.campEnergy = (e) => { S.energyByDay[clock.today()] = e; persist(); campSheet = null; render(); toast(msg("energy.reply." + e)); };
 CHG.campMotion = (v, el) => { S.settings.campMotion = el.checked; persist(); render(); };
 // opening any other tab closes the camp sheet
-const _tab = ACT.tab; ACT.tab = (id) => { campSheet = null; planDraft = null; _tab(id); };
+const _tab = ACT.tab; ACT.tab = (id) => { campSheet = null; planDraft = null; campVillage = false; _tab(id); };
 const _open = ACT.open; ACT.open = (id) => { campSheet = null; planDraft = null; _open(id); };
 
 /* ---------- layout, camera and focus (runs after every render) ---------- */

@@ -1,5 +1,13 @@
 # Storybound — changelog
 
+## 2.0 preview 4 — Round 2 art: the camp grows (Dec 20, 2026)
+- **The camp grows.** The clearing behind the fire changes as your lifetime essence grows: a glowing sapling, then the Hearth-Tree, then Thornwick village on the hills.
+- **New village view.** Tap **Village** at the camp to walk across a wide valley with a plot for every realm. Built nests stand on their plots, showing Rebuilt, Grand or Legendary art as you upgrade. Hatched guardians live beside their nest, and up to 8 placed decor pieces line the path. Tap any plot to build, upgrade or open its tool.
+- All 11 guardians now have art at every stage. The six new ones are Koi, Wolves, Kitsune, Parrot, Stag and Heron.
+- **Guardian forms:** the form you pick shows from Grown on, and the form picker previews each one.
+- New art for: arrival scenes for all 11 guardians, the other 14 minor spirits, 6 new nests with upgrade looks for all 11, 18 decor pieces, weekly and campaign bosses, the four shadows (three sizes plus tamed), the challenge beast, 22 feat badges, chests, incense, the quiet-mode moon, the night screen and 20 locked-tool pictures.
+- **Your traveler** is now a sticker character. It wears the outfit set you choose (Scholar, Alchemist, Lore Knight or Bone Mage), with your rank's aura behind it. Silver hair dye no longer shows on the sticker art.
+
 ## 2.0 preview 3.2 — Updates arrive on their own (Dec 20, 2026)
 - **Website and installed PC/Mac/Linux app:** code is now fetched fresh whenever you're online, with the saved copy kept only for offline use. A new version shows the next time you open the app, or reloads itself straight away if it arrives while the app is open. Before this, an update only appeared on the second launch.
 - **Android:** each time the app opens, it checks for a newer build and shows an "Update" bar that downloads it. Android requires you to confirm the install unless the app comes from the Play Store. The Android app also no longer keeps an offline web cache, since its files are inside the APK. That old cache is what kept showing the previous version after an update.
