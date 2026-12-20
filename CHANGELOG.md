@@ -1,5 +1,10 @@
 # Storybound — changelog
 
+## 2.0 preview 2 — No AI, smoother intro (Dec 20, 2026)
+- **No AI anywhere.** The AI tutor, course writer, "ask the tutor", AI journey routes, AI quest breakdowns and AI challenge beasts are gone. The Library now has a **Course shelf** of pre-written courses from `content.json` ("courses"), each with its own lessons, trial questions and flashcards, added only after review. Quest breakdown and challenges use their built-in templates.
+- **New intro:** four quick taps over the camp scene instead of the long quiz. Your name, up to three things to grow, rough wake and sleep times (skippable), and today's energy, then straight to camp. The 20-statement traits quiz is now optional, under You.
+- Your name is asked for instead of being preset.
+
 ## 2.0 preview — Cartoon Stickers and a real app (Dec 20, 2026)
 - New art direction: **Cartoon Stickers**. Bold dark contours, warm ivory sticker rims, saturated blue paper night, gold candy buttons. The whole app is restyled to match: cards, buttons, bottom bar, toasts and dialogs.
 - **Camp home** rebuilt from Sebastian's mockup: full-screen scene from `Camp.png` and `Valley.png`, with drag-to-explore parallax (valley 3 px, pine ridge 7, campsite and firelight 14, framing branches 34), flickering glow and sparks. The HUD and buttons stay still.

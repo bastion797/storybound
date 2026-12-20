@@ -6,7 +6,7 @@ function renderSub(sub) {
     capture: renderCapture, habits: renderHabits, focus: renderFocus, kitchen: renderKitchen, workouts: renderWorkouts, people: renderPeople,
     treasury: renderTreasury, studio: renderStudio, campaigns: renderCampaigns, watchtower: renderWatchtower, practices: renderPractices,
     chronicle: renderChronicle, sleep: renderSleep, voices: renderVoices, outings: renderOutings, challenges: renderChallenges, bestiary: renderBestiary,
-    skills: renderSkills, shop: renderShop, library: renderLibrary, research: renderResearch,
+    skills: renderSkills, shop: renderShop, library: renderLibrary, research: renderResearch, traits: renderTraits,
   }[sub.tool];
   return f ? f(sub) : `${back()}<p>Unknown tool.</p>`;
 }
@@ -401,7 +401,7 @@ function renderChallenges(sub) {
   const b = S.beasts.find((x) => x.id === sub.beast);
   if (sub.view === "new") return `${back("Challenges")}<h2>A new challenge</h2><div class="card heart">${ph("heart-ember", 64, 64)}<div class="grow small">${esc(msg("challenge.intro"))}</div></div>
     <form class="card" data-sub="beastTalk"><label>${esc(msg("challenge.q1"))}</label><textarea name="q1" rows="2" required></textarea><label>${esc(msg("challenge.q2"))}</label><textarea name="q2" rows="2"></textarea><label>${esc(msg("challenge.q3"))}</label><textarea name="q3" rows="2"></textarea>
-    <div class="small muted">${esc(msg("challenge.care"))}</div><button class="btn" style="margin-top:6px">${CAP.sample ? "Show me the beast" : "Shape it (no AI here: a template)"}</button></form>${ver()}`;
+    <div class="small muted">${esc(msg("challenge.care"))}</div><button class="btn" style="margin-top:6px">Shape it</button></form>${ver()}`;
   if (b) {
     if (b.status === "draft") return `${back("Challenges")}<h2>Shape it together</h2><form class="card" data-sub="beastSave"><input type="hidden" name="id" value="${b.id}">${ph("beast-" + b.id, 128, 128, 0.8)}
       <label class="small muted">Name</label><input type="text" name="name" value="${esc(b.name)}"><label class="small muted">Look</label><input type="text" name="look" value="${esc(b.look)}"><label class="small muted">Story</label><textarea name="story" rows="3">${esc(b.story)}</textarea>
@@ -417,22 +417,10 @@ function renderChallenges(sub) {
     <button class="btn" style="margin-top:8px" data-act="view" data-arg="new">Talk to the Heart</button>${ver()}`;
 }
 ACT.openBeast = (id) => { S.sub = { tool: "challenges", beast: id, parent: { tool: "challenges" } }; persist(); render(); };
-SUB.beastTalk = async (d) => {
+SUB.beastTalk = (d) => {
   if (SERIOUS.test(`${d.q1} ${d.q2} ${d.q3}`)) overlay(`<p>${esc(msg("challenge.support"))}</p><button class="btn" data-act="ovClose">Thank you</button>`);
   const b = { id: uid(), answers: d, status: "draft", created: clock.today(), name: "", look: "", story: "", chapters: [] };
-  if (CAP.sample) {
-    toast("The Heart is listening…", 4000);
-    try {
-      const out = await CAP.sample.json(`You design a gentle, encouraging RPG "challenge beast" from a person's own words about a personal struggle. It externalizes the problem (narrative therapy): the beast is the problem, never the person. No diagnosis, no clinical labels, no harshness.
-Their words:
-- What gets in the way: ${d.q1}
-- What would be different: ${d.q2}
-- When it shows up: ${d.q3}
-Return ONLY JSON: {"name": "evocative creature name, 2-3 words", "look": "one sentence describing it", "story": "2-3 sentences of story arc, hopeful", "chapters": [{"title": "chapter title", "action": "a small concrete real-world action that would unlock it"}]} with exactly 4 chapters, gentle to harder; the last chapter's action is a meaningful real step the person could choose.`, { modelTier: "default" });
-      if (!out || !out.name || !Array.isArray(out.chapters)) throw { code: "bad_shape" };
-      Object.assign(b, { name: String(out.name), look: String(out.look || ""), story: String(out.story || ""), chapters: out.chapters.slice(0, 5).map((c) => ({ title: String(c.title || "Chapter"), action: String(c.action || ""), done: false })) });
-    } catch (e) { toast(aiErr(e)); templateBeast(b, d); }
-  } else templateBeast(b, d);
+  templateBeast(b, d);
   S.beasts.unshift(b); S.sub = { tool: "challenges", beast: b.id, parent: { tool: "challenges" } }; persist(); render();
 };
 function templateBeast(b, d) {

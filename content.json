@@ -132,7 +132,7 @@
    "name": "Library",
    "where": "Library",
    "days": 9,
-   "blurb": "The Codex: AI courses, trials, flashcards, reading list, and the Research Library."
+   "blurb": "The Codex: reviewed courses, trials, flashcards, reading list, and the Research Library."
   },
   {
    "id": "kitchen",
@@ -2366,5 +2366,7 @@
     "Share it with one person"
    ]
   }
- ]
+ ],
+ "courses": [],
+ "_readme_courses": "Pre-written Library courses. Each: {\"id\",\"title\",\"tagline\",\"level\",\"units\":[{\"title\",\"lessons\":[{\"title\",\"objective\",\"content\": markdown,\"quiz\":{\"questions\":[{\"q\",\"options\":[4],\"answer\": index,\"why\"}],\"cards\":[{\"front\",\"back\"}]}}]}]}. Only add content you have reviewed and sourced."
 }

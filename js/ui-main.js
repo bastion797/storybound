@@ -1,10 +1,11 @@
 "use strict";
-/* =================== Heart intro (quiz) =================== */
-const INTRO_STEPS = ["welcome", "energy", "realms", "baseline", "bigfive", "chrono", "focus", "done"];
+/* =================== Heart intro: four quick taps, then straight to camp =================== */
+const INTRO_STEPS = ["name", "focus", "rhythm", "energy"];
 const BASE_GOING = [["well", "Going well"], ["okay", "Okay"], ["hard", "Hard"]];
 const BASE_CHANGE = [["no", "Keep it"], ["little", "A little"], ["lot", "A lot"]];
 const FOCUS_MAX = 3;
-function introState() { if (!S.intro) S.intro = { step: 0, energy: "", baseline: {}, bf: [], bfi: 0, sleep: "23:30", wake: "08:00", focus: null }; return S.intro; }
+const WAKE_TIMES = ["05:30", "06:30", "07:30", "08:30", "09:30", "10:30"], SLEEP_TIMES = ["21:30", "22:30", "23:30", "00:30", "01:30", "02:30"];
+function introState() { if (!S.intro || S.intro.v !== 2) S.intro = { v: 2, step: 0, name: "", focus: [], sleep: "", wake: "" }; return S.intro; }
 const priorityOf = (r, b) => ({ well: 0, okay: 1, hard: 2 }[(b[r] || {}).going] ?? 1) + 1.5 * ({ no: 0, little: 1, lot: 2 }[(b[r] || {}).change] ?? 0);
 const suggestFocus = (b) => chosenRealms().map((r, i) => ({ r, p: priorityOf(r, b || {}), i })).sort((x, y) => y.p - x.p || x.i - y.i).slice(0, FOCUS_MAX).map((x) => x.r);
 function scoreBigFive(ans) { const t = { O: 0, C: 0, E: 0, A: 0, N: 0 }; (QUIZ.bigfive?.items || []).forEach((it, i) => { const v = ans[i] || 3; t[it.trait] += it.rev ? 6 - v : v; }); return { O: t.O, C: t.C, E: t.E, A: t.A, S: 24 - t.N }; }
@@ -14,53 +15,66 @@ function chronoOf(sleep, wake) {
   return { sleep, wake, mid: Math.round(mid), type: mid < 210 ? "early" : mid <= 300 ? "middle" : "late" };
 }
 function timeOptions(fromH, toH, sel) { const out = [], end = (toH <= fromH ? toH + 24 : toH) * 60; for (let m = fromH * 60; m <= end; m += 30) { const v = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`; out.push(`<option value="${v}" ${v === sel ? "selected" : ""}>${fmtMin(m)}</option>`); } return out.join(""); }
-function introShell(body, o = {}) {
-  const st = introState(), pct = (st.step / (INTRO_STEPS.length - 1)) * 100;
-  return `<div class="card heart">${ph("heart-ember", 64, 64)}<div class="grow"><div class="line">${esc(o.line || "")}</div></div></div><div style="margin:12px 0">${bar(pct)}</div>${body}
-    <div class="row" style="margin-top:14px">${st.step > 0 ? `<button class="btn ghost sm" data-act="inBack">Back</button>` : ""}<span class="grow"></span>${o.next ? `<button class="btn" data-act="inNext" ${o.dis ? "disabled" : ""}>${esc(o.next)}</button>` : ""}</div>${ver()}`;
+const shortTime = (hhmm) => fmtTime(hhmm).replace(":00", "").replace(":30", ":30");
+function introCard(title, line, body, foot) {
+  const st = introState();
+  const dots = INTRO_STEPS.map((_, i) => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("");
+  return `<div class="intro"><div class="intro-art" aria-hidden="true"></div>
+    <section class="intro-card" aria-labelledby="inTitle"><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
+      <h1 id="inTitle">${esc(title)}</h1>${line ? `<p class="intro-line">${esc(line)}</p>` : ""}${body}${foot || ""}</section></div>`;
 }
 function renderIntro() {
-  $("#tabs").hidden = true;
+  $("#tabs").hidden = true; document.body.classList.add("intro-mode");
   const st = introState(), step = INTRO_STEPS[st.step]; let h = "";
-  if (step === "welcome") h = introShell(`<p class="small muted">About 3 minutes. You can change everything later.</p>`, { line: msg("intro.welcome"), next: msg("intro.begin") });
-  else if (step === "energy") h = introShell(`<div class="row" style="justify-content:center">${["low", "okay", "good"].map((e) => `<button class="btn ${st.energy === e ? "" : "ghost"}" data-act="inEnergy" data-arg="${e}">${e}</button>`).join("")}</div>${st.energy ? `<p style="text-align:center">${esc(msg("energy.reply." + st.energy))}</p>` : ""}`, { line: msg("intro.energy_q"), next: "Next", dis: !st.energy });
-  else if (step === "realms") h = introShell(`<div class="realms">${REALM_IDS().map((k) => `<button data-act="inRealm" data-arg="${k}" class="${S.realms[k] ? "on" : ""}"><span>${esc(R(k).name)}</span><span class="small muted">${esc(R(k).building)}</span></button>`).join("")}</div><div class="small muted">${chosenRealms().length} chosen.</div>`, { line: msg("intro.realms_q"), next: "Next", dis: !chosenRealms().length });
-  else if (step === "baseline") {
-    const seg = (r, key, opts) => `<div class="row wrap" style="gap:4px">${opts.map(([v, l]) => `<button class="btn sm ${(st.baseline[r] || {})[key] === v ? "" : "ghost"}" data-act="inBase" data-arg="${r}|${key}|${v}">${l}</button>`).join("")}</div>`;
-    const rows = chosenRealms().map((r) => `<div class="li"><b>${esc(R(r).name)}</b><div class="small muted">How is it going?</div>${seg(r, "going", BASE_GOING)}<div class="small muted" style="margin-top:4px">Change it?</div>${seg(r, "change", BASE_CHANGE)}</div>`).join("");
-    h = introShell(`<div class="card list">${rows}</div>`, { line: msg("intro.baseline_q"), next: "Next", dis: !chosenRealms().every((r) => st.baseline[r]?.going && st.baseline[r]?.change) });
-  } else if (step === "bigfive") {
-    const items = QUIZ.bigfive?.items || [], i = Math.min(st.bfi, Math.max(0, items.length - 1)), it = items[i], all = items.length && items.every((_, k) => st.bf[k]);
-    h = introShell(it ? `<div class="card" style="text-align:center"><div class="small muted">${i + 1} of ${items.length} · ${esc(QUIZ.bigfive.intro)}</div><div class="px" style="font-size:19px;margin:14px 0">I ${esc(it.text.charAt(0).toLowerCase() + it.text.slice(1))}</div>
-      <div class="col">${QUIZ.bigfive.scale.map((l, v) => `<button class="btn ${st.bf[i] === v + 1 ? "" : "ghost"}" data-act="inBF" data-arg="${v + 1}">${esc(l)}</button>`).join("")}</div><div class="small muted" style="margin-top:8px">Mini-IPIP, a short public-domain Big Five test.</div></div>` : `<p class="notice">quiz.json is missing; skipping.</p>`, { line: i === 0 ? msg("intro.bigfive_lead") : "", next: !it || all ? "Next" : "" });
-  } else if (step === "chrono") {
-    const c = QUIZ.chronotype || {};
-    h = introShell(`<div class="card"><p style="margin-top:0">${esc(c.intro || "")}</p><label class="small muted">${esc(c.sleep_q || "")}</label><select id="chSleep" style="width:100%;margin:4px 0 10px">${timeOptions(20, 4, st.sleep)}</select><label class="small muted">${esc(c.wake_q || "")}</label><select id="chWake" style="width:100%">${timeOptions(4, 13, st.wake)}</select></div>`, { line: msg("intro.chrono_lead"), next: "Next" });
-  } else if (step === "focus") {
-    if (!st.focus) st.focus = suggestFocus(st.baseline);
-    h = introShell(`<div class="realms">${chosenRealms().map((r) => `<button data-act="inFocus" data-arg="${r}" class="${st.focus.includes(r) ? "on" : ""}"><span>${esc(R(r).name)}</span><span class="small muted">${st.focus.includes(r) ? "focus" : ""}</span></button>`).join("")}</div><div class="small muted">${esc(msg("intro.focus_note"))} ${st.focus.length}/${FOCUS_MAX}.</div>`, { line: msg("intro.focus_lead"), next: "Next", dis: !st.focus.length });
-  } else { const ch = chronoOf(st.sleep, st.wake);
-    h = introShell(`<div class="card"><div class="small muted">Focus</div><div>${(st.focus || []).map((r) => chip(R(r).name, "hot")).join("")}</div><div class="small muted" style="margin-top:10px">Rhythm</div><div>${esc(QUIZ.chronotype?.types?.[ch.type] || ch.type)} <span class="small muted">(mid-sleep about ${fmtMin(ch.mid)})</span></div><p class="small muted">Your traits, origin and more are under You.</p></div>`, { line: msg("intro.done"), next: msg("intro.done_button") });
-  }
+  if (step === "name") h = introCard("Welcome to Storybound", "I'm the Heart, the little fire at the center of your camp. What should I call you?",
+    `<form data-sub="inName" class="intro-form"><input id="inName" type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(st.name)}" aria-label="Your name"><button class="gold">Let's go</button></form><p class="intro-note">Four quick taps. You can change anything later.</p>`);
+  else if (step === "focus") h = introCard(`What do you want to grow, ${st.name || "friend"}?`, "Pick up to three. These get suggestions first; everything else still counts.",
+    `<div class="intro-tiles">${REALM_IDS().map((k) => { const on = st.focus.includes(k); return `<button class="intro-tile ${on ? "on" : ""}" data-act="inFocus" data-arg="${k}" aria-pressed="${on}" style="--rc:${R(k).color}"><b>${esc(R(k).name)}</b><small>${esc(R(k).creature)}</small></button>`; }).join("")}</div>`,
+    `<button class="gold wide" data-act="inNext" ${st.focus.length ? "" : "disabled"}>${st.focus.length ? `Next (${st.focus.length} of ${FOCUS_MAX})` : "Pick at least one"}</button>`);
+  else if (step === "rhythm") {
+    const row = (list, key) => `<div class="intro-chips">${list.map((t) => `<button class="${st[key] === t ? "on" : ""}" data-act="inTime" data-arg="${key}|${t}" aria-pressed="${st[key] === t}">${esc(shortTime(t))}</button>`).join("")}</div>`;
+    h = introCard("When does your day usually run?", "Roughly is fine. It helps me time reminders and the evening campfire.",
+      `<div class="intro-label">I usually wake around</div>${row(WAKE_TIMES, "wake")}<div class="intro-label">and go to sleep around</div>${row(SLEEP_TIMES, "sleep")}`,
+      `<button class="gold wide" data-act="inNext" ${st.wake && st.sleep ? "" : "disabled"}>Next</button><button class="linkish" data-act="inSkipTime">Skip for now</button>`);
+  } else h = introCard("Last one: how's your energy today?", "Low days count too. I'll keep today's suggestions the right size.",
+    `<div class="intro-energy">${[["low", "Low", "Keep it tiny"], ["okay", "Okay", "A few small steps"], ["good", "Good", "Ready for more"]].map(([v, l, d]) => `<button data-act="inEnergy" data-arg="${v}"><b>${l}</b><small>${d}</small></button>`).join("")}</div>`);
   $("#app").innerHTML = h;
+  const f = $("#inName"); if (f && !st.name) f.focus({ preventScroll: true });
 }
 const introGo = (d) => { const st = introState(); st.step = clamp(st.step + d, 0, INTRO_STEPS.length - 1); persist(); render(); window.scrollTo(0, 0); };
-ACT.inBack = () => { const st = introState(); if (INTRO_STEPS[st.step] === "bigfive" && st.bfi > 0) { st.bfi--; persist(); render(); } else introGo(-1); };
-ACT.inNext = () => { const st = introState(), step = INTRO_STEPS[st.step]; if (step === "chrono") { st.sleep = $("#chSleep").value; st.wake = $("#chWake").value; } if (step === "done") finishIntro(); else introGo(1); };
-ACT.inEnergy = (e) => { introState().energy = e; persist(); render(); };
-ACT.inRealm = (r) => { S.realms[r] = !S.realms[r]; introState().focus = null; persist(); render(); };
-ACT.inBase = (a) => { const [r, k, v] = a.split("|"), st = introState(); st.baseline[r] = { ...(st.baseline[r] || {}), [k]: v }; st.focus = null; persist(); render(); };
-ACT.inBF = (v) => { const st = introState(), n = (QUIZ.bigfive?.items || []).length; st.bf[st.bfi] = Number(v); if (st.bfi < n - 1) { st.bfi++; persist(); render(); } else introGo(1); };
-ACT.inFocus = (r) => { const st = introState(); if (st.focus.includes(r)) st.focus = st.focus.filter((x) => x !== r); else if (st.focus.length < FOCUS_MAX) st.focus.push(r); else toast(`Up to ${FOCUS_MAX} focus realms.`); persist(); render(); };
-function finishIntro() {
-  const st = S.intro;
-  S.profile.bigfive = (QUIZ.bigfive?.items || []).length ? scoreBigFive(st.bf) : null;
-  S.profile.chrono = chronoOf(st.sleep, st.wake);
-  S.profile.focus = (st.focus && st.focus.length ? st.focus : suggestFocus(st.baseline)).filter((r) => S.realms[r]);
-  S.profile.baseline = st.baseline;
-  if (st.energy) S.energyByDay[clock.today()] = st.energy;
-  S.introDone = true; S.tab = "today"; persist(); render(); window.scrollTo(0, 0);
+ACT.inBack = () => introGo(-1);
+ACT.inNext = () => introGo(1);
+SUB.inName = (d) => { const st = introState(); st.name = (d.name || "").trim().slice(0, 24); persist(); introGo(1); };
+ACT.inFocus = (r) => { const st = introState(); if (st.focus.includes(r)) st.focus = st.focus.filter((x) => x !== r); else if (st.focus.length < FOCUS_MAX) st.focus.push(r); else toast(`Up to ${FOCUS_MAX}. Tap one to swap it out.`); persist(); render(); };
+ACT.inTime = (a) => { const [k, t] = a.split("|"), st = introState(); st[k] = t; persist(); render(); };
+ACT.inSkipTime = () => { const st = introState(); st.wake = ""; st.sleep = ""; introGo(1); };
+ACT.inEnergy = (e) => { finishIntro(e); };
+function finishIntro(energy) {
+  const st = introState();
+  if (st.name) S.name = st.name;
+  S.profile.focus = st.focus.filter((r) => S.realms[r]);
+  if (st.wake && st.sleep) S.profile.chrono = chronoOf(st.sleep, st.wake);
+  if (energy) S.energyByDay[clock.today()] = energy;
+  S.introDone = true; S.tab = "home"; S.sub = null; document.body.classList.remove("intro-mode");
+  persist(); render(); window.scrollTo(0, 0);
+  toast(`Welcome to camp, ${S.name || "friend"}. Tap “Plan today’s quests” to start.`, 5000);
 }
+
+/* ---------- optional traits quiz (moved out of the intro; under You) ---------- */
+function renderTraits(sub) {
+  const items = QUIZ.bigfive?.items || [], i = clamp(sub.i || 0, 0, Math.max(0, items.length - 1)), it = items[i], ans = sub.ans || [];
+  if (!it) return `${back()}<p>The traits quiz isn't available.</p>`;
+  return `${back("You")}<h2>Your traits <span class="small muted">${i + 1} of ${items.length}</span></h2>${bar((i / items.length) * 100)}
+    <div class="card" style="text-align:center;margin-top:10px"><div class="small muted">${esc(QUIZ.bigfive.intro || "")}</div><div class="px" style="font-size:20px;margin:14px 0">I ${esc(it.text.charAt(0).toLowerCase() + it.text.slice(1))}</div>
+    <div class="col">${QUIZ.bigfive.scale.map((l, v) => `<button class="btn ${ans[i] === v + 1 ? "" : "ghost"}" data-act="trAns" data-arg="${v + 1}">${esc(l)}</button>`).join("")}</div>
+    <div class="small muted" style="margin-top:8px">Mini-IPIP, a short public-domain Big Five test.</div></div>${ver()}`;
+}
+ACT.trAns = (v) => {
+  const sub = S.sub, n = (QUIZ.bigfive?.items || []).length, ans = [...(sub.ans || [])]; ans[sub.i || 0] = Number(v);
+  if ((sub.i || 0) < n - 1) { S.sub = { ...sub, ans, i: (sub.i || 0) + 1 }; persist(); render(); return; }
+  S.profile.bigfive = scoreBigFive(ans); S.sub = null; S.tab = "you"; persist(); render(); window.scrollTo(0, 0); toast("Traits saved. They shape your origin and suggestions.");
+};
+ACT.traitsQuiz = () => { S.sub = { tool: "traits", i: 0, ans: [] }; persist(); render(); window.scrollTo(0, 0); };
 
 /* =================== Sanctuary =================== */
 const STRUCTURES = [
@@ -251,16 +265,10 @@ ACT.toggleQuest = async (id) => {
 ACT.delQuest = (id) => { const q = S.quests.find((x) => x.id === id); if (q && q.entry) undoEntry(q.entry); S.quests = S.quests.filter((x) => x.id !== id); persist(); render(); };
 ACT.star = (id) => { const d = clock.today(), t = (S.top3[d] = S.top3[d] || []); if (t.includes(id)) S.top3[d] = t.filter((x) => x !== id); else if (t.length < 3) t.push(id); else toast("Three is plenty for today."); persist(); render(); };
 ACT.stepToggle = (a) => { const [id, i] = a.split("|"); const q = S.quests.find((x) => x.id === id); q.steps[i].done = !q.steps[i].done; persist(); render(); if (q.steps.every((s) => s.done) && !q.entry) toast("All steps done — check the quest off when you're ready."); };
-ACT.breakdown = async (id) => {
+ACT.breakdown = (id) => {
   const q = S.quests.find((x) => x.id === id); if (!q) return;
-  if (!CAP.sample) { q.steps = ["Open what you need", "Do the smallest first piece (5 min)", "Do the next 5 minutes", "Check what's left", "Finish or schedule the rest"].map((t) => ({ text: t, done: false })); persist(); render(); toast("No AI here, so I used a generic 5-minute plan."); return; }
-  toast("Breaking it down…");
-  try {
-    const out = await CAP.sample.json(`Break this task into 3 to 6 concrete steps that each take about 5 minutes, in order, starting with the very first tiny action. Task: "${q.label}". Return ONLY JSON: {"steps": ["step", "step"]}`, { modelTier: "quick" });
-    const steps = (out && out.steps || []).map(String).filter(Boolean).slice(0, 8);
-    if (!steps.length) throw { code: "bad_shape" };
-    q.steps = steps.map((t) => ({ text: t, done: false })); persist(); render();
-  } catch (e) { toast(aiErr(e)); }
+  q.steps = ["Open what you need", "Do the smallest first piece (5 min)", "Do the next 5 minutes", "Check what's left", "Finish or schedule the rest"].map((t) => ({ text: t, done: false }));
+  persist(); render(); toast("Broken into five small steps. Edit them to fit.");
 };
 function questRow(q) {
   const top = (S.top3[clock.today()] || []).includes(q.id);
@@ -338,6 +346,7 @@ function renderYou() {
   h += `<h2>Focus realms</h2><div class="card"><div class="realms" style="margin:0">${chosenRealms().map((r) => `<button data-act="yFocus" data-arg="${r}" class="${p.focus.includes(r) ? "on" : ""}"><span>${esc(R(r).name)}</span><span class="small muted">${p.focus.includes(r) ? "focus" : ""}</span></button>`).join("")}</div>
     <div class="small muted" style="margin-top:6px">Up to ${FOCUS_MAX}. Detailed plans helped with one goal but not six (<a href="https://doi.org/10.1086/664500">Dalton and Spiller, 2012</a>); three is a design choice.</div></div>`;
   const b = p.bigfive, T = QUIZ.bigfive?.traits || {};
+  if (!b) h += `<h2>Traits</h2><div class="card row"><div class="grow small">A 20-statement personality check (about 2 minutes). Optional; it tunes suggestions and your origin.</div><button class="btn sm" data-act="traitsQuiz">Take it</button></div>`;
   if (b) h += `<h2>Traits ${chip("backed by research")}</h2><div class="card">${["O", "C", "E", "A", "S"].map((k) => { const v = b[k], pct = ((v - 4) / 16) * 100, t = T[k] || { name: k }; return `<div style="margin-bottom:8px"><div class="row"><b class="grow">${esc(t.name)}</b><span class="small muted">${Math.round(pct)}%</span></div>${bar(pct)}<div class="small muted">${esc(v >= 12 ? t.high : t.low)}</div></div>`; }).join("")}<div class="small muted">${esc(QUIZ.bigfive?.note || "")} Mini-IPIP (Donnellan and colleagues, 2006).</div></div>`;
   if (p.chrono) h += `<h2>Rhythm ${chip("backed by research")}</h2><div class="card"><div>${esc(QUIZ.chronotype?.types?.[p.chrono.type] || p.chrono.type)}</div><div class="small muted">Free days: asleep ${fmtTime(p.chrono.sleep)}, awake ${fmtTime(p.chrono.wake)} · mid-sleep about ${fmtMin(p.chrono.mid)}.</div></div>`;
   const sug = suggestOrigin();

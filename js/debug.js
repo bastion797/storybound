@@ -69,7 +69,7 @@ Object.assign(ACT, {
   dbgEnergy: (e) => { if (e) S.energyByDay[clock.today()] = e; else delete S.energyByDay[clock.today()]; persist(); render(); },
   dbgUnlockAll: () => { for (const t of C.tools) S.unlocks[t.id] = true; persist(); render(); },
   dbgAutoUnlock: () => { S.unlocks = {}; persist(); render(); },
-  dbgSkipIntro: () => { const st = introState(); st.energy = "okay"; for (const r of chosenRealms()) st.baseline[r] = { going: pick(["well", "okay", "hard"]), change: pick(["no", "little", "lot"]) }; st.bf = (QUIZ.bigfive?.items || []).map(() => 1 + Math.floor(Math.random() * 5)); st.sleep = "00:30"; st.wake = "08:30"; st.focus = null; finishIntro(); toast("Intro filled with sample answers."); },
+  dbgSkipIntro: () => { const st = introState(); st.name = st.name || "Tester"; st.focus = chosenRealms().slice(0, 3); st.sleep = "00:30"; st.wake = "08:30"; finishIntro("okay"); toast("Intro filled with sample answers."); },
   dbgPreset: (k) => makePreset(k),
   dbgGather: () => { const o = gather(); if (!o) return toast("Nothing waiting."); render(); flushQueue(); },
   dbgAway: () => { const d = clock.today(), t = clock.ms(); S.opens[d] = [t - 6 * 3600000, ...(S.opens[d] || []).filter((x) => x < t - 6 * 3600000)]; persist(); render(); toast(`Longest quiet stretch now ${quietHours().toFixed(1)} h.`); },

@@ -106,16 +106,6 @@ SUB.newJourney = (d) => {
   if (!name) return toast("Give the journey a name."); if (!steps.length) return toast("Add at least one waypoint (one per line).");
   addJourney({ name, realm: d.realm, dest: (d.dest || "").trim() || name, steps }); render(); toast(msg("day.journey_added", { journey: name }));
 };
-ACT.aiRoute = async () => {
-  const f = $("#newJourney"); if (!f) return; const name = f.name.value.trim(); if (!name) return toast("Name the journey first.");
-  if (!CAP.sample) return toast("AI isn't available here. Write the waypoints yourself, one per line.");
-  toast("Charting the route…");
-  try {
-    const out = await CAP.sample.json(`Break this personal goal into 5 to 9 milestones a person can reach one at a time, in order, each a short concrete outcome (under 9 words). Goal: "${name}". Return ONLY JSON: {"dest": "a short fantasy-style place name for the goal", "steps": ["milestone", "milestone"]}`, { modelTier: "quick" });
-    const steps = (out && out.steps || []).map(String).filter(Boolean).slice(0, 10); if (!steps.length) throw { code: "bad_shape" };
-    f.steps.value = steps.join("\n"); if (out.dest && !f.dest.value) f.dest.value = String(out.dest);
-  } catch (e) { toast(aiErr(e)); }
-};
 function mapSvg(list) {
   const W = 340, H = 420, n = list.length;
   const routes = list.map((j, i) => {
@@ -151,7 +141,7 @@ function renderMap() {
     <h2>Chart a new journey</h2>
     <form class="card col" data-sub="newJourney" id="newJourney"><input type="text" name="name" placeholder="The goal, e.g. Learn to draw" maxlength="60"><input type="text" name="dest" placeholder="Where it ends (a place name, optional)" maxlength="40">
       <select name="realm" aria-label="Realm">${realmOptions("mind")}</select><textarea name="steps" rows="5" placeholder="Waypoints, one per line, in order"></textarea>
-      <div class="row">${CAP.sample ? `<button type="button" class="btn ghost sm" data-act="aiRoute">Chart the route with AI</button>` : ""}<span class="grow"></span><button class="btn">Draw the road</button></div></form>
+      <div class="row"><span class="grow"></span><button class="btn">Draw the road</button></div></form>
     ${tpls.length ? `<h2>Suggested roads</h2><div class="grid2">${tpls.map((t) => `<div class="card"><b>${esc(t.name)}</b><div class="small muted">to ${esc(t.dest)} · ${t.steps.length} waypoints · ${esc(R(t.realm).name)}</div><div class="small" style="margin:4px 0">First: ${esc(t.steps[0])}</div><button class="btn sm" data-act="takeRoad" data-arg="${t.id}">Take this road</button></div>`).join("")}</div>` : ""}
     ${done.length ? `<h2>Journeys completed</h2><div class="card list">${done.map((j) => `<div class="li"><b>${esc(j.name)}</b> <span class="small muted">reached ${esc(j.dest)} · ${esc(fmtDay(j.done))}</span></div>`).join("")}</div>` : ""}${ver()}`;
 }

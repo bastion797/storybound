@@ -6,7 +6,7 @@
    log plus a little state. Content (numbers, names, lines) lives in
    content.json / messages.json / quiz.json / research.json.
    ===================================================================== */
-const VERSION = "2.0 preview";
+const VERSION = "2.0 preview 2";
 const KEY = "liferpg.v10";
 let C = {}, MSG = {}, QUIZ = {}, RES = { entries: [] }, LOAD_ERR = [];
 let S = null;
@@ -80,7 +80,7 @@ function msg(path, extra = {}) {
 function baseVars() {
   if (!S) return { name: "friend" };
   const lv = levelOf(totalXP());
-  return { name: S.name, streak: streak(), level: lv, title: titleOf(lv), cooks: countRitualSince("cook", weekKey()) };
+  return { name: S.name || "friend", streak: streak(), level: lv, title: titleOf(lv), cooks: countRitualSince("cook", weekKey()) };
 }
 const R = (r) => (C.realms || {})[r] || { name: r, creature: r, scent: r, stat: "?", color: "#888", building: r };
 const REALM_IDS = () => Object.keys(C.realms || {});
@@ -93,25 +93,21 @@ function realmVars(r) {
 }
 const spiritMsg = (r, key, extra = {}) => msg(`spirits.${creatureOf(r)}.${key}`, { ...realmVars(r), ...extra });
 
-/* ---------- capabilities (AI, voice, dictation, downloads) ---------- */
-const CAP = { sample: null, tts: null, dictation: null, downloads: null, ready: false };
+/* ---------- capabilities (voice, dictation, downloads). Storybound has no AI: all advice and lessons are pre-written and reviewed. ---------- */
+const CAP = { tts: null, dictation: null, downloads: null, ready: false };
 async function loadCaps() {
   if (!(window.claude && typeof window.claude.use === "function")) { CAP.ready = true; return; }
-  const names = ["sample", "tts", "dictation", "downloads"];
+  const names = ["tts", "dictation", "downloads"];
   const got = await Promise.all(names.map((n) => window.claude.use(n).catch(() => null)));
   names.forEach((n, i) => (CAP[n] = got[i]));
   CAP.ready = true;
-}
-function aiErr(e) {
-  const c = e && e.code;
-  return c === "not_granted" ? "AI is turned off for this page." : c === "rate_limited" ? "Too many requests — try again in a minute." : c === "bad_shape" ? "The answer came back in an odd shape. Try again." : "Something went wrong" + (e && e.message ? ": " + e.message : ".");
 }
 
 /* ---------- state ---------- */
 function defaultState() {
   const realms = Object.fromEntries(REALM_IDS().map((k) => [k, true]));
   return {
-    v: 1, created: clock.ms(), name: "Sebastian", birthday: "",
+    v: 1, created: clock.ms(), name: "", birthday: "",
     mantras: clone(MSG.mantras || { morning: "", main: "", night: "" }),
     introDone: false, intro: null,
     profile: { bigfive: null, chrono: null, focus: [], baseline: {}, chapters: {}, origin: "", rank: 0 },

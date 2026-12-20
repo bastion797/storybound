@@ -18,25 +18,22 @@ function renderLibrary(sub) {
   if (v === "reading") return renderReading();
   const due = dueCards().length;
   return `${head2("Library", "the Codex")}<div class="row wrap"><button class="btn ghost sm" data-act="libGo" data-arg="review">Flashcards (${due} due)</button><button class="btn ghost sm" data-act="libGo" data-arg="reading">Reading list</button><button class="btn ghost sm" data-act="open" data-arg="research">Research Library</button></div>
-    <form class="card" data-sub="forge" style="margin-top:10px"><b>Learn anything</b><div class="small muted">The AI tutor writes a course once (8–12 lessons). Each lesson is written the first time you open it, then saved.</div>
-      <input type="text" name="topic" placeholder="e.g. ${esc(pick(IDEAS))}" required><div class="row wrap"><select name="level"><option value="a curious beginner">Beginner</option><option value="someone with some background">Some background</option><option value="an advanced learner">Advanced</option></select><input type="text" name="goal" placeholder="Your goal (optional)" style="flex:1"></div>
-      <button class="btn" ${CAP.sample ? "" : "disabled"}>${GEN.forge ? "Writing your course…" : "Write my course"}</button>${CAP.sample ? "" : `<div class="small muted">The AI tutor works when this page is open in Claude.</div>`}</form>
+    <h2>Course shelf</h2>${shelfHtml()}
     <h2>Your courses</h2><div class="card list">${LIB().courses.map((c) => { const n = flatLessons(c).length, p = Object.keys(c.passed || {}).length; return `<div class="li row" data-act="libGo" data-arg="course|${c.id}" style="cursor:pointer"><div class="grow"><b>${esc(c.title)}</b><div class="small muted">${esc(c.tagline)}</div>${bar((p / n) * 100)}</div><span class="small muted">${p}/${n}</span></div>`; }).join("") || `<div class="li small muted">No courses yet.</div>`}</div>${ver()}`;
 }
-SUB.forge = async (d) => {
-  if (!CAP.sample || GEN.forge) return; GEN.forge = true; render();
-  const prompt = `You are designing a self-paced course for ${d.level}.
-Subject: ${d.topic}
-${d.goal ? "Learner's goal: " + d.goal + "\n" : ""}Return ONLY a JSON object with this exact shape:
-{"title": "short course title, max 6 words", "tagline": "one sentence on what the learner will be able to do", "units": [{"title": "unit title", "lessons": [{"title": "lesson title", "objective": "one sentence: what the learner can do after this lesson"}]}]}
-Use 3 or 4 units with 2 to 4 lessons each, 8 to 12 lessons in total, ordered from foundations to real application. Lesson titles should be specific, not generic.`;
-  try {
-    const out = await CAP.sample.json(prompt, { modelTier: "default" });
-    const units = (out && out.units || []).map((u) => ({ title: String(u.title || "Unit"), lessons: (u.lessons || []).map((l) => ({ title: String(l.title || "Lesson"), objective: String(l.objective || "") })) })).filter((u) => u.lessons.length);
-    if (!units.length) throw { code: "bad_shape" };
-    const c = { id: "c" + uid(), topic: d.topic, level: d.level, goal: d.goal, title: String(out.title || d.topic), tagline: String(out.tagline || ""), units, cards: [], passed: {}, created: clock.today() };
-    LIB().courses.unshift(c); GEN.forge = false; persist(); libGo({ view: "course", cid: c.id });
-  } catch (e) { GEN.forge = false; render(); toast(aiErr(e)); }
+/* Courses are pre-written and reviewed before they ship (content.json "courses"); no AI writes or answers anything. */
+const SHELF = () => C.courses || [];
+function shelfHtml() {
+  const list = SHELF().filter((x) => !LIB().courses.some((c) => c.id === x.id));
+  if (!list.length) return `<div class="card small muted">${SHELF().length ? "You've started every course on the shelf." : "Courses arrive with the Library book. Each one is written and checked before it ships."}</div>`;
+  return `<div class="card list">${list.map((x) => `<div class="li row"><div class="grow"><b>${esc(x.title)}</b><div class="small muted">${esc(x.tagline || "")}</div></div><button class="btn sm" data-act="startCourse" data-arg="${esc(x.id)}">Start</button></div>`).join("")}</div>`;
+}
+ACT.startCourse = (id) => {
+  const src = SHELF().find((x) => x.id === id); if (!src || courseOf(id)) return;
+  const c = { id: src.id, topic: src.title, level: src.level || "", title: src.title, tagline: src.tagline || "", units: src.units.map((u) => ({ title: u.title, lessons: u.lessons.map((l) => ({ title: l.title, objective: l.objective || "" })) })), cards: [], passed: {}, created: clock.today() };
+  LIB().courses.unshift(c);
+  let i = 0; for (const u of src.units) for (const l of u.lessons) { const d = lessonDoc(c.id, i++); d.content = l.content || ""; d.quiz = l.quiz ? { questions: l.quiz.questions || [], cards: l.quiz.cards || [] } : null; }
+  persist(); libGo({ view: "course", cid: c.id });
 };
 function renderCourse(c) {
   if (!c) return `${back()}<p>Course not found.</p>`;
@@ -50,57 +47,26 @@ ACT.delCourse = async (cid) => { if (await confirmBox("Delete this course and it
 function renderLesson(c, idx) {
   if (!c) return `${back()}<p>Course not found.</p>`;
   const L = flatLessons(c), l = L[idx], doc = lessonDoc(c.id, idx), key = c.id + ":" + idx, g = GEN[key] || {}, t = TRIAL[key];
-  const body = doc.content ? md(doc.content) : g.stream ? md(g.stream) + `<p class="muted">Writing…</p>` : g.error ? `<p class="notice">${esc(g.error)}</p>` : `<p class="muted">This lesson hasn't been written yet.</p>`;
+  const body = doc.content ? md(doc.content) : g.stream ? md(g.stream) + `<p class="muted">Writing…</p>` : g.error ? `<p class="notice">${esc(g.error)}</p>` : `<p class="muted">This lesson's text isn't on the shelf yet.</p>`;
   return `${back(c.title)}<div class="small muted">Lesson ${idx + 1} of ${L.length}</div><h2 style="margin-top:2px">${esc(l.title)}</h2><div class="small muted">${esc(l.objective)}</div>
     <div class="card lesson" id="lessonBody">${body}</div>
-    <div class="row wrap">${!doc.content && !g.stream ? `<button class="btn" data-act="genLesson" data-arg="${key}" ${CAP.sample ? "" : "disabled"}>Write this lesson</button>` : ""}${doc.content && CAP.tts ? `<button class="btn ghost sm" data-act="speakLesson" data-arg="${key}">🔊 Read aloud</button>` : ""}${doc.content ? `<button class="btn ghost sm" data-act="genLesson" data-arg="${key}|rewrite">Rewrite</button>` : ""}
+    <div class="row wrap">${doc.content && CAP.tts ? `<button class="btn ghost sm" data-act="speakLesson" data-arg="${key}">🔊 Read aloud</button>` : ""}
       ${idx > 0 ? `<button class="btn ghost sm" data-act="libGo" data-arg="lesson|${c.id}|${idx - 1}">← Prev</button>` : ""}${idx < L.length - 1 ? `<button class="btn ghost sm" data-act="libGo" data-arg="lesson|${c.id}|${idx + 1}">Next →</button>` : ""}</div>
-    ${doc.content ? `<h2>Trial ${c.passed && c.passed[idx] ? chip("passed", "hot") : ""}</h2>${renderTrial(c, idx, doc, t)}
-      <h2>Ask the tutor</h2><div class="card">${doc.qa.map((x, i) => `<div class="qa"><b>${esc(x.q)}</b><div id="qa${i}">${md(x.a)}</div></div>`).join("")}<form data-sub="ask"><input type="hidden" name="key" value="${key}"><div class="row"><input type="text" name="q" placeholder="Ask anything about this lesson" required><button class="btn sm" ${CAP.sample ? "" : "disabled"}>Ask</button></div></form></div>` : ""}${ver()}`;
+    ${doc.content ? `<h2>Trial ${c.passed && c.passed[idx] ? chip("passed", "hot") : ""}</h2>${renderTrial(c, idx, doc, t)}` : ""}${ver()}`;
 }
 ACT.speakLesson = (key) => speak((LIB().lessons[key] || {}).content || "");
-ACT.genLesson = async (a) => {
-  const [key, rewrite] = a.split("|"), [cid, si] = key.split(":"), idx = Number(si), c = courseOf(cid), doc = lessonDoc(cid, idx), L = flatLessons(c), l = L[idx];
-  if (!CAP.sample || (GEN[key] && GEN[key].stream)) return;
-  if (rewrite) { doc.content = ""; doc.quiz = null; }
-  GEN[key] = { stream: " " }; render();
-  const outline = L.map((x, i) => `${i + 1}. ${x.title}${i === idx ? "  <- THIS LESSON" : ""}`).join("\n");
-  const prompt = `You are a warm, precise tutor teaching ${c.level}.
-Course: ${c.title} (subject: ${c.topic})${c.goal ? "\nLearner's goal: " + c.goal : ""}
-Course outline:
-${outline}
-
-Write lesson ${idx + 1}: "${l.title}". Objective: ${l.objective}
-Build on earlier lessons without repeating them; don't teach later lessons yet.
-Format: Markdown only, 600 to 900 words. No title line. Open with a one or two sentence hook. Use ## subheadings, at least one concrete worked example, and an analogy where it helps. End with "## Key takeaways" as 3 to 5 bullets.`;
-  let last = 0;
-  try {
-    const res = await CAP.sample(prompt, { modelTier: "default", onText: ({ text }) => { GEN[key].stream = text; const now = Date.now(); if (now - last > 150) { last = now; const el = $("#lessonBody"); if (el) el.innerHTML = md(text); } } });
-    doc.content = (res && res.text) || GEN[key].stream; delete GEN[key]; persist();
-  } catch (e) { GEN[key] = { error: aiErr(e) }; }
-  render();
-};
 const TRIAL = {};
 function renderTrial(c, idx, doc, t) {
   const key = c.id + ":" + idx;
-  if (!t) return `<div class="card"><p class="small">4 questions; 3 right passes, adds flashcards and pays Mind XP.</p><button class="btn" data-act="lessonTrial" data-arg="${key}" ${CAP.sample || doc.quiz ? "" : "disabled"}>${GEN["q" + key] ? "Preparing…" : "Start the trial"}</button></div>`;
+  if (!t) return `<div class="card"><p class="small">4 questions; 3 right passes, adds flashcards and pays Mind XP.</p><button class="btn" data-act="lessonTrial" data-arg="${key}" ${doc.quiz ? "" : "disabled"}>${doc.quiz ? "Start the trial" : "No trial for this lesson yet"}</button></div>`;
   const qs = doc.quiz.questions;
   if (t.done) return `<div class="card"><b>${t.score}/${qs.length}</b> — ${t.score >= 3 ? "passed!" : "not quite. Read again and retry any time."}<div style="margin-top:6px">${qs.map((q, i) => `<div class="small"><b>${i + 1}.</b> ${esc(q.why)}</div>`).join("")}</div><button class="btn ghost sm" style="margin-top:6px" data-act="retryTrial" data-arg="${key}">Retake</button></div>`;
   const q = qs[t.i];
   return `<div class="card"><div class="small muted">Question ${t.i + 1} of ${qs.length}</div><p><b>${esc(q.q)}</b></p><div class="col">${q.options.map((o, oi) => `<button class="btn ghost" data-act="answer" data-arg="${key}|${oi}">${esc(o)}</button>`).join("")}</div></div>`;
 }
-ACT.lessonTrial = async (key) => {
+ACT.lessonTrial = (key) => {
   const [cid, si] = key.split(":"), doc = lessonDoc(cid, Number(si));
-  if (!doc.quiz) {
-    if (!CAP.sample) return; GEN["q" + key] = true; render();
-    try {
-      const out = await CAP.sample.json(`Here is a lesson a learner just read:\n"""\n${doc.content.slice(0, 9000)}\n"""\nReturn ONLY a JSON object with this exact shape:\n{"questions": [{"q": "question", "options": ["A", "B", "C", "D"], "answer": 0, "why": "one sentence explaining the right answer"}], "cards": [{"front": "prompt or question", "back": "concise answer"}]}\nWrite exactly 4 multiple-choice questions that test understanding and application, not trivia; vary which option index is correct; make wrong options plausible. Write 4 flashcards covering the most important ideas.`, { modelTier: "default" });
-      const questions = (out && out.questions || []).filter((q) => q && q.q && Array.isArray(q.options) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length).map((q) => ({ q: String(q.q), options: q.options.map(String), answer: q.answer, why: String(q.why || "") }));
-      if (questions.length < 2) throw { code: "bad_shape" };
-      doc.quiz = { questions, cards: (out.cards || []).filter((k) => k && k.front && k.back).map((k) => ({ front: String(k.front), back: String(k.back) })) }; persist();
-    } catch (e) { delete GEN["q" + key]; render(); return toast(aiErr(e)); }
-    delete GEN["q" + key];
-  }
+  if (!doc.quiz) return toast("This lesson has no trial yet.");
   TRIAL[key] = { i: 0, score: 0, done: false }; render();
 };
 ACT.retryTrial = (key) => { TRIAL[key] = { i: 0, score: 0, done: false }; render(); };
@@ -118,15 +84,6 @@ ACT.answer = (a) => {
       syncSkillBosses();
     }
   }
-  persist(); render();
-};
-SUB.ask = async (d) => {
-  if (!CAP.sample) return;
-  const [cid, si] = d.key.split(":"), idx = Number(si), c = courseOf(cid), doc = lessonDoc(cid, idx), l = flatLessons(c)[idx];
-  const item = { q: d.q, a: "…" }; doc.qa.push(item); render(); const i = doc.qa.length - 1;
-  const prompt = `You are a patient tutor. The learner (${c.level}) is on the lesson "${l.title}" in the course "${c.title}".\nLesson text:\n"""\n${(doc.content || "").slice(0, 8000)}\n"""\n${doc.qa.slice(0, -1).slice(-3).map((x) => "Earlier question: " + x.q + "\nYour answer: " + x.a).join("\n\n")}\nLearner's question: ${d.q}\nAnswer in Markdown, under 200 words, clearly and concretely. Use an example if it helps.`;
-  try { const res = await CAP.sample(prompt, { cache: false, onText: ({ text }) => { item.a = text; const el = $("#qa" + i); if (el) el.innerHTML = md(text); } }); item.a = (res && res.text) || item.a; }
-  catch (e) { doc.qa.pop(); toast(aiErr(e)); }
   persist(); render();
 };
 let REVIEW = null;
