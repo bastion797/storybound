@@ -171,10 +171,11 @@ ACT.dictate = () => {
 /* ---------- navigation ---------- */
 const TABS = [{ id: "home", label: "Camp" }, { id: "potions", label: "Potions" }, null, { id: "today", label: "Board" }, { id: "map", label: "Map" }, { id: "log", label: "Campfire" }];
 const NAV_ICON = { potions: '<path d="M10 3h4M10 3v5l-5 8a4 4 0 0 0 3.5 6h7a4 4 0 0 0 3.5-6l-5-8V3"/><path d="M7 15h10"/>', home: '<path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/>', today: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>', log: '<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/><path d="M5 21h14"/>' };
+const BOOKMARK = { home: "camp", potions: "potions", today: "board", map: "map", log: "campfire" };
 function renderNav() {
   const nav = $("#tabs"); nav.hidden = false;
   const pend = pendingCount();
-  nav.innerHTML = TABS.map((t) => (t ? `<button data-act="tab" data-arg="${t.id}" class="${S.tab === t.id && !S.sub ? "on" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICON[t.id]}</svg><span>${esc(t.label)}</span>${t.id === "log" && pend ? `<b class="dot" aria-label="${pend} waiting"></b>` : ""}</button>` : `<button class="cap" data-act="capture" aria-label="Quick capture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`)).join("");
+  nav.innerHTML = TABS.map((t) => (t ? `<button data-act="tab" data-arg="${t.id}" class="${S.tab === t.id && !S.sub ? "on" : ""}">${hasArt("bookmark-" + BOOKMARK[t.id]) ? `<img class="bm" src="art/bookmark-${BOOKMARK[t.id]}.webp" alt="" draggable="false">` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICON[t.id]}</svg>`}<span>${esc(t.label)}</span>${t.id === "log" && pend ? `<b class="dot" aria-label="${pend} waiting"></b>` : ""}</button>` : `<button class="cap" data-act="capture" aria-label="Quick capture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`)).join("");
 }
 ACT.tab = (id) => { S.tab = id; S.sub = null; persist(); render(); window.scrollTo(0, 0); };
 ACT.open = (id) => { if (TOOL(id) && !toolUnlocked(id)) { S.sub = { tool: "locked", id }; } else S.sub = { tool: id }; persist(); render(); window.scrollTo(0, 0); };
@@ -193,6 +194,14 @@ function renderNight() {
 }
 ACT.escape = () => { S.escapeUntil = clock.ms() + 2 * 60000; persist(); render(); toast(msg("night.escape_toast", { minutes: 2 })); };
 
+/* ---------- each tab is its own pop-up page: a papercraft backdrop at the top of the page (Round 3 stage-* art) ---------- */
+const STAGE_FOR = { today: "board", potions: "potions", map: "map", log: "campfire", tools: "tools", you: "you", shop: "shop" };
+function pageStage() {
+  if (S.tab === "home" && !S.sub) return null;
+  let n = S.sub ? STAGE_FOR[S.sub.tool] || (S.tab === "home" ? "tools" : STAGE_FOR[S.tab]) : STAGE_FOR[S.tab];
+  return n && hasArt("stage-" + n) ? n : null;
+}
+
 /* ---------- main render ---------- */
 let lastDay = null, sessionStart = Date.now(), nudged = false;
 function render() {
@@ -208,8 +217,10 @@ function render() {
   } catch (e) { console.error(e); html = `<div class="notice">Something broke on this screen: ${esc(e.message)}</div>${back()}${ver()}`; }
   const notices = LOAD_ERR.length ? `<div class="notice">${esc(LOAD_ERR.join(" "))}</div>` : "";
   const dbg = clock.offset ? `<div class="notice">Debug clock: it's ${esc(fmtDay(clock.today()))} ${esc(fmtTime(clock.hhmm()))} in the app.</div>` : "";
+  const stage = pageStage(), band = stage ? `<div class="stage-band" aria-hidden="true" style="background-image:url(art/stage-${stage}.webp)"></div>` : "";
   const leaf = pageLeaf();
-  $("#app").innerHTML = notices + dbg + html;
+  $("#app").innerHTML = band + notices + dbg + html;
+  $("#app").classList.toggle("staged", !!stage);
   pageTurn(leaf);
   afterRender();
   renderDebug();

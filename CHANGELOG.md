@@ -1,5 +1,16 @@
 # Storybound — changelog
 
+## 2.0 preview 5.0 — The papercraft book (Dec 21, 2026)
+- **All 44 Round 3 papercraft images are in.**
+- **Opening:** new book cover, star sky, endpapers and page paper, the Heart's talking face, and every pop-up piece in the four scenes (camp, eggs in the grove, dusk with the moon and Moth, the Iron Bear by the fire).
+- **Camp:** now a layered paper diorama. The sky with the Iron Bear constellation, the mountains, the forest, the ground with the clearing and the framing trees each drift at their own depth when you drag. The camp's growth shows as its own paper piece: a sapling, then the hearth tree, then a row of village houses behind the forest.
+- **Every tab is a page of the book:**
+  - Each tab has its own papercraft backdrop folded up at the top of the page (potion shelf, notice board, map table, dusk sky, workshop, tent, market stall).
+  - Pages are night-blue paper, and the tab bar uses bookmark ribbons. The ribbon for the page you're on sticks up.
+  - A turning page shows a curling corner. On PC, page stacks line both sides of the book.
+  - Camp sheets have a torn paper top.
+- **Map:** paper hills and pine pop-ups stand beside each road, and a flag marks the destination.
+
 ## 2.0 preview 4.9 — First papercraft pieces (Dec 21, 2026)
 - Sebastian's first papercraft intro pieces are in: the two rows of guardian eggs, the moon with the sleepy Moth, and the Iron Bear by the fire. They replace the stand-ins on the question pages.
 - On phones, the book sits higher and the Heart's question card stops at about half the screen (it scrolls when longer), so each pop-up scene stays visible above it.

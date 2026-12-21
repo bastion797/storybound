@@ -44,20 +44,20 @@ function introPieces(k) {
   const hedge = { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") }, grass = { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") };
   const scenes = [
     [hedge, // 0 · name: the camp
-      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-back", crop("camp-clearing")) },
-      hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .9, ar: .62, html: img("intro-pop-trees") } : null,
-      { id: "tent", b: .16, w: .56, ar: .95, html: art("intro-pop-tent", svg(clImg("tent", "tent"))) },
-      { id: "fire", b: .06, w: .5, ar: .95, html: art("intro-pop-fire", svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`)) }, grass],
+      { id: "back", b: .3, w: hasArt("intro-pop-back") ? .7 : .62, ar: hasArt("intro-pop-back") ? .735 : .9, html: art("intro-pop-back", crop("camp-clearing")) },
+      hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .94, ar: .234, html: img("intro-pop-trees") } : null,
+      { id: "tent", b: .16, w: .56, ar: .953, html: art("intro-pop-tent", svg(clImg("tent", "tent"))) },
+      { id: "fire", b: .06, w: hasArt("intro-pop-fire") ? .3 : .5, ar: hasArt("intro-pop-fire") ? 1.07 : .95, html: art("intro-pop-fire", svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`)) }, grass],
     [hedge, // 1 · focus: guardian eggs waiting in the clearing
-      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-grove", crop("camp-clearing-tree")) },
+      { id: "back", b: .3, w: hasArt("intro-pop-grove") ? .7 : .62, ar: hasArt("intro-pop-grove") ? .73 : .9, html: art("intro-pop-grove", crop("camp-clearing-tree")) },
       { id: "eggs2", b: .24, w: .5, ar: .383, html: art("intro-pop-eggs-back", row(330, 130, [["spirit-owl-star-egg", 0, 5, 100, 125], ["spirit-moth-star-egg", 115, 0, 100, 125], ["spirit-koi-star-egg", 230, 5, 100, 125]])) },
       { id: "eggs1", b: .1, w: .74, ar: .33, html: art("intro-pop-eggs-front", row(440, 132, [["spirit-bear-star-egg", 0, 7, 100, 125], ["spirit-stag-star-egg", 112, 0, 100, 125], ["spirit-kitsune-star-egg", 228, 0, 100, 125], ["spirit-wolves-star-egg", 340, 7, 100, 125]])) }, grass],
     [hedge, // 2 · rhythm: dusk, the moon and a sleepy moth
-      { id: "back", b: .3, w: .78, ar: .56, html: art("intro-pop-dusk", `<svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice"><image href="art/campfire-evening.webp" x="0" y="0" width="1200" height="675"/></svg>`) },
+      { id: "back", b: .3, w: hasArt("intro-pop-dusk") ? .74 : .78, ar: hasArt("intro-pop-dusk") ? .729 : .56, html: art("intro-pop-dusk", `<svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice"><image href="art/campfire-evening.webp" x="0" y="0" width="1200" height="675"/></svg>`) },
       { id: "sky", b: .2, w: .9, ar: .334, html: art("intro-pop-moon", row(900, 380, [["quiet-moon", 30, 0, 200, 200], ["night-moth-sleep", 690, 60, 180, 180]])) }, grass],
     [hedge, // 3 · energy: the Iron Bear warming up by the fire
-      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-morning", crop("camp-clearing-sapling")) },
-      { id: "friends", b: .08, w: .74, ar: .65, html: art("intro-pop-bear", row(800, 440, [["spirit-bear-young", 0, 40, 320, 400], ["camp-fire-logs", 430, 330, 300, 123], ["camp-flames", 490, 90, 190, 266]])) }, grass],
+      { id: "back", b: .3, w: hasArt("intro-pop-morning") ? .7 : .62, ar: hasArt("intro-pop-morning") ? .726 : .9, html: art("intro-pop-morning", crop("camp-clearing-sapling")) },
+      { id: "friends", b: .08, w: hasArt("intro-pop-bear") ? .56 : .74, ar: hasArt("intro-pop-bear") ? .879 : .65, html: art("intro-pop-bear", row(800, 440, [["spirit-bear-young", 0, 40, 320, 400], ["camp-fire-logs", 430, 330, 300, 123], ["camp-flames", 490, 90, 190, 266]])) }, grass],
   ];
   return scenes[k].filter(Boolean);
 }

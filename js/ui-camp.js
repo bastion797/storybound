@@ -85,12 +85,22 @@ function campHud() {
 
 function campScene() {
   const sparks = [...Array(9)].map((_, i) => `<i style="left:${173 + i * 6}px;top:${480 + (i % 3) * 12}px;animation-delay:-${(i * 0.72).toFixed(2)}s"></i>`).join("");
-  return `<div class="camp-board" id="campBoard">
-    <img id="cValley" class="plane" data-depth="3" src="art/scene-valley.webp" alt="" draggable="false">
+  const paper = hasArt("camp-paper-ground");
+  const pl = (n, id, d) => `<img id="${id}" class="plane pp" data-depth="${d}" src="art/camp-paper-${n}.webp" alt="" draggable="false">`;
+  const st = campStage().id, grow = st === "sapling" ? "sapling" : st === "tree" || st === "village" ? "hearthtree" : null;
+  const camp = `<svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true">${paper ? "" : `<clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/${CLEARING[st] || "camp-clearing"}.webp" width="941" height="1672" clip-path="url(#campEdge)"/>`}${CAMP_LAYERS}</svg>`;
+  const back = paper
+    /* papercraft diorama (Round 3): sky, mountains, forest, village row, ground with the clearing, growth piece, camp, framing trees */
+    ? `${pl("sky", "pSky", 1)}${pl("mountains", "pMount", 3)}${pl("forest", "pForest", 7)}${st === "village" && hasArt("camp-paper-village") ? pl("village", "pVillage", 7) : ""}
+    <div class="plane" id="pFill" data-depth="14"></div>${pl("ground", "pGround", 14)}${grow && hasArt("camp-paper-" + grow) ? pl(grow, "pGrow", 14).replace('class="plane pp"', `class="plane pp p-${grow}"`) : ""}${camp}`
+    : `<img id="cValley" class="plane" data-depth="3" src="art/scene-valley.webp" alt="" draggable="false">
     <svg class="plane" data-depth="7" width="460" height="250" style="top:260px;left:-35px" viewBox="0 0 460 250" aria-hidden="true"><path fill="#092766" d="M0 16L36 88 48 76 68 110 100 120 127 149 156 137 182 167 231 134 245 141 300 107 329 95 352 111 460 0V250H0Z"/>${CAMP_RIDGE}</svg>
-    <svg class="plane" id="cCamp" data-depth="14" viewBox="0 0 941 1672" aria-hidden="true"><clipPath id="campEdge"><path d="${CAMP_EDGE}"/></clipPath><image href="art/${CLEARING[campStage().id] || "camp-clearing"}.webp" width="941" height="1672" clip-path="url(#campEdge)"/>${CAMP_LAYERS}</svg>
+    ${camp}`;
+  const near = paper ? pl("frame", "pFrame", 30) : `<svg class="plane" id="cNear" data-depth="34" viewBox="0 0 470 550" aria-hidden="true"><defs>${PINE}</defs><use href="#pine" transform="translate(0 36) scale(.79 .68)"/><use href="#pine" transform="translate(470 -48) scale(-.83 .78)"/></svg>`;
+  return `<div class="camp-board${paper ? " paper" : ""}" id="campBoard">
+    ${back}
     <div class="plane" id="cGlow" data-depth="14"></div><div class="plane" id="cSparks" data-depth="14">${sparks}</div>
-    <svg class="plane" id="cNear" data-depth="34" viewBox="0 0 470 550" aria-hidden="true"><defs>${PINE}</defs><use href="#pine" transform="translate(0 36) scale(.79 .68)"/><use href="#pine" transform="translate(470 -48) scale(-.83 .78)"/></svg>
+    ${near}
     <button class="hot" id="cStars" data-act="campSheet" data-arg="stars" aria-label="The Iron Bear constellation"></button>
     <button class="hot" id="cBear" data-act="campSheet" data-arg="bear" aria-label="Talk to ${esc(bearName())}"></button>
     <button class="hot" id="cEgg" data-act="campSheet" data-arg="spirits" aria-label="Spirits and nests"></button>

@@ -104,6 +104,15 @@ body.camp-mode #app { max-width: none; padding: 0; margin: 0; }
 #cNear { width: 470px; left: -40px; top: 221px; }
 #cGlow { width: 144px; height: 144px; left: 125px; top: 454px; background: radial-gradient(#ffde4688, transparent 68%); mix-blend-mode: screen; animation: campPulse 1.4s ease-in-out infinite alternate; }
 #cSparks { inset: 0; }
+/* papercraft diorama (Round 3 art): every layer shares the 1024x1536 canvas, scaled so the dirt clearing sits under the camp */
+.camp-board.paper .pp { width: 424px; left: -17px; top: 84px; }
+.camp-board.paper #pSky { top: 50px; }
+.camp-board.paper::before { content: ""; position: absolute; left: -200px; right: -200px; top: -400px; height: 470px; background: #010b80; }
+#pFill { left: -60px; width: 510px; top: 700px; height: 200px; background: linear-gradient(#5aa60e, #3f8a0a); }
+.camp-board.paper #pFrame { width: 470px; left: -40px; top: 139px; }
+.camp-board.paper .p-sapling { width: 84px; left: 128px; top: 300px; }
+.camp-board.paper .p-hearthtree { width: 176px; left: 88px; top: 296px; }
+.camp-board.paper #cStars { top: 80px; left: 178px; width: 205px; height: 135px; }
 #cSparks i { position: absolute; width: 4px; height: 7px; background: #ffe572; border-radius: 70% 10%; box-shadow: 0 0 6px orange; animation: campRise 3s linear infinite; }
 @keyframes campPulse { to { opacity: .27; } }
 @keyframes campRise { from { opacity: 0; } 25% { opacity: 1; } to { opacity: 0; transform: translate(18px, -108px) rotate(180deg); } }
@@ -375,3 +384,29 @@ body.intro-mode #app { max-width: none; padding: 0; margin: 0; }
 .camp-unfold .cl-tent { animation-delay: .35s; } .camp-unfold .cl-flames { animation-delay: .5s; } .camp-unfold .cl-egg { animation-delay: .6s; } .camp-unfold .cl-bear { animation-delay: .7s; }
 @keyframes unfoldUp { from { transform: scaleY(0); } 60% { transform: scaleY(1.06); } }
 @media (prefers-reduced-motion: reduce) { .page-leaf { display: none; } .pop-hero, .card.pop-up, .camp-unfold * { animation: none !important; } }
+
+/* ===== Round 3 papercraft book frame =====
+   The app is a pop-up book: night-blue paper pages, a papercraft backdrop folded up at the top of every tab,
+   bookmark ribbons for tabs, a curling corner when a page turns and the page stack along the spine on wide screens. */
+body, .page-leaf { background: linear-gradient(#0a1f6366, #05165299) fixed, url(../art/paper-night.webp) 0 0 / 420px repeat, var(--navy); }
+#app { position: relative; isolation: isolate; }
+.stage-band { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; z-index: -1; pointer-events: none; background: center top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(#000 13%, #0000 20.5%); mask-image: linear-gradient(#000 13%, #0000 20.5%); transform-origin: 50% 0; animation: bandUp .7s cubic-bezier(.3, 1.3, .5, 1) both; }
+#app.staged { padding-top: calc(min(100vw, 600px) * .3); }
+#app.staged > .row:first-of-type h2, #app.staged > h2:first-of-type, #app.staged > .row:first-of-type .muted { text-shadow: 0 2px 0 var(--contour), 0 0 8px #051652, 0 0 14px #051652; }
+@keyframes bandUp { from { transform: perspective(900px) rotateX(-80deg); } }
+.page-leaf .stage-band { animation: none; }
+.page-leaf::before { content: ""; position: absolute; right: 0; bottom: 0; width: 96px; height: 106px; z-index: 3; background: url(../art/page-curl.webp) right bottom / contain no-repeat; filter: drop-shadow(-3px -3px 4px #0006); }
+@media (min-width: 760px) {
+  body:not(.camp-mode):not(.intro-mode) #app::before, body:not(.camp-mode):not(.intro-mode) #app::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30px; width: 30px; z-index: -1; background: url(../art/book-edge.webp) 50% 50% / 100% 300% no-repeat; }
+  body:not(.camp-mode):not(.intro-mode) #app::after { left: auto; right: -30px; transform: scaleX(-1); }
+  body:not(.camp-mode):not(.intro-mode) #app { background: #0b1d5c66; box-shadow: 0 0 40px #0008; }
+}
+nav.tabs .bm { height: 56px; width: auto; margin: -26px 0 -4px; filter: saturate(.7) brightness(.8) drop-shadow(0 2px 0 #030a24); transition: transform .2s, filter .2s; }
+nav.tabs button.on .bm { transform: translateY(-7px); filter: drop-shadow(0 3px 0 #030a24); }
+@media (prefers-reduced-motion: reduce) { .stage-band { animation: none; } }
+.parchment .mpop { transform-box: fill-box; transform-origin: 50% 100%; animation: mapPop .55s cubic-bezier(.3, 1.5, .5, 1) both; filter: drop-shadow(0 2px 0 #34261a55); }
+@keyframes mapPop { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .parchment .mpop { animation: none; } }
+/* camp sheets are torn paper sheets (Round 3 paper-sheet-top) */
+.camp-sheet { border: 0; border-radius: 0; padding-top: 34px; background: url(../art/paper-sheet-top.webp) center top / 100% auto no-repeat, linear-gradient(#fff1cd00 24px, #fff1cd 24px); filter: drop-shadow(0 -3px 0 #1a1430) drop-shadow(0 -6px 10px #0006); }
