@@ -36,7 +36,7 @@ jobs:
       - name: Create and customize the Android project
         working-directory: native
         run: |
-          # the APK carries the whole web app, so it works offline from the first launch
+          # the app loads its code from the website (capacitor.config.json server.url); the bundled copy only supplies offline.html
           mkdir -p web
           (cd .. && git ls-files | grep -vE '^(native/|tools/|\.github/|\.gitignore|\.nojekyll|README.md|CHANGELOG.md)' | xargs -I{} cp --parents {} native/web/)
           npm install --no-audit --no-fund

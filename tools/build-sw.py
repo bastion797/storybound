@@ -3,7 +3,7 @@
 Run from the app folder after changing files:  python3 tools/build-sw.py"""
 import hashlib, json, os, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-skip = {"sw.js", "version.json", "README.md", "CHANGELOG.md", ".gitignore", ".nojekyll"}
+skip = {"sw.js", "version.json", "offline.html", "README.md", "CHANGELOG.md", ".gitignore", ".nojekyll"}
 files, h = [], hashlib.sha256()
 for p in sorted(root.rglob("*")):
     rel = p.relative_to(root).as_posix()
@@ -37,6 +37,7 @@ self.addEventListener("fetch", (e) => {{
 """
 (root / "sw.js").write_text(sw)
 import re
+MIN_SHELL = 0  # raise to the Android build number (the run number in the APK release name) when the Android shell itself changes
 app_version = re.search(r'const VERSION = "([^"]+)"', (root / "js/core.js").read_text()).group(1)
-(root / "version.json").write_text(json.dumps({"version": app_version, "build": version, "apk": "https://github.com/bastion797/storybound/releases/latest/download/Storybound.apk"}, indent=1) + "\n")
+(root / "version.json").write_text(json.dumps({"version": app_version, "build": version, "minShell": MIN_SHELL, "apk": "https://github.com/bastion797/storybound/releases/latest/download/Storybound.apk"}, indent=1) + "\n")
 print(f"sw.js: {len(files)} files, cache storybound-{version}")

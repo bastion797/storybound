@@ -289,7 +289,8 @@ function questRow(q) {
 }
 /* rituals */
 ACT.ritual = (rid) => {
-  const r = S.rituals.find((x) => x.id === rid), done = ritualEntry(rid);
+  const r = S.rituals.find((x) => x.id === rid) || (C.rituals || []).find((x) => x.id === rid), done = ritualEntry(rid); // built-in actions (like "I cooked tonight") still log without a potion
+  if (!r) return;
   if (done) { undoEntry(done.id); render(); toast(MSG.toasts?.undo || "Undone."); return; }
   logAction({ kind: "ritual", realm: r.realm, base: r.xp, ref: r.id, label: r.label });
   if (rid === "screens" && clock.now().getHours() >= S.settings.night.checkInAfter) UI_QUEUE.push({ type: "toast", text: msg("lock.window_done") });

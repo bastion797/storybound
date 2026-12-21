@@ -1,5 +1,10 @@
 # Storybound — changelog
 
+## 2.0 preview 4.1 — Empty start, Android updates itself (Dec 21, 2026)
+- **New players start with an empty camp.** No sample potions, quests, budget categories or treasury rewards. You add your own. Built-in actions such as "I cooked tonight" in the kitchen still work.
+- **The Android app now loads its code from the website,** so every update arrives the next time you open it, with no APK to install. It keeps an offline copy after the first launch. If it has never connected, it shows a "Try again" page. An "Update" bar appears only if the Android shell itself ever needs replacing.
+- Fixed: the old update check on Android could never see a new version, because the app answered its own request instead of asking the website.
+
 ## 2.0 preview 4 — Round 2 art: the camp grows (Dec 20, 2026)
 - **The camp grows.** The clearing behind the fire changes as your lifetime essence grows: a glowing sapling, then the Hearth-Tree, then Thornwick village on the hills.
 - **New village view.** Tap **Village** at the camp to walk across a wide valley with a plot for every realm. Built nests stand on their plots, showing Rebuilt, Grand or Legendary art as you upgrade. Hatched guardians live beside their nest, and up to 8 placed decor pieces line the path. Tap any plot to build, upgrade or open its tool.

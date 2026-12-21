@@ -6,7 +6,7 @@
    log plus a little state. Content (numbers, names, lines) lives in
    content.json / messages.json / quiz.json / research.json.
    ===================================================================== */
-const VERSION = "2.0 preview 4";
+const VERSION = "2.0 preview 4.1";
 const KEY = "liferpg.v10";
 let C = {}, MSG = {}, QUIZ = {}, RES = { entries: [] }, LOAD_ERR = [];
 let S = null;
@@ -112,7 +112,7 @@ function defaultState() {
     introDone: false, intro: null,
     profile: { bigfive: null, chrono: null, focus: [], baseline: {}, chapters: {}, origin: "", rank: 0 },
     realms, scenery: {},
-    log: [], quests: [], inbox: [], rituals: clone(C.rituals || []),
+    log: [], quests: [], inbox: [], rituals: [], // you brew your own potions; nothing is pre-filled
     nests: {}, tiers: {}, guardians: {}, incenseUsed: 0, misses: {},
     goldSpent: 0, shardsSpent: 0, featShards: 0, chests: 0, streakChests: {},
     inventory: { decor: [], outfits: clone(C.freeOutfits || ["scholar"]), looks: [], skins: [], titles: [], lore: [] },
@@ -125,7 +125,7 @@ function defaultState() {
     workouts: [], groceries: [], meals: [], deliveries: [],
     library: { courses: [], lessons: {}, reading: [] },
     boards: [], people: [],
-    treasury: { cats: [{ name: "Food", limit: 400 }, { name: "Fun", limit: 150 }, { name: "Other", limit: 300 }], expenses: [], goals: [], noSpend: [], rewards: [{ id: uid(), name: "Movie night", price: 300 }, { id: uid(), name: "New game", price: 2000 }], goldenChest: 0, treats: [] },
+    treasury: { cats: [], expenses: [], goals: [], noSpend: [], rewards: [], goldenChest: 0, treats: [] },
     screen: { limit: 120, days: {} }, sleep: [], phrases: [], outings: [], journal: [],
     practiceDay: {}, practiceSkips: {}, research: { queue: [], shelf: [], flags: {} },
     settings: { windows: Object.fromEntries((C.windows || []).map((w) => [w.id, { start: w.start, end: w.end, on: true }])), difficulty: "standard", accountability: false,
