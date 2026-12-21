@@ -245,8 +245,11 @@ function render() {
   const notices = LOAD_ERR.length ? `<div class="notice">${esc(LOAD_ERR.join(" "))}</div>` : "";
   const dbg = clock.offset ? `<div class="notice">Debug clock: it's ${esc(fmtDay(clock.today()))} ${esc(fmtTime(clock.hhmm()))} in the app.</div>` : "";
   const stage = pageStage(), band = stage ? `<div class="stage-band" aria-hidden="true" style="background-image:url(art/stage-${stage}.webp)"></div>` : "";
+  const samePage = pageKey() === lastPage, book = stage && typeof tabBook === "function" ? tabBook(stage, samePage || REDUCE) : "";
   const leaf = pageLeaf();
-  $("#app").innerHTML = band + notices + dbg + html;
+  $("#app").innerHTML = band + book + notices + dbg + html;
+  $("#app").classList.toggle("booked", !!book);
+  if (book && !samePage && !REDUCE) setTimeout(() => { const tb = $("#app .tb"); if (tb) tb.classList.add("up"); }, leaf ? 620 : 120);
   $("#app").classList.toggle("staged", !!stage);
   pageTurn(leaf);
   afterRender();
