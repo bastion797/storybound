@@ -412,3 +412,21 @@ nav.tabs button.on .bm { transform: translateY(-7px); filter: drop-shadow(0 3px 
 .camp-sheet { border: 0; border-radius: 0; padding-top: 34px; background: url(../art/paper-sheet-top.webp) center top / 100% auto no-repeat, linear-gradient(#fff1cd00 24px, #fff1cd 24px); filter: drop-shadow(0 -3px 0 #1a1430) drop-shadow(0 -6px 10px #0006); }
 .sb-scene { touch-action: none; }
 .sb-heart::before { content: ""; position: absolute; inset: -25%; background: radial-gradient(closest-side, #ffb34777, #ffb34700); }
+
+/* ===== each tab is a pop-up book (2.0 preview 5.5) ===== */
+#app.booked { padding-top: 6px; }
+#app.booked .stage-band { -webkit-mask-image: linear-gradient(#000 28%, #0000 46%); mask-image: linear-gradient(#000 28%, #0000 46%); }
+.tb { --B: min(88vw, 430px); --tilt: 64deg; position: relative; height: calc(var(--B) * .7); margin: 0 auto 4px; perspective: 820px; perspective-origin: 50% 10%; pointer-events: none; }
+.tb-book { position: absolute; left: 50%; bottom: 6px; width: var(--B); height: calc(var(--B) * .62); margin-left: calc(var(--B) * -.5); transform-origin: 50% 100%; transform: rotateX(var(--tilt)); transform-style: preserve-3d; }
+.tb-cover { position: absolute; inset: -3% -2.2% -4%; background: linear-gradient(#8a2f1c, #5e1d12); border-radius: 10px; box-shadow: 0 0 0 3px #1a1430, 0 30px 40px #0009; transform: translateZ(-3px); }
+.tb-page { position: absolute; top: 0; bottom: 0; width: 50%; background: url(../art/intro-book-page.webp) center / cover, #fbeecb; }
+.tb-page.l { left: 0; border-radius: 6px 0 0 6px; transform: scaleX(-1); }
+.tb-page.r { right: 0; border-radius: 0 6px 6px 0; }
+.tb-page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000 80%, #5a3a1a44); }
+.tb-pc { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--b) * 100%); width: calc(var(--w) * 100%); transform-origin: 50% 100%;
+  transform: translateX(-50%) translateZ(var(--z)) rotateX(0deg); transition: transform .65s cubic-bezier(.3, 1.35, .5, 1) var(--d); }
+.tb-pc img, .tb-pc svg { display: block; width: 100%; height: auto; }
+.tb-grass svg { aspect-ratio: 600 / 55; }
+.tb.up .tb-pc { transform: translateX(-50%) translateZ(var(--z)) rotateX(calc(var(--tilt) * -1)); }
+.tb.still .tb-pc { transition: none; }
+@media (min-width: 760px) { .tb { --B: 400px; } }

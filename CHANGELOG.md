@@ -1,12 +1,23 @@
 # Storybound — changelog
 
-## 2.0 preview 5.5 — Backup, sync and reminders (Dec 21, 2026)
+## 2.0 preview 5.7 — Backup, sync and reminders (Dec 21, 2026)
 - **Backup file.** Settings › Backup and sync › Save a backup file. On Android it opens the share sheet so you can keep it in Drive, Files or an email; on PC it goes to your downloads. Restore picks the file (or pasted text), shows what's in it, and keeps the camp you had before so you can undo. After two weeks without a backup, the camp shows a gentle reminder.
 - **Sync between your devices (optional).** Your phone and PC share one camp. Storybound stays offline-first: everything works without a connection, and changes sync when you're back online. Your save is locked with your own passphrase before it leaves the device and kept in a private GitHub repository that only you own. Edits on both devices are merged item by item, so nothing added on either side is lost. A second device joins with a link code.
 - **Reminders.** A morning nudge for the quest board and an evening nudge for the campfire, timed to the wake and sleep times from the Heart's intro (change them in Settings › Reminders). A nudge is skipped on days you've already set out or already gathered at the fire. Tapping one opens the Board or the Campfire.
   - Android: real phone notifications, even when the app is closed. **Needs the new Android app** (one install): the Update bar appears on its own.
   - Web and PC: notifications while Storybound is open, plus "Add to your calendar" so the alerts come even when it's closed.
 - After the intro, the camp asks once whether you'd like the reminders.
+## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
+- Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
+  - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
+  - **Potions:** the tree house, a shelf of glowing jars, incense and a sprout.
+  - **Map:** pines, hills, path stones, a flag and your traveler.
+  - **Campfire:** the dusk sky, Owl and Tortoise by the fire.
+  - **Tools:** the night camp, an easel, the library owl and a lantern.
+  - **You:** the hearth tree, dawn and moon banners, and you in your outfit.
+  - **Shop:** the star tent, a vase, a golden statue and an open chest.
+- Each tab's backdrop now shows as the room behind the book.
+- Built from art already in the app; no new images needed.
 
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
