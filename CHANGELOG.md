@@ -1,5 +1,13 @@
 # Storybound — changelog
 
+## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
+- **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
+- Pick "Ticks itself from Littlespring" on any potion (Workout, Sleep or Cooking), or tap 🔗 on a quest. When you finish a workout, log sleep or cook a recipe in Littlespring, those potions and quests tick themselves that day. Undo a tick and it stays undone.
+- What Littlespring logs also fills Storybound's Training yard, Sleep log and Kitchen, so you get the XP without typing it twice.
+- In Littlespring, turn on Me › Your data › Share with Storybound too. Littlespring shares only workout names and minutes, sleep times and the names of recipes you cooked.
+- Web and PC: works when both apps are open in, or installed from, the same browser. Android: needs the new Storybound and Littlespring APKs (one install each).
+- Debug has buttons to fake a Littlespring workout, sleep or cooked meal.
+
 ## 2.0 preview 5.3 — Phone tilt on Android (Dec 21, 2026)
 - Fixed phone tilt not working on Android. The app waited for a permission step that only iPhones need, so Android never started reading the sensor. It now starts right away. If a phone only reports motion, the tilt is worked out from gravity.
 - The angle you hold the phone at now settles to "level" over about five seconds instead of under two, and a smaller tip has more effect.
