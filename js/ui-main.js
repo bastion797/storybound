@@ -50,14 +50,14 @@ function introPieces(k) {
       { id: "fire", b: .06, w: .5, ar: .95, html: art("intro-pop-fire", svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`)) }, grass],
     [hedge, // 1 · focus: guardian eggs waiting in the clearing
       { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-grove", crop("camp-clearing-tree")) },
-      { id: "eggs2", b: .24, w: .45, ar: .39, html: art("intro-pop-eggs-back", row(330, 130, [["spirit-owl-star-egg", 0, 5, 100, 125], ["spirit-moth-star-egg", 115, 0, 100, 125], ["spirit-koi-star-egg", 230, 5, 100, 125]])) },
-      { id: "eggs1", b: .1, w: .7, ar: .3, html: art("intro-pop-eggs-front", row(440, 132, [["spirit-bear-star-egg", 0, 7, 100, 125], ["spirit-stag-star-egg", 112, 0, 100, 125], ["spirit-kitsune-star-egg", 228, 0, 100, 125], ["spirit-wolves-star-egg", 340, 7, 100, 125]])) }, grass],
+      { id: "eggs2", b: .24, w: .5, ar: .383, html: art("intro-pop-eggs-back", row(330, 130, [["spirit-owl-star-egg", 0, 5, 100, 125], ["spirit-moth-star-egg", 115, 0, 100, 125], ["spirit-koi-star-egg", 230, 5, 100, 125]])) },
+      { id: "eggs1", b: .1, w: .74, ar: .33, html: art("intro-pop-eggs-front", row(440, 132, [["spirit-bear-star-egg", 0, 7, 100, 125], ["spirit-stag-star-egg", 112, 0, 100, 125], ["spirit-kitsune-star-egg", 228, 0, 100, 125], ["spirit-wolves-star-egg", 340, 7, 100, 125]])) }, grass],
     [hedge, // 2 · rhythm: dusk, the moon and a sleepy moth
       { id: "back", b: .3, w: .78, ar: .56, html: art("intro-pop-dusk", `<svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice"><image href="art/campfire-evening.webp" x="0" y="0" width="1200" height="675"/></svg>`) },
-      { id: "sky", b: .2, w: .9, ar: .42, html: art("intro-pop-moon", row(900, 380, [["quiet-moon", 30, 0, 200, 200], ["night-moth-sleep", 690, 60, 180, 180]])) }, grass],
+      { id: "sky", b: .2, w: .9, ar: .334, html: art("intro-pop-moon", row(900, 380, [["quiet-moon", 30, 0, 200, 200], ["night-moth-sleep", 690, 60, 180, 180]])) }, grass],
     [hedge, // 3 · energy: the Iron Bear warming up by the fire
       { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-morning", crop("camp-clearing-sapling")) },
-      { id: "friends", b: .08, w: .8, ar: .55, html: art("intro-pop-bear", row(800, 440, [["spirit-bear-young", 0, 40, 320, 400], ["camp-fire-logs", 430, 330, 300, 123], ["camp-flames", 490, 90, 190, 266]])) }, grass],
+      { id: "friends", b: .08, w: .74, ar: .65, html: art("intro-pop-bear", row(800, 440, [["spirit-bear-young", 0, 40, 320, 400], ["camp-fire-logs", 430, 330, 300, 123], ["camp-flames", 490, 90, 190, 266]])) }, grass],
   ];
   return scenes[k].filter(Boolean);
 }

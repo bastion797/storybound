@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 4.9 — First papercraft pieces (Dec 21, 2026)
+- Sebastian's first papercraft intro pieces are in: the two rows of guardian eggs, the moon with the sleepy Moth, and the Iron Bear by the fire. They replace the stand-ins on the question pages.
+- On phones, the book sits higher and the Heart's question card stops at about half the screen (it scrolls when longer), so each pop-up scene stays visible above it.
+
 ## 2.0 preview 4.8 — Every page is a pop-up page (Dec 21, 2026)
 - **Each setup question is its own pop-up page.** When you answer, the scene folds flat, the page turns, and the next scene stands up: the camp, guardian eggs in the grove, dusk with the moon and a sleepy moth, then the Iron Bear by the fire. Back turns the page the other way. Stand-in art until the papercraft pieces arrive (names in the Round 3 brief).
 - **Tabs turn like pages.** The old screen stays on top and really turns over to show the new one. The new tab's main art (the cabinet, the board, the map) folds up off the paper and its cards follow. The camp's tent, fire, egg and bear stand up one after another.
