@@ -5,6 +5,7 @@
 - A toast tells you when a new page opens. Locked pages show what opens them. Pages can be read aloud.
 - **Course shelf** has its first three courses: *Habits that stick*, *Sleep basics* and *Money foundations*, 4 lessons each with trials and flashcards, every fact linked to its source.
 - Lessons now show links and numbered lists.
+- Notices at the top of the screen now sit below the phone's status bar instead of under the clock and battery.
 - All words live in story.json and content.json. Pages use existing art until the Round 4 story art arrives.
 
 ## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
