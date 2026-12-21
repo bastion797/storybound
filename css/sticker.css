@@ -397,8 +397,9 @@ body, .page-leaf { background: linear-gradient(#0a1f6366, #05165299) fixed, url(
 .page-leaf .stage-band { animation: none; }
 .page-leaf::before { content: ""; position: absolute; right: 0; bottom: 0; width: 96px; height: 106px; z-index: 3; background: url(../art/page-curl.webp) right bottom / contain no-repeat; filter: drop-shadow(-3px -3px 4px #0006); }
 @media (min-width: 760px) {
+  body:not(.camp-mode):not(.intro-mode) #tbHost::before, body:not(.camp-mode):not(.intro-mode) #tbHost::after,
   body:not(.camp-mode):not(.intro-mode) #app::before, body:not(.camp-mode):not(.intro-mode) #app::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30px; width: 30px; z-index: -1; background: url(../art/book-edge.webp) 50% 50% / 100% 300% no-repeat; }
-  body:not(.camp-mode):not(.intro-mode) #app::after { left: auto; right: -30px; transform: scaleX(-1); }
+  body:not(.camp-mode):not(.intro-mode) #app::after, body:not(.camp-mode):not(.intro-mode) #tbHost::after { left: auto; right: -30px; transform: scaleX(-1); }
   body:not(.camp-mode):not(.intro-mode) #app { background: #0b1d5c66; box-shadow: 0 0 40px #0008; }
 }
 nav.tabs .bm { height: 56px; width: auto; margin: -26px 0 -4px; filter: saturate(.7) brightness(.8) drop-shadow(0 2px 0 #030a24); transition: transform .2s, filter .2s; }
@@ -413,8 +414,31 @@ nav.tabs button.on .bm { transform: translateY(-7px); filter: drop-shadow(0 3px 
 .sb-heart::before { content: ""; position: absolute; inset: -25%; background: radial-gradient(closest-side, #ffb34777, #ffb34700); }
 
 /* ===== each tab is a pop-up book (2.0 preview 5.5) ===== */
-#app.booked { padding-top: 6px; }
-#app.booked .stage-band { -webkit-mask-image: linear-gradient(#000 28%, #0000 46%); mask-image: linear-gradient(#000 28%, #0000 46%); }
+#app.booked { padding-top: 0; }
+#tbHost { position: relative; max-width: 600px; margin: 0 auto; padding-top: 6px; }
+#tbHost:empty { display: none; }
+body.camp-mode #tbHost, body.intro-mode #tbHost { display: none; }
+#tbHost .stage-band { z-index: -1; animation: none; -webkit-mask-image: linear-gradient(#000 28%, #0000 46%); mask-image: linear-gradient(#000 28%, #0000 46%); }
+#tbHost .stage-band.next { opacity: 0; transition: opacity .6s .25s; } #tbHost .stage-band.next.in { opacity: 1; }
+/* a page turning: both halves lie flat, cut at the spine; the leaf turns over the spine */
+.tb-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+.tb-half.l { left: 0; border-radius: 6px 0 0 6px; } .tb-half.r { right: 0; border-radius: 0 6px 6px 0; }
+.tb-paper { position: absolute; inset: 0; background: url(../art/intro-book-page.webp) center / cover, #fbeecb; }
+.tb-half.l .tb-paper { transform: scaleX(-1); }
+.tb-paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000 80%, #5a3a1a44); }
+.tb-spread { position: absolute; top: 0; bottom: 0; width: 200%; left: 0; } .tb-half.r .tb-spread { left: -100%; }
+.tb-spread .tb-pc { transition: none; transform: translateX(-50%); }
+.tb-half.base { transform: translateZ(0); }
+.tb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; transform: translateZ(1px) rotateY(0deg); transition: transform .85s cubic-bezier(.45, .05, .4, 1); }
+.tb-leaf.fwd { left: 50%; transform-origin: 0 50%; } .tb-leaf.fwd.go { transform: translateZ(1px) rotateY(-180deg); }
+.tb-leaf.back { left: 0; transform-origin: 100% 50%; } .tb-leaf.back.go { transform: translateZ(1px) rotateY(180deg); }
+.tb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tb-face .tb-half { width: 100%; left: 0; right: 0; }
+.tb-face.backf { transform: rotateY(180deg); }
+.tb-leaf .tb-face.front::after, .tb-leaf .tb-face.backf::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .42s; }
+.tb-leaf.fwd .tb-face.front::after { background: linear-gradient(270deg, #0000 30%, #0005); }
+.tb-leaf.back .tb-face.front::after { background: linear-gradient(90deg, #0000 30%, #0005); }
+.tb-leaf.go .tb-face.front::after { opacity: 1; }
 .tb { --B: min(88vw, 430px); --tilt: 64deg; position: relative; height: calc(var(--B) * .7); margin: 0 auto 4px; perspective: 820px; perspective-origin: 50% 10%; pointer-events: none; }
 .tb-book { position: absolute; left: 50%; bottom: 6px; width: var(--B); height: calc(var(--B) * .62); margin-left: calc(var(--B) * -.5); transform-origin: 50% 100%; transform: rotateX(var(--tilt)); transform-style: preserve-3d; }
 .tb-cover { position: absolute; inset: -3% -2.2% -4%; background: linear-gradient(#8a2f1c, #5e1d12); border-radius: 10px; box-shadow: 0 0 0 3px #1a1430, 0 30px 40px #0009; transform: translateZ(-3px); }
