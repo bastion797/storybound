@@ -50,7 +50,7 @@ const TAB_BOOKS = {
   shop: [["decor-nightSky", .5, .3, .4, 1, .03], ["decor-rareVase", .2, .14, .17, 1, .03], ["decor-goldStatue", .8, .14, .2, 1, .03], ["chest-open", .5, .03, .22, 1, .03]],
 };
 function tbPieces(stage) {
-  const list = TAB_BOOKS[stage] || [];
+  const list = TAB_BOOKS[stage] || (S.sub ? TAB_BOOKS.tools : null) || []; // a tool with its own backdrop still gets the tools pieces
   const outfit = () => { const a = (typeof OUTFITS !== "undefined" && OUTFITS[(S.look || {}).cls]) || "avatar-base"; return hasArt(a) ? a : "avatar-base"; };
   const pcs = list.map(([n, x, b, w, ar, g = 0], i) => {
     const file = n === "@avatar" ? outfit() : n; if (!hasArt(file)) return "";
@@ -61,7 +61,7 @@ function tbPieces(stage) {
 }
 // the open book with its pieces (standing once .up is added)
 function tabBook(stage, still) {
-  if (!TAB_BOOKS[stage] || !hasArt("intro-book-page")) return "";
+  if (!(TAB_BOOKS[stage] || S.sub) || !hasArt("intro-book-page")) return "";
   return `<div class="tb${still ? " up still" : ""}" aria-hidden="true"><div class="tb-book"><div class="tb-cover"></div><div class="tb-page l"></div><div class="tb-page r"></div>${tbPieces(stage)}</div></div>`;
 }
 // one half of a spread with its pieces lying flat, cut at the spine (used while a page turns)

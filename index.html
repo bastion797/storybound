@@ -115,7 +115,7 @@
   nav.tabs .dot { position: absolute; top: 4px; right: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 6px var(--brass); }
   nav.tabs .cap { background: var(--brass); color: #2a1a0e; min-width: 0; width: 50px; height: 50px; border-radius: 50%; padding: 0; margin: 0 4px; justify-content: center; box-shadow: 0 0 14px #ffb34766; }
   .ver { text-align: center; margin-top: 26px; font-size: 12px; color: #5d7f7a; user-select: none; cursor: default; }
-  #toasts { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 95; display: flex; flex-direction: column; gap: 6px; width: min(92vw, 440px); pointer-events: none; }
+  #toasts { position: fixed; top: calc(max(env(safe-area-inset-top, 0px), 28px) + 10px); left: 50%; transform: translateX(-50%); z-index: 95; display: flex; flex-direction: column; gap: 6px; width: min(92vw, 440px); pointer-events: none; }
   .toast { background: var(--panel2); border: 1px solid var(--brass); border-radius: 10px; padding: 9px 12px; box-shadow: 0 6px 20px #0008; animation: pop .25s ease-out; font-size: 14px; } @keyframes pop { from { transform: translateY(-8px); opacity: 0; } }
   .overlay { position: fixed; inset: 0; background: #050b0ccc; z-index: 70; display: grid; place-items: center; padding: 16px; } .ovcard { max-width: 420px; width: 100%; max-height: 88vh; overflow: auto; text-align: center; } .ovcard form, .ovcard details { text-align: left; } .ovcard .ph { margin: 6px auto 12px; }
   .lock { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; } .lock .line { font-size: 18px; max-width: 320px; }
@@ -125,6 +125,7 @@
   @media (prefers-reduced-motion: reduce) { .breath div, .full.calm { animation: none; } }
 </style>
 <link rel="stylesheet" href="css/sticker.css">
+<link rel="stylesheet" href="css/lodges.css">
 </head>
 <body>
 <div id="toasts" aria-live="polite"></div>
@@ -139,6 +140,7 @@
 <script src="js/ui-base.js"></script>
 <script src="js/ui-main.js"></script>
 <script src="js/ui-tools.js"></script>
+<script src="js/ui-lodges.js"></script>
 <script src="js/ui-library.js"></script>
 <script src="js/ui-day.js"></script>
 <script src="js/ui-camp.js"></script>

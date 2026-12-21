@@ -225,7 +225,7 @@ ACT.escape = () => { S.escapeUntil = clock.ms() + 2 * 60000; persist(); render()
 const STAGE_FOR = { today: "board", potions: "potions", map: "map", log: "campfire", tools: "tools", you: "you", shop: "shop" };
 function pageStage() {
   if (S.tab === "home" && !S.sub) return null;
-  let n = S.sub ? STAGE_FOR[S.sub.tool] || (S.tab === "home" ? "tools" : STAGE_FOR[S.tab]) : STAGE_FOR[S.tab];
+  let n = S.sub ? (hasArt("stage-" + S.sub.tool) ? S.sub.tool : STAGE_FOR[S.sub.tool]) || (S.tab === "home" ? "tools" : STAGE_FOR[S.tab]) : STAGE_FOR[S.tab];
   return n && hasArt("stage-" + n) ? n : null;
 }
 
@@ -250,7 +250,7 @@ function render() {
   const bookTurn = !!stage && hadBook && !samePage;
   const leaf = bookTurn ? null : pageLeaf();
   $("#app").innerHTML = notices + dbg + html;
-  if (typeof bookHost === "function") bookHost(stage && typeof TAB_BOOKS !== "undefined" && TAB_BOOKS[stage] ? stage : null, samePage, lastPage === null || turnForward(lastPage, pageKey()));
+  if (typeof bookHost === "function") bookHost(stage && typeof TAB_BOOKS !== "undefined" && (TAB_BOOKS[stage] || S.sub) ? stage : null, samePage, lastPage === null || turnForward(lastPage, pageKey()));
   $("#app").classList.toggle("booked", !!stage);
   $("#app").classList.toggle("staged", !!stage);
   pageTurn(leaf);
