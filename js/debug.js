@@ -24,7 +24,7 @@ function renderDebug() {
   const g = S.guardians[dbgRealm], nx = g ? nextStageFor(guardianEssence(dbgRealm)) : null;
   const log = [...S.log].reverse().slice(0, 40).map((e) => { const d = new Date(e.t); return `${e.day} ${pad(d.getHours())}:${pad(d.getMinutes())} ${e.kind.padEnd(8)} ${(e.realm || "-").padEnd(7)} +${e.xp}xp +${e.essence}es +${e.gold}g${e.pend ? " (waiting: +" + e.pend.xp + "xp)" : ""}${e.window ? " [" + e.window + "]" : ""} ${e.label || ""}`; }).join("\n");
   root.innerHTML = `<button class="dbg-pill" data-act="dbgClose">Close debug</button><div id="debug">
-    <div class="px" style="font-size:16px;color:#e08a72">Debug · v${VERSION}</div><div class="small muted">Tap the version label 5 times or add #debug to reopen.</div>
+    <div class="px" style="font-size:16px;color:#e08a72">Debug · v${VERSION}</div><div class="small muted">Tap the version label 5 times or add #debug to reopen.</div><div class="small muted">Tilt sensor: ${tilt.n ? `${tilt.src}, ${tilt.n} readings, x ${tilt.x.toFixed(2)} y ${tilt.y.toFixed(2)}` : tilt.on ? "listening, no readings yet" : "off"}</div>
     <h3>Clock</h3><div>In-app: <span class="clock">${esc(clock.today())} ${esc(clock.hhmm())}</span> (${esc(clock.part())})${clock.offset ? " · shifted" : ""}</div>
     <div class="row"><input type="time" id="dbgTime" value="${clock.hhmm()}"><button class="btn sm" data-act="dbgSetTime">Set</button><button class="btn sm" data-act="dbgReal">Real time</button></div>
     <div class="row">${[["-86400000", "−1 day"], ["3600000", "+1 h"], ["86400000", "+1 day"], ["432000000", "+5 days"], ["604800000", "+7 days"], ["1209600000", "+14 days"]].map(([ms, l]) => `<button class="btn ghost sm" data-act="dbgShift" data-arg="${ms}">${l}</button>`).join("")}</div>

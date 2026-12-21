@@ -130,21 +130,30 @@ const REDUCE = (() => { try { return matchMedia("(prefers-reduced-motion: reduce
 
 /* ---------- tilt: tipping the phone gently leans the pop-up scenes (camp layers, the opening book) ----------
    x / y run from -1 to 1. The angle you normally hold the phone at slowly becomes "level". */
-const tilt = { x: 0, y: 0, base: null, on: false, hooks: [] };
+const tilt = { x: 0, y: 0, base: null, on: false, hooks: [], src: "none", n: 0, t: 0, ori: 0 };
+function tiltFeed(b, g, src) {
+  const now = performance.now(), dt = Math.min(0.2, (now - (tilt.t || now)) / 1000); tilt.t = now; tilt.src = src; tilt.n++;
+  if (!tilt.base) tilt.base = { b, g };
+  const k = 1 - Math.exp(-dt / 5); // the resting angle drifts to level over a few seconds
+  tilt.base.b += (b - tilt.base.b) * k; tilt.base.g += (g - tilt.base.g) * k;
+  tilt.x = clamp((g - tilt.base.g) / 14, -1, 1); tilt.y = clamp((b - tilt.base.b) / 14, -1, 1);
+  tilt.hooks.forEach((f) => f());
+}
 function tiltListen() {
-  if (tilt.on || REDUCE || typeof window.DeviceOrientationEvent === "undefined") return; tilt.on = true;
-  window.addEventListener("deviceorientation", (e) => {
-    if (e.beta == null || e.gamma == null) return;
-    if (!tilt.base) tilt.base = { b: e.beta, g: e.gamma };
-    tilt.base.b += (e.beta - tilt.base.b) * 0.01; tilt.base.g += (e.gamma - tilt.base.g) * 0.01;
-    tilt.x = clamp((e.gamma - tilt.base.g) / 18, -1, 1); tilt.y = clamp((e.beta - tilt.base.b) / 18, -1, 1);
-    tilt.hooks.forEach((f) => f());
+  if (tilt.on || REDUCE) return; tilt.on = true;
+  window.addEventListener("deviceorientation", (e) => { if (e.beta == null || e.gamma == null) return; tilt.ori = performance.now(); tiltFeed(e.beta, e.gamma, "orientation"); });
+  // some Android web views only report motion: work the tilt out from gravity instead
+  window.addEventListener("devicemotion", (e) => {
+    if (performance.now() - tilt.ori < 600) return;
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null || a.y == null || a.z == null) return;
+    const deg = 180 / Math.PI; tiltFeed(Math.atan2(a.y, a.z) * deg, Math.asin(clamp(-a.x / 9.81, -1, 1)) * deg, "motion");
   });
 }
-// iPhones only share tilt after a tap asks for it; everywhere else it starts right away
+// listen right away (Android); iPhones also need a tap that asks for permission before readings arrive
+tiltListen();
 if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-  document.addEventListener("pointerup", function ask() { document.removeEventListener("pointerup", ask); DeviceOrientationEvent.requestPermission().then((r) => { if (r === "granted") tiltListen(); }).catch(() => {}); });
-} else tiltListen();
+  document.addEventListener("pointerup", function ask() { document.removeEventListener("pointerup", ask); try { Promise.resolve(DeviceOrientationEvent.requestPermission()).catch(() => {}); } catch (e) {} });
+}
 const OUTFITS = { scholar: "avatar-scholar", alchemist: "avatar-alchemist", knight: "avatar-knight", necro: "avatar-necro" };
 function avatarCanvas(px = 4) { // Sebastian's sticker traveler, with the outfit set you wear and your rank's aura behind
   const a = OUTFITS[(S.look || {}).cls] || "avatar-base", rank = (S.profile && S.profile.rank) || 0, w = 32 * px, h = 40 * px;

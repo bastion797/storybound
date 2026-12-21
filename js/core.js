@@ -6,7 +6,7 @@
    log plus a little state. Content (numbers, names, lines) lives in
    content.json / messages.json / quiz.json / research.json.
    ===================================================================== */
-const VERSION = "2.0 preview 5.2";
+const VERSION = "2.0 preview 5.3";
 const KEY = "liferpg.v10";
 let C = {}, MSG = {}, QUIZ = {}, RES = { entries: [] }, LOAD_ERR = [];
 let S = null;

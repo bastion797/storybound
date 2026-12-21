@@ -1,5 +1,10 @@
 # Storybound — changelog
 
+## 2.0 preview 5.3 — Phone tilt on Android (Dec 21, 2026)
+- Fixed phone tilt not working on Android. The app waited for a permission step that only iPhones need, so Android never started reading the sensor. It now starts right away. If a phone only reports motion, the tilt is worked out from gravity.
+- The angle you hold the phone at now settles to "level" over about five seconds instead of under two, and a smaller tip has more effect.
+- Debug shows what the tilt sensor is reporting.
+
 ## 2.0 preview 5.2 — Tilt the pop-ups (Dec 21, 2026)
 - **Tip your phone** and the paper layers shift with it: the camp's layers (sky, mountains, forest, camp, framing trees) slide at their own depths, and the opening pop-up book leans a little. The angle you usually hold the phone at counts as level.
 - **Hold and drag** works the same way. The camp now follows your finger up and down as well as sideways, and you can drag the opening book to lean it. Let go and it settles back.
