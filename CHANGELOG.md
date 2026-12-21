@@ -1,5 +1,17 @@
 # Storybound — changelog
 
+## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
+- Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
+  - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
+  - **Potions:** the tree house, a shelf of glowing jars, incense and a sprout.
+  - **Map:** pines, hills, path stones, a flag and your traveler.
+  - **Campfire:** the dusk sky, Owl and Tortoise by the fire.
+  - **Tools:** the night camp, an easel, the library owl and a lantern.
+  - **You:** the hearth tree, dawn and moon banners, and you in your outfit.
+  - **Shop:** the star tent, a vase, a golden statue and an open chest.
+- Each tab's backdrop now shows as the room behind the book.
+- Built from art already in the app; no new images needed.
+
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
 - Pick "Ticks itself from Littlespring" on any potion (Workout, Sleep or Cooking), or tap 🔗 on a quest. When you finish a workout, log sleep or cook a recipe in Littlespring, those potions and quests tick themselves that day. Undo a tick and it stays undone.
