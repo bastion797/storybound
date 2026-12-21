@@ -529,6 +529,7 @@ function renderYou() {
   h += `<h2>Cultivation</h2><div class="card"><div><b>${esc(rk.name)}</b>${nx ? ` → next: <b>${esc(nx.name)}</b>` : " · highest rank"}</div>
     ${nx ? `<div class="small muted">Needs ${el.need} realms with ${nx.essence}+ lifetime essence (you have ${el.have})${nx.trial ? ` and a trial: ${esc(C.breakthroughTrial)} ${el.trial ? "✓" : "(not yet)"}` : ""}.</div><button class="btn sm" style="margin-top:6px" data-act="breakthrough" ${el.ok ? "" : "disabled"}>Attempt breakthrough</button>` : ""}
     ${Object.keys(S.guardians).length ? `<div class="small" style="margin-top:8px">Bonds: ${Object.keys(S.guardians).map((r) => `${esc(S.guardians[r].name)} ${"♥".repeat(bondOf(r))}${"♡".repeat(5 - bondOf(r))}`).join(" · ")}</div>` : ""}</div>`;
+  h += storyCardHtml();
   h += `<h2>Focus realms</h2><div class="card"><div class="realms" style="margin:0">${chosenRealms().map((r) => `<button data-act="yFocus" data-arg="${r}" class="${p.focus.includes(r) ? "on" : ""}"><span>${esc(R(r).name)}</span><span class="small muted">${p.focus.includes(r) ? "focus" : ""}</span></button>`).join("")}</div>
     <div class="small muted" style="margin-top:6px">Up to ${FOCUS_MAX}. Detailed plans helped with one goal but not six (<a href="https://doi.org/10.1086/664500">Dalton and Spiller, 2012</a>); three is a design choice.</div></div>`;
   const b = p.bigfive, T = QUIZ.bigfive?.traits || {};

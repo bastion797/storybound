@@ -1,5 +1,13 @@
 # Storybound — changelog
 
+## 2.0 preview 6.4 — The Storybook and the first courses (draft, Dec 21, 2026)
+- **Storybook** under You: three books whose pages open from things you already did in real life. *The Ember* (9 pages, from the lone ember to Thornwick village), *Star Tales* (a legend for each guardian, opened when it's Grown) and *The Star Road* (the endgame: a road of light to the Upper Grove that grows with your rank; name your own constellation at Transcendent).
+- A toast tells you when a new page opens. Locked pages show what opens them. Pages can be read aloud.
+- **Course shelf** has its first three courses: *Habits that stick*, *Sleep basics* and *Money foundations*, 4 lessons each with trials and flashcards, every fact linked to its source.
+- Lessons now show links and numbered lists.
+- Notices at the top of the screen now sit below the phone's status bar instead of under the clock and battery.
+- All words live in story.json and content.json. Pages use existing art until the Round 4 story art arrives.
+
 ## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
 - **The tabs share one pop-up book.** Switching tabs turns its page, just like the opening. The pieces fold flat, the page turns, then the new tab's pieces stand up and the menus below change.
 - **It turns like a real book.** Going forward (to the right in the tab bar, or deeper into a tool), the page turns from right to left. Going back, it turns from left to right. The tab order is Camp, Potions, Board, Map, Campfire, then Tools and You.

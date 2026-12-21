@@ -1,0 +1,486 @@
+{
+ "_readme": [
+  "The Storybook: every page the Heart reads to you. Edit freely; the app never hard-codes these words.",
+  "Each page unlocks from something you already did. unlock types: start, firstAction, nests{n}, guardians{n}, camp{id}, bossWon, grown{n}, rank{n}, legendary, transcended, guardianStage{creature,n}, page{id}, all{of}.",
+  "Variables: {name}; {building} your first rebuilt nest; {boss} the first weekly boss you beat; {spirit} the guardian the page is about.",
+  "art lists image names in order of preference; the first one that exists in js/art.js is shown."
+ ],
+ "books": [
+  {
+   "id": "ember",
+   "title": "The Ember",
+   "subtitle": "Book one",
+   "cover": [
+    "book-cover-ember",
+    "heart-ember"
+   ],
+   "pages": [
+    {
+     "id": "ember-1",
+     "title": "A spark in the dark",
+     "text": "Once, this clearing was the brightest place in the forest. There was a great tree, a village under its branches, and spirits from the stars who came down to live there. Then, slowly, people stopped tending it. Nobody was cruel. They were just tired, and busy, and the fire got smaller every year. I'm what's left of it, {name}: one ember. You found me. That's more than anyone has done in a long time.",
+     "unlock": {
+      "type": "start"
+     },
+     "hint": "Open the book.",
+     "art": [
+      "story-ember-1",
+      "scene-camp"
+     ]
+    },
+    {
+     "id": "ember-2",
+     "title": "The first notice",
+     "text": "You did a thing you said you'd do. It sounds small, and it is. But I felt it, like someone blowing gently on a coal. That's the secret of this place: it isn't rebuilt by heroes. It's rebuilt by small things, done, and then done again tomorrow.",
+     "unlock": {
+      "type": "firstAction"
+     },
+     "hint": "Finish your first quest or potion.",
+     "art": [
+      "story-ember-2",
+      "board-header"
+     ]
+    },
+    {
+     "id": "ember-3",
+     "title": "Something to come home to",
+     "text": "The {building} stands again, the first roof in this clearing in years. Look at the incense curling up from it. The old keepers said the stars can smell a cared-for place. I always thought that was a bedtime story. Tonight, I'm not so sure.",
+     "unlock": {
+      "type": "nests",
+      "n": 1
+     },
+     "hint": "Build your first nest.",
+     "art": [
+      "story-ember-3",
+      "incense-burner"
+     ]
+    },
+    {
+     "id": "ember-4",
+     "title": "A star falls",
+     "text": "A light came down tonight, {name}, slow as a feather, and settled in the nest you built. The old stories were true. The guardians never left us. They went back up to the sky and waited, as constellations, for someone to make a place worth coming back to. One of them thinks you have.",
+     "unlock": {
+      "type": "guardians",
+      "n": 1
+     },
+     "hint": "Welcome your first guardian.",
+     "art": [
+      "story-ember-4",
+      "camp-egg-glow"
+     ]
+    },
+    {
+     "id": "ember-5",
+     "title": "Roots",
+     "text": "Something green pushed up through the ashes by the fire. A sapling, from a seed that must have slept under the ground all these years. I know this tree. It's the Hearth-Tree, the one Thornwick was built beneath. It waited too.",
+     "unlock": {
+      "type": "camp",
+      "id": "sapling"
+     },
+     "hint": "Keep going until the camp grows a sapling.",
+     "art": [
+      "story-ember-5",
+      "camp-clearing-sapling"
+     ]
+    },
+    {
+     "id": "ember-6",
+     "title": "The grey that came before",
+     "text": "You faced {boss} this week and won. I should tell you where those creatures come from. When Thornwick dimmed, the grey crept in: the fog of days that blur together, the sludge of things put off. They aren't monsters exactly. They're what grows in a place nobody tends. Every week you push them back, the clearing gets a little wider.",
+     "unlock": {
+      "type": "bossWon"
+     },
+     "hint": "Beat a weekly boss.",
+     "art": [
+      "story-ember-6",
+      "boss-the-grey-tide"
+     ]
+    },
+    {
+     "id": "ember-7",
+     "title": "The Hearth-Tree",
+     "text": "The tree is tall enough now that its branches hold the stars out of the rain. The guardians sleep in its roots, and its leaves glow faintly at night, like they used to. I'm not just an ember anymore, {name}. I'm a hearth again. I can feel the whole camp from here.",
+     "unlock": {
+      "type": "camp",
+      "id": "tree"
+     },
+     "hint": "Grow the Hearth-Tree.",
+     "art": [
+      "story-ember-7",
+      "camp-clearing-tree"
+     ]
+    },
+    {
+     "id": "ember-8",
+     "title": "Thornwick",
+     "text": "Lanterns on the paths. Doors that open. Smoke from more than one chimney. Thornwick has a name again because there's something here to name. The old keepers would have liked you. You never did one great deed. You did a thousand small ones, and you kept coming back, even after the days you didn't.",
+     "unlock": {
+      "type": "camp",
+      "id": "village"
+     },
+     "hint": "Grow the camp into a village.",
+     "art": [
+      "story-ember-8",
+      "camp-clearing-village"
+     ]
+    },
+    {
+     "id": "ember-9",
+     "title": "Looking up",
+     "text": "Your guardians have started looking up at night, {name}, all at once, as if someone called them. I think the sky is asking about you. The old keepers had a saying I never understood: *a kept place makes a road.* I think I'm starting to. When you're ready, keep going. The story isn't over. It's only gotten taller.",
+     "unlock": {
+      "type": "grown",
+      "n": 3
+     },
+     "hint": "Raise three guardians to Grown.",
+     "art": [
+      "story-ember-9",
+      "scene-valley"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "title": "Star Tales",
+   "subtitle": "A legend for each guardian",
+   "cover": [
+    "book-cover-startales",
+    "quiet-moon"
+   ],
+   "pages": [
+    {
+     "id": "tale-bear",
+     "title": "The Iron Bear: The Anvil",
+     "text": "In the sky they call it the Anvil: seven stars in the shape of a bear lifting a stone. The old smith of Thornwick swung her hammer every morning, rain or not, and a bear came down to keep her company. She used to say strength isn't a thing you have. It's a thing you keep doing. {spirit} still remembers her.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "bear",
+      "n": 4
+     },
+     "hint": "Raise your bear guardian to Grown.",
+     "art": [
+      "constellation-bear",
+      "spirit-bear-grown"
+     ]
+    },
+    {
+     "id": "tale-moth",
+     "title": "The Moth: The Lantern",
+     "text": "Low over the hills sits the Lantern, a soft cluster that only shows on clear nights. The night watchman of Thornwick was the first in the village to go to bed, which everyone thought was strange for a watchman. He said a rested guard sees more. The moth that kept him company learned to glow brightest just before sleep.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "moth",
+      "n": 4
+     },
+     "hint": "Raise your moth guardian to Grown.",
+     "art": [
+      "constellation-moth",
+      "spirit-moth-grown"
+     ]
+    },
+    {
+     "id": "tale-salamander",
+     "title": "The Salamander: The Kettle",
+     "text": "The Kettle hangs near the horizon in autumn, three red stars and a curl of faint ones like steam. Old Pell ran the garden kitchen and fed half the village from a pot that never quite emptied. A salamander lived in her hearth and kept the coals honest. She said a good meal is a letter you write to tomorrow.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "salamander",
+      "n": 4
+     },
+     "hint": "Raise your salamander guardian to Grown.",
+     "art": [
+      "constellation-salamander",
+      "spirit-salamander-grown"
+     ]
+    },
+    {
+     "id": "tale-owl",
+     "title": "The Owl: The Open Book",
+     "text": "The Open Book is easy to find: two wings of stars spread across the top of the sky. Thornwick's librarian couldn't read when she started. She learned one page a day, then taught it to whoever came in. The owl that lived in her rafters never gave answers. It only asked better questions.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "owl",
+      "n": 4
+     },
+     "hint": "Raise your owl guardian to Grown.",
+     "art": [
+      "constellation-owl",
+      "spirit-owl-grown"
+     ]
+    },
+    {
+     "id": "tale-koi",
+     "title": "The Koi: The Coin Pond",
+     "text": "The Coin Pond is a ring of gold stars with one bright fish inside. The treasurer of Thornwick was famous for being boring: he saved a little every week and never gambled the village's grain. When the bad winter came, Thornwick was the only village that ate. The koi grew a scale for every coin he didn't spend on nothing.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "koi",
+      "n": 4
+     },
+     "hint": "Raise your koi guardian to Grown.",
+     "art": [
+      "constellation-koi",
+      "spirit-koi-grown"
+     ]
+    },
+    {
+     "id": "tale-wolves",
+     "title": "The Wolves: The Pack",
+     "text": "The Pack runs along the river of stars, never one wolf alone. The Hearth hall in Thornwick had a rule that the last person to arrive got the warmest seat. Two wolves came down for the family who kept that rule, and stayed for their children, and their children's children.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "wolves",
+      "n": 4
+     },
+     "hint": "Raise your wolves guardian to Grown.",
+     "art": [
+      "constellation-wolves",
+      "spirit-wolves-grown"
+     ]
+    },
+    {
+     "id": "tale-kitsune",
+     "title": "The Kitsune: The Brush",
+     "text": "The Brush is a curved line of stars with a bright tip, like a tail dipped in ink. Thornwick's painter made one small thing every evening and burned the ones she didn't like without a second thought. The kitsune that lived in her studio taught her that finishing matters more than perfect.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "kitsune",
+      "n": 4
+     },
+     "hint": "Raise your kitsune guardian to Grown.",
+     "art": [
+      "constellation-kitsune",
+      "spirit-kitsune-grown"
+     ]
+    },
+    {
+     "id": "tale-parrot",
+     "title": "The Parrot: The Chorus",
+     "text": "The Chorus is a scatter of stars that twinkle out of step with each other, as if talking. The trader who ran Thornwick's speaking tower spoke five languages badly and was welcome everywhere. The parrot on his shoulder repeated every new word he learned until he stopped being shy of it.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "parrot",
+      "n": 4
+     },
+     "hint": "Raise your parrot guardian to Grown.",
+     "art": [
+      "constellation-parrot",
+      "spirit-parrot-grown"
+     ]
+    },
+    {
+     "id": "tale-stag",
+     "title": "The Stag: The Antlers",
+     "text": "The Antlers rise over the eastern hills in spring. Thornwick's mapmaker walked a new path every week, even just to the next village, and came back with stories. The stag followed her because she always took the long way home on purpose.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "stag",
+      "n": 4
+     },
+     "hint": "Raise your stag guardian to Grown.",
+     "art": [
+      "constellation-stag",
+      "spirit-stag-grown"
+     ]
+    },
+    {
+     "id": "tale-tortoise",
+     "title": "The Tortoise: The Clock",
+     "text": "The Clock is the slowest constellation in the sky. It barely moves all year. Thornwick's clockmaker kept the tower bell ringing on time for forty years by doing the same small checks every morning. The tortoise taught him that slow and steady isn't a slogan. It's a schedule.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "tortoise",
+      "n": 4
+     },
+     "hint": "Raise your tortoise guardian to Grown.",
+     "art": [
+      "constellation-tortoise",
+      "spirit-tortoise-grown"
+     ]
+    },
+    {
+     "id": "tale-heron",
+     "title": "The Heron: The Still Water",
+     "text": "The Still Water is a reflection: a heron of stars standing in a pool of darker sky. The shrine keeper of Thornwick sat by her pond for ten minutes every dawn and did nothing at all, on purpose. People came to her when they were troubled, and she mostly listened. The heron stood beside her, very still, the whole time.",
+     "unlock": {
+      "type": "guardianStage",
+      "creature": "heron",
+      "n": 4
+     },
+     "hint": "Raise your heron guardian to Grown.",
+     "art": [
+      "constellation-heron",
+      "spirit-heron-grown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "starroad",
+   "title": "The Star Road",
+   "subtitle": "Book two",
+   "cover": [
+    "book-cover-starroad",
+    "aura-rank5"
+   ],
+   "pages": [
+    {
+     "id": "star-1",
+     "title": "A thread of light",
+     "text": "Last night a thin line of light ran up from the top of the Hearth-Tree, {name}, so faint I thought it was a spider's thread. It's still there this morning. The guardians keep touching it with their noses. I think it's a road. I think you made it, one kept day at a time.",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "ember-9"
+       },
+       {
+        "type": "rank",
+        "n": 1
+       }
+      ]
+     },
+     "hint": "Finish Book one and reach the Awakened rank.",
+     "art": [
+      "story-star-1"
+     ]
+    },
+    {
+     "id": "star-2",
+     "title": "The first stair",
+     "text": "The thread has steps now. Not many: you could climb them in a breath. They hold your weight, which surprised both of us. From the top step you can see the whole of Thornwick at once, small and bright, the way the stars must see it.",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-1"
+       },
+       {
+        "type": "rank",
+        "n": 2
+       }
+      ]
+     },
+     "hint": "Reach the Tempered rank.",
+     "art": [
+      "story-star-2"
+     ]
+    },
+    {
+     "id": "star-3",
+     "title": "Carried",
+     "text": "{spirit} is Legendary now, and tonight it did something new. It lifted you up the road, past the last step, high enough to touch its own constellation. Up close, the stars aren't cold. They're warm, like a hearth seen from far away. {spirit} looked at you as if to say: *this is where I came from. Now I know where I'm going.*",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-1"
+       },
+       {
+        "type": "legendary"
+       }
+      ]
+     },
+     "hint": "Raise a guardian to Legendary.",
+     "art": [
+      "story-star-3"
+     ]
+    },
+    {
+     "id": "star-4",
+     "title": "Above the clouds",
+     "text": "The road goes through the clouds now. Above them is a forest made of light: trees with silver bark, paths of soft starlight, and the sound of a bell from very far away. Every tree has a name carved in it. They aren't names of heroes. They're habits: *Walked every morning. Called her sister on Sundays. Saved a little. Went to bed on time.*",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-2"
+       },
+       {
+        "type": "rank",
+        "n": 3
+       }
+      ]
+     },
+     "hint": "Reach the Ascendant rank.",
+     "art": [
+      "story-star-4",
+      "scene-upper-grove"
+     ]
+    },
+    {
+     "id": "star-5",
+     "title": "The old keepers",
+     "text": "You met them today, {name}: the smith, old Pell, the librarian, the shrine keeper, all of them, as soft lights among the trees. I expected them to be grand. They were ordinary, and glad to see you, and a little embarrassed by all the fuss. Pell said the only secret was that they kept coming back. The smith said she missed a lot of mornings too. Nobody up here counts those.",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-4"
+       },
+       {
+        "type": "rank",
+        "n": 4
+       }
+      ]
+     },
+     "hint": "Reach the Radiant rank.",
+     "art": [
+      "story-star-5",
+      "scene-upper-grove"
+     ]
+    },
+    {
+     "id": "star-6",
+     "title": "The Upper Grove",
+     "text": "This is the guardians' realm, the place every star-egg comes from. All your guardians are here, shining at their full size, and they've cleared a patch of sky for you. The keepers say you could stay. But you already know the answer, don't you? The sky is where you rest. Thornwick is where you live. So they'll hang your stars here anyway, for when you need them. What will your constellation be called?",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-5"
+       },
+       {
+        "type": "rank",
+        "n": 5
+       }
+      ]
+     },
+     "hint": "Reach the Transcendent rank.",
+     "art": [
+      "story-star-6",
+      "scene-upper-grove"
+     ]
+    },
+    {
+     "id": "star-7",
+     "title": "The kept road",
+     "text": "{spirit} went back up the road tonight, to join the Upper Grove for good. Don't be sad. It's not gone: look up, and you'll find it beside your own stars. And look down: there's a new star-egg in the nest, warm, with a little of {spirit}'s light in it. That's how the old keepers did it, {name}. That's how a place stays bright. The story doesn't end. It's handed on.",
+     "unlock": {
+      "type": "all",
+      "of": [
+       {
+        "type": "page",
+        "id": "star-6"
+       },
+       {
+        "type": "transcended"
+       }
+      ]
+     },
+     "hint": "Transcend a Legendary guardian.",
+     "art": [
+      "story-star-7"
+     ]
+    }
+   ]
+  }
+ ]
+}
