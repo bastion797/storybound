@@ -45,7 +45,7 @@ self.addEventListener("notificationclick", (e) => {{
 """
 (root / "sw.js").write_text(sw)
 import re
-MIN_SHELL = 23  # 23: reminders (LocalNotifications) and backup files (Filesystem, Share). raise to the Android build number (the run number in the APK release name) when the Android shell itself changes
+MIN_SHELL = 26  # 26: reminders (LocalNotifications) and backup files (Filesystem, Share). raise to the Android build number (the run number in the APK release name) when the Android shell itself changes
 app_version = re.search(r'const VERSION = "([^"]+)"', (root / "js/core.js").read_text()).group(1)
 (root / "version.json").write_text(json.dumps({"version": app_version, "build": version, "minShell": MIN_SHELL, "apk": "https://github.com/bastion797/storybound/releases/latest/download/Storybound.apk"}, indent=1) + "\n")
 print(f"sw.js: {len(files)} files, cache storybound-{version}")

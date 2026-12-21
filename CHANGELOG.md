@@ -1,12 +1,18 @@
 # Storybound — changelog
 
-## 2.0 preview 5.7 — Backup, sync and reminders (Dec 21, 2026)
+## 2.0 preview 6.2 — Backup, sync and reminders (Dec 21, 2026)
 - **Backup file.** Settings › Backup and sync › Save a backup file. On Android it opens the share sheet so you can keep it in Drive, Files or an email; on PC it goes to your downloads. Restore picks the file (or pasted text), shows what's in it, and keeps the camp you had before so you can undo. After two weeks without a backup, the camp shows a gentle reminder.
 - **Sync between your devices (optional).** Your phone and PC share one camp. Storybound stays offline-first: everything works without a connection, and changes sync when you're back online. Your save is locked with your own passphrase before it leaves the device and kept in a private GitHub repository that only you own. Edits on both devices are merged item by item, so nothing added on either side is lost. A second device joins with a link code.
 - **Reminders.** A morning nudge for the quest board and an evening nudge for the campfire, timed to the wake and sleep times from the Heart's intro (change them in Settings › Reminders). A nudge is skipped on days you've already set out or already gathered at the fire. Tapping one opens the Board or the Campfire.
   - Android: real phone notifications, even when the app is closed. **Needs the new Android app** (one install): the Update bar appears on its own.
   - Web and PC: notifications while Storybound is open, plus "Add to your calendar" so the alerts come even when it's closed.
 - After the intro, the camp asks once whether you'd like the reminders.
+
+## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
+- **The tabs share one pop-up book.** Switching tabs turns its page, just like the opening. The pieces fold flat, the page turns, then the new tab's pieces stand up and the menus below change.
+- **It turns like a real book.** Going forward (to the right in the tab bar, or deeper into a tool), the page turns from right to left. Going back, it turns from left to right. The tab order is Camp, Potions, Board, Map, Campfire, then Tools and You.
+- The whole screen no longer turns over when you switch tabs; the book above the menus does instead. Going to and from the camp still turns the full page.
+
 ## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
 - Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
   - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
