@@ -6,7 +6,7 @@ function renderSub(sub) {
     capture: renderCapture, habits: renderHabits, focus: renderFocus, kitchen: renderKitchen, workouts: renderWorkouts, people: renderPeople,
     treasury: renderTreasury, studio: renderStudio, campaigns: renderCampaigns, watchtower: renderWatchtower, practices: renderPractices,
     chronicle: renderChronicle, sleep: renderSleep, voices: renderVoices, outings: renderOutings, challenges: renderChallenges, bestiary: renderBestiary,
-    skills: renderSkills, shop: renderShop, library: renderLibrary, research: renderResearch, traits: renderTraits,
+    skills: renderSkills, shop: renderShop, library: renderLibrary, story: renderStory, research: renderResearch, traits: renderTraits,
   }[sub.tool];
   return f ? f(sub) : `${back()}<p>Unknown tool.</p>`;
 }

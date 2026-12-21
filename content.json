@@ -2367,7 +2367,869 @@
    ]
   }
  ],
- "courses": [],
+ "courses": [
+  {
+   "id": "habits-that-stick",
+   "title": "Habits that stick",
+   "realm": "order",
+   "level": "Beginner",
+   "tagline": "What the research says about making a habit last, and what to do on the days you miss.",
+   "units": [
+    {
+     "title": "How habits form",
+     "lessons": [
+      {
+       "title": "Habits take longer than 21 days",
+       "objective": "Know roughly how long a habit takes to feel automatic, and why it varies.",
+       "content": "You've probably heard that a habit takes 21 days. The best-known real-world study disagrees. Researchers at University College London asked people to pick one daily behavior (like eating fruit at lunch or a short run before dinner) and to rate how automatic it felt every day for 12 weeks.\n\nOn average, it took **66 days** for a habit to reach its peak automaticity. But the range was huge: one person got there in 18 days, and for another the model predicted about 254 days. Simple habits, like drinking a glass of water, tended to settle faster than bigger ones, like doing sit-ups.\n\nWhat this means for you:\n\n- If a habit still feels like effort after three weeks, nothing is wrong. You're in the normal range.\n- Start small. A habit that's easy to repeat gets repeated more, and repetition is what builds it.\n- Repeat it in the same situation (same time, same place, after the same thing), so the situation itself starts to prompt it.\n\n*Source: Lally, van Jaarsveld, Potts and Wardle (2010), \"How are habits formed: Modelling habit formation in the real world,\" European Journal of Social Psychology 40, 998 to 1009. Summary: [UCL Behavioural Science and Health](https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "On average, how long did it take a habit to reach peak automaticity in the study?",
+          "options": [
+           "21 days",
+           "30 days",
+           "66 days",
+           "365 days"
+          ],
+          "answer": 2,
+          "why": "The average was 66 days, with a very wide range."
+         },
+         {
+          "q": "What was the range across people?",
+          "options": [
+           "About 18 to 254 days",
+           "Exactly 21 days for everyone",
+           "1 to 7 days",
+           "1 to 2 years for everyone"
+          ],
+          "answer": 0,
+          "why": "People varied a lot, from 18 days to a forecast of about 254."
+         },
+         {
+          "q": "Which kind of habit tended to become automatic faster?",
+          "options": [
+           "Simple ones, like drinking water",
+           "Hard ones, like sit-ups",
+           "Habits started on a Monday",
+           "Habits done at night"
+          ],
+          "answer": 0,
+          "why": "Simpler behaviors reached automaticity sooner."
+         },
+         {
+          "q": "Your new habit still feels like effort after 3 weeks. What does the research suggest?",
+          "options": [
+           "Give up, it isn't working",
+           "Keep going; that's normal",
+           "Switch to a new habit",
+           "Double the effort"
+          ],
+          "answer": 1,
+          "why": "Most habits take longer than three weeks to feel automatic."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Average days to a habit feeling automatic",
+          "back": "About 66 (range 18 to 254)"
+         },
+         {
+          "front": "What builds a habit",
+          "back": "Repeating it in the same situation"
+         },
+         {
+          "front": "Why start small",
+          "back": "Easy habits get repeated more"
+         }
+        ]
+       }
+      },
+      {
+       "title": "If-then plans",
+       "objective": "Write an if-then plan that links a habit to a specific moment.",
+       "content": "Wanting to do something and actually doing it are different. One of the most reliable bridges between them is an **if-then plan** (researchers call it an implementation intention). Instead of \"I'll exercise more,\" you decide in advance: *\"If it's 7 a.m. and I've finished my coffee, then I'll put on my shoes and walk for 10 minutes.\"*\n\nA review of 94 studies found that if-then plans had a medium-to-large effect on reaching goals. They helped people get started, and they helped people stay on track when distractions came up.\n\nWhy it works: you've already made the decision, so when the moment arrives you don't have to. The \"if\" becomes a cue you notice, and the \"then\" follows.\n\nHow to write one:\n\n- **If:** a specific time, place, or thing that already happens (\"after I brush my teeth\").\n- **Then:** one small, concrete action (\"I'll read two pages\").\n- You can also plan for obstacles: *\"If I'm too tired to run, then I'll walk around the block.\"*\n\nIn Storybound, your rituals and potions work best when you set them up this way.\n\n*Source: Gollwitzer and Sheeran (2006), \"Implementation intentions and goal achievement: A meta-analysis of effects and processes,\" Advances in Experimental Social Psychology 38. Summary: [National Cancer Institute](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What is an if-then plan?",
+          "options": [
+           "A list of goals",
+           "A decision that links a situation to an action",
+           "A reward for finishing",
+           "A daily to-do list"
+          ],
+          "answer": 1,
+          "why": "It ties a specific cue to a specific response."
+         },
+         {
+          "q": "Which is the best \"if\" part?",
+          "options": [
+           "Someday soon",
+           "When I feel motivated",
+           "After I brush my teeth at night",
+           "Whenever possible"
+          ],
+          "answer": 2,
+          "why": "A good cue is specific and already happens."
+         },
+         {
+          "q": "About how many studies did the review include?",
+          "options": [
+           "5",
+           "20",
+           "94",
+           "1,000"
+          ],
+          "answer": 2,
+          "why": "Gollwitzer and Sheeran reviewed 94 studies."
+         },
+         {
+          "q": "How can an if-then plan handle obstacles?",
+          "options": [
+           "It can't",
+           "\"If I'm too tired to run, then I'll walk\"",
+           "By making the goal bigger",
+           "By skipping hard days"
+          ],
+          "answer": 1,
+          "why": "You can plan the response to an obstacle in advance."
+         }
+        ],
+        "cards": [
+         {
+          "front": "If-then plan format",
+          "back": "If (situation), then I will (action)"
+         },
+         {
+          "front": "What makes a good \"if\"",
+          "back": "A specific time, place or thing that already happens"
+         },
+         {
+          "front": "Effect of if-then plans across 94 studies",
+          "back": "Medium to large"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Keeping it going",
+     "lessons": [
+      {
+       "title": "Missing a day is fine",
+       "objective": "Understand why one missed day doesn't undo a habit, and how to respond to a slip.",
+       "content": "In the same UCL habit study, missing one day **did not significantly affect** how the habit formed. What did matter was being very inconsistent overall. One gap is noise. A pattern of gaps is the thing to watch.\n\nSo the real danger of a missed day isn't the day. It's the story you tell afterward: \"I've ruined it, so why bother.\" That's where a habit actually ends.\n\nHow you talk to yourself helps here. In a set of four experiments, people who were encouraged to be **kind and understanding toward themselves** after a mistake were more motivated to improve, not less. In one, they studied longer for a retest after failing a hard test than people who were just given a self-esteem boost.\n\nA simple rule many people use: **never miss twice.** Missing once is life. Getting back the next day is the habit.\n\nThis is why Storybound never takes progress away when you miss a day.\n\n*Sources: Lally et al. (2010), as above, and [UCL News](https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit). Breines and Chen (2012), \"Self-compassion increases self-improvement motivation,\" Personality and Social Psychology Bulletin 38(9), 1133 to 1143 ([PubMed](https://pubmed.ncbi.nlm.nih.gov/22645164/)).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "In the habit study, what did missing one day do?",
+          "options": [
+           "Reset the habit",
+           "Did not significantly affect it",
+           "Doubled the time needed",
+           "Ended the habit"
+          ],
+          "answer": 1,
+          "why": "A single missed opportunity didn't significantly change habit formation."
+         },
+         {
+          "q": "What did hurt habit formation?",
+          "options": [
+           "Missing one day",
+           "Being very inconsistent overall",
+           "Starting on a weekend",
+           "Doing the habit too often"
+          ],
+          "answer": 1,
+          "why": "People who were very inconsistent didn't form habits."
+         },
+         {
+          "q": "After a mistake, what increased motivation to improve?",
+          "options": [
+           "Harsh self-criticism",
+           "Self-compassion",
+           "Ignoring it",
+           "Telling others"
+          ],
+          "answer": 1,
+          "why": "Self-compassion led to more effort to improve in four experiments."
+         },
+         {
+          "q": "What does \"never miss twice\" mean?",
+          "options": [
+           "Never miss a day",
+           "Get back to it the day after a miss",
+           "Do the habit twice a day",
+           "Start over after two misses"
+          ],
+          "answer": 1,
+          "why": "One miss is normal; returning the next day keeps the habit going."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Effect of missing one day",
+          "back": "Not significant; being inconsistent overall is what matters"
+         },
+         {
+          "front": "Best response to a slip",
+          "back": "Self-compassion, then get back to it"
+         },
+         {
+          "front": "Never miss twice",
+          "back": "Miss once if you must, return the next day"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Wish, Outcome, Obstacle, Plan",
+       "objective": "Use the WOOP method to plan around the obstacle most likely to stop you.",
+       "content": "Daydreaming about a goal feels good. Research by psychologist Gabriele Oettingen found that positive fantasies on their own can actually **lower** effort: in one study, graduates who fantasized more about landing a job sent fewer applications and got fewer offers.\n\nWhat works better is pairing the dream with the obstacle, then making an if-then plan. Oettingen calls it **WOOP**:\n\n1. **Wish:** something you want that's challenging but possible. (\"Walk three times a week.\")\n2. **Outcome:** the best result, imagined vividly. (\"More energy in the afternoons.\")\n3. **Obstacle:** the main thing *inside you* that gets in the way. (\"I feel too tired after work.\")\n4. **Plan:** an if-then plan for that obstacle. (\"If I feel too tired after work, then I'll walk for just 5 minutes.\")\n\nStudies of this method have found benefits for exercise, healthy eating and school attendance, among other goals, though much of the research comes from Oettingen's own group.\n\nStorybound's boss campaigns use WOOP when you set up a big goal.\n\n*Source: Oettingen and Gollwitzer (2019), \"From feeling good to doing good,\" in The Oxford Handbook of Positive Emotion and Psychopathology ([PDF](https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-gollwitzer-2019-from-feeling-good-to-doing-good.pdf)).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What does WOOP stand for?",
+          "options": [
+           "Work, Organize, Outline, Practice",
+           "Wish, Outcome, Obstacle, Plan",
+           "Want, Obtain, Overcome, Persist",
+           "Write, Observe, Organize, Pause"
+          ],
+          "answer": 1,
+          "why": "Wish, Outcome, Obstacle, Plan."
+         },
+         {
+          "q": "What did positive fantasies alone tend to do?",
+          "options": [
+           "Raise effort",
+           "Lower effort and success",
+           "Have no effect",
+           "Guarantee success"
+          ],
+          "answer": 1,
+          "why": "Dreaming alone felt good but reduced effort."
+         },
+         {
+          "q": "Which is the best WOOP obstacle?",
+          "options": [
+           "The weather",
+           "My boss",
+           "I feel too tired after work",
+           "Bad luck"
+          ],
+          "answer": 2,
+          "why": "WOOP focuses on an obstacle inside you, which you can plan for."
+         },
+         {
+          "q": "What is the Plan step?",
+          "options": [
+           "A to-do list",
+           "An if-then plan for the obstacle",
+           "A reward",
+           "A deadline"
+          ],
+          "answer": 1,
+          "why": "The plan answers the obstacle with an if-then."
+         }
+        ],
+        "cards": [
+         {
+          "front": "WOOP",
+          "back": "Wish, Outcome, Obstacle, Plan"
+         },
+         {
+          "front": "Positive fantasies alone",
+          "back": "Can lower effort"
+         },
+         {
+          "front": "The WOOP obstacle",
+          "back": "The main thing inside you that gets in the way"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sleep-basics",
+   "title": "Sleep basics",
+   "realm": "rest",
+   "level": "Beginner",
+   "tagline": "How much sleep you need and the simple, well-backed habits that help.",
+   "units": [
+    {
+     "title": "How much and when",
+     "lessons": [
+      {
+       "title": "How much sleep adults need",
+       "objective": "Know the recommended hours of sleep for your age.",
+       "content": "*General information, not medical advice. If you regularly have trouble sleeping, talk to a doctor.*\n\nThe CDC recommends that adults aged **18 to 60 get 7 or more hours** of sleep a night. For ages 61 to 64 it's 7 to 9 hours, and for 65 and older, 7 to 8 hours.\n\nThat's sleep, not time in bed. If you get into bed at 11 and fall asleep at 11:30, count from 11:30.\n\nSigns that you may not be sleeping well, even if the hours look right: trouble falling asleep, waking up many times in the night, or feeling tired after what should have been enough sleep.\n\nA useful first step is simply to notice. Storybound's sleep log can show your average over a week, which is more honest than remembering your best night.\n\n*Source: [CDC, About Sleep](https://www.cdc.gov/sleep/about/index.html).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "How much sleep does the CDC recommend for adults 18 to 60?",
+          "options": [
+           "5 or more hours",
+           "6 hours",
+           "7 or more hours",
+           "10 or more hours"
+          ],
+          "answer": 2,
+          "why": "The CDC recommends 7 or more hours for this age group."
+         },
+         {
+          "q": "For adults 65 and older, the recommendation is:",
+          "options": [
+           "4 to 5 hours",
+           "7 to 8 hours",
+           "10 to 12 hours",
+           "As little as possible"
+          ],
+          "answer": 1,
+          "why": "The CDC lists 7 to 8 hours for 65 and older."
+         },
+         {
+          "q": "You get into bed at 11 and fall asleep at 11:30. When does your sleep start?",
+          "options": [
+           "11:00",
+           "11:30",
+           "Midnight",
+           "It depends on your alarm"
+          ],
+          "answer": 1,
+          "why": "The hours count sleep, not time in bed."
+         },
+         {
+          "q": "Which is a sign of poor sleep quality?",
+          "options": [
+           "Feeling rested",
+           "Feeling tired after enough hours",
+           "Dreaming",
+           "Waking once to an alarm"
+          ],
+          "answer": 1,
+          "why": "Tiredness after enough sleep can mean your sleep quality is poor."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Adults 18 to 60 need",
+          "back": "7 or more hours of sleep"
+         },
+         {
+          "front": "Adults 65 and older need",
+          "back": "7 to 8 hours"
+         },
+         {
+          "front": "Signs of poor sleep",
+          "back": "Trouble falling asleep, waking often, tired after enough sleep"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Same time, every day",
+       "objective": "Set a steady bedtime and wake time, including weekends.",
+       "content": "*General information, not medical advice. If you regularly have trouble sleeping, talk to a doctor.*\n\nThe first tip on the CDC's list is the simplest: **go to bed and get up at the same time every day**, weekends included.\n\nYour body runs on an internal clock. When your schedule jumps around (say, up at 7 on weekdays and 11 on weekends), that clock keeps resetting, and Monday morning feels like jet lag.\n\nHow to start:\n\n- Pick your **wake time** first, because it's the one you can control with an alarm.\n- Count back 7 to 8 hours of sleep, plus about 15 to 30 minutes to fall asleep. That's your bedtime.\n- Keep it within about an hour on weekends.\n\nStorybound uses the wake and sleep times you chose at the start. Moonward, the evening window, is built around your bedtime.\n\n*Source: [CDC, About Sleep](https://www.cdc.gov/sleep/about/index.html).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What is the CDC's first sleep tip?",
+          "options": [
+           "Sleep in on weekends",
+           "Same bedtime and wake time every day",
+           "Nap every afternoon",
+           "Go to bed whenever you're tired"
+          ],
+          "answer": 1,
+          "why": "A consistent schedule is the CDC's first recommendation."
+         },
+         {
+          "q": "Which time should you pick first?",
+          "options": [
+           "Wake time",
+           "Bedtime",
+           "Lunch time",
+           "Nap time"
+          ],
+          "answer": 0,
+          "why": "Wake time is easier to control with an alarm."
+         },
+         {
+          "q": "Does the schedule apply to weekends?",
+          "options": [
+           "No, weekends are free",
+           "Yes, keep it close",
+           "Only Sundays",
+           "Only in winter"
+          ],
+          "answer": 1,
+          "why": "The CDC says every day."
+         },
+         {
+          "q": "You wake at 6:30 and want 7.5 hours of sleep. About when should you get into bed?",
+          "options": [
+           "8:00 p.m.",
+           "About 10:45 p.m.",
+           "1:00 a.m.",
+           "2:30 a.m."
+          ],
+          "answer": 1,
+          "why": "7.5 hours back from 6:30 is 11:00, minus about 15 minutes to fall asleep."
+         }
+        ],
+        "cards": [
+         {
+          "front": "CDC sleep tip number one",
+          "back": "Same bedtime and wake time every day"
+         },
+         {
+          "front": "Pick this first",
+          "back": "Your wake time"
+         },
+         {
+          "front": "Bedtime =",
+          "back": "Wake time minus sleep needed minus time to fall asleep"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "What helps and what hurts",
+     "lessons": [
+      {
+       "title": "Caffeine, alcohol and late meals",
+       "objective": "Know how caffeine, alcohol and big meals affect sleep, and when to stop.",
+       "content": "*General information, not medical advice. If you regularly have trouble sleeping, talk to a doctor.*\n\n**Caffeine** lasts longer than it feels. In a small controlled study, a large dose of caffeine (400 mg, about two to three cups of coffee) cut objectively measured sleep by over an hour, **even when it was taken 6 hours before bed**. The authors suggest avoiding substantial caffeine for at least 6 hours before bedtime. The CDC simply says to avoid caffeine in the afternoon or evening.\n\nFor daily amounts, the FDA cites **400 mg a day** as an amount not generally linked to harm for most healthy adults, but people vary a lot in how sensitive they are.\n\n**Alcohol and large meals:** the CDC recommends avoiding both before bedtime. A nightcap may make you drowsy, but it's on the list of things that work against good sleep.\n\nA simple rule: set a **caffeine cutoff** about 6 hours before your bedtime. If bed is at 11, your last coffee is around 5.\n\n*Sources: Drake, Roehrs, Shambroom and Roth (2013), \"Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed,\" Journal of Clinical Sleep Medicine 9(11), 1195 to 1200 ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807)), a small study of 12 people. [FDA, Spilling the Beans](https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much). [CDC, About Sleep](https://www.cdc.gov/sleep/about/index.html).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "In the study, caffeine taken 6 hours before bed:",
+          "options": [
+           "Had no effect",
+           "Still cut sleep by over an hour",
+           "Improved sleep",
+           "Only affected dreams"
+          ],
+          "answer": 1,
+          "why": "Even at 6 hours, measured sleep dropped by over an hour."
+         },
+         {
+          "q": "Your bedtime is 11 p.m. With a 6-hour cutoff, your last coffee is about:",
+          "options": [
+           "10 p.m.",
+           "8 p.m.",
+           "5 p.m.",
+           "Noon the next day"
+          ],
+          "answer": 2,
+          "why": "11 minus 6 hours is 5 p.m."
+         },
+         {
+          "q": "What daily caffeine amount does the FDA cite for most healthy adults?",
+          "options": [
+           "100 mg",
+           "400 mg",
+           "1,000 mg",
+           "There's no limit"
+          ],
+          "answer": 1,
+          "why": "400 mg a day is not generally associated with negative effects for most adults."
+         },
+         {
+          "q": "What does the CDC say about alcohol before bed?",
+          "options": [
+           "It helps you sleep",
+           "Avoid it",
+           "Have exactly one drink",
+           "It doesn't matter"
+          ],
+          "answer": 1,
+          "why": "The CDC lists avoiding alcohol before bedtime."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Caffeine cutoff",
+          "back": "About 6 hours before bed"
+         },
+         {
+          "front": "FDA daily caffeine figure for most adults",
+          "back": "400 mg (about 2 to 3 cups of coffee)"
+         },
+         {
+          "front": "Before bed, avoid",
+          "back": "Caffeine, alcohol and large meals"
+         }
+        ]
+       }
+      },
+      {
+       "title": "The wind-down and when to get help",
+       "objective": "Set up a bedroom and a wind-down that support sleep, and know when to see a doctor.",
+       "content": "*General information, not medical advice. If you regularly have trouble sleeping, talk to a doctor.*\n\nThe CDC's other tips are about your room and your last half hour:\n\n- Keep your bedroom **quiet, relaxing and cool**.\n- **Turn off electronics at least 30 minutes before bed.** Phones and screens keep your brain busy.\n- Exercise regularly and eat a healthy diet. Both help sleep over time.\n\nA wind-down routine makes this easier: the same few calm steps every night (dim the lights, put the phone on its charger in another room, wash up, read a few pages). Done in the same order, they become a cue for sleep, just like an if-then plan.\n\n**When to see a doctor:** if you regularly have trouble sleeping, or often feel tired even after enough sleep, talk to a healthcare provider. Common sleep disorders include insomnia, sleep apnea, restless legs syndrome and narcolepsy, and they're treatable. A doctor may ask you to keep a sleep diary, which Storybound's sleep log can help with.\n\n*Source: [CDC, About Sleep](https://www.cdc.gov/sleep/about/index.html).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "How long before bed does the CDC suggest turning off electronics?",
+          "options": [
+           "5 minutes",
+           "At least 30 minutes",
+           "3 hours",
+           "It doesn't matter"
+          ],
+          "answer": 1,
+          "why": "The CDC says at least 30 minutes."
+         },
+         {
+          "q": "What kind of bedroom helps sleep?",
+          "options": [
+           "Warm and bright",
+           "Quiet, relaxing and cool",
+           "Loud and busy",
+           "Any room is the same"
+          ],
+          "answer": 1,
+          "why": "The CDC recommends quiet, relaxing and cool."
+         },
+         {
+          "q": "Why does a wind-down routine help?",
+          "options": [
+           "It burns calories",
+           "The same steps become a cue for sleep",
+           "It replaces sleep",
+           "It's required"
+          ],
+          "answer": 1,
+          "why": "Repeated steps in order act as a cue, like an if-then plan."
+         },
+         {
+          "q": "When should you talk to a doctor about sleep?",
+          "options": [
+           "Never",
+           "After one bad night",
+           "If you regularly have trouble sleeping",
+           "Only if you snore once"
+          ],
+          "answer": 2,
+          "why": "Ongoing trouble sleeping is worth checking; sleep disorders are treatable."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Screens off",
+          "back": "At least 30 minutes before bed"
+         },
+         {
+          "front": "A sleep-friendly bedroom",
+          "back": "Quiet, relaxing, cool"
+         },
+         {
+          "front": "See a doctor if",
+          "back": "You regularly have trouble sleeping or feel tired after enough sleep"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money-foundations",
+   "title": "Money foundations",
+   "realm": "wealth",
+   "level": "Beginner",
+   "tagline": "See where your money goes, make a simple budget, and start a safety net.",
+   "units": [
+    {
+     "title": "See your money",
+     "lessons": [
+      {
+       "title": "Track where it goes",
+       "objective": "Track your spending for a month and sort it into categories.",
+       "content": "*General education, not financial advice. For decisions about your situation, talk to a qualified professional.*\n\nBefore you can plan your money, you need to see it. The CFPB's budgeting guide starts with two steps:\n\n1. **List your income:** every source, including a second job, side work, child support or benefits.\n2. **Log your spending:** go through receipts and bank statements and sort each expense into a category, like housing, food, transport and fun.\n\nTrack **one month at a time**. A month catches the bills that don't come every week, and it's short enough to actually finish.\n\nMost people find at least one surprise: a subscription they forgot, or how fast small purchases add up. That's not a failure. It's the point. You can't change what you can't see.\n\nStorybound's Treasury can hold this log for you.\n\n*Source: [CFPB, Budgeting: how to create a budget and stick with it](https://www.consumerfinance.gov/about-us/blog/budgeting-how-to-create-a-budget-and-stick-with-it).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What are the CFPB's first two budgeting steps?",
+          "options": [
+           "Invest and save",
+           "List income and log spending",
+           "Cut spending and borrow",
+           "Open a new account"
+          ],
+          "answer": 1,
+          "why": "You start by seeing what comes in and goes out."
+         },
+         {
+          "q": "How long a period does the CFPB suggest reviewing at a time?",
+          "options": [
+           "A day",
+           "A month",
+           "Five years",
+           "Only at tax time"
+          ],
+          "answer": 1,
+          "why": "One month at a time catches most regular bills."
+         },
+         {
+          "q": "Which counts as income?",
+          "options": [
+           "Only your main paycheck",
+           "Every source, including side work and benefits",
+           "Only cash",
+           "Money you hope to earn"
+          ],
+          "answer": 1,
+          "why": "List every source of income."
+         },
+         {
+          "q": "Where can you find what you spent?",
+          "options": [
+           "Receipts and bank statements",
+           "Your memory alone",
+           "Social media",
+           "Nowhere"
+          ],
+          "answer": 0,
+          "why": "Receipts and statements give the real numbers."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Budget step 1",
+          "back": "List every income source"
+         },
+         {
+          "front": "Budget step 2",
+          "back": "Log spending into categories"
+         },
+         {
+          "front": "Review period",
+          "back": "One month at a time"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Make a budget you'll keep",
+       "objective": "Turn your spending log into a working budget and find one thing to adjust.",
+       "content": "*General education, not financial advice. For decisions about your situation, talk to a qualified professional.*\n\nOnce you can see your money, the CFPB's next steps are:\n\n3. **List your bills and their due dates.** Timing matters: rent due on the 1st and a paycheck on the 15th can leave you short even if the month adds up. You can ask creditors to move due dates to match your pay.\n4. **Put it together** into one budget: income at the top, bills and spending below. The CFPB has a free Budget Worksheet for this.\n\nThen, to stick with it:\n\n- Look for **one or two areas** to cut back, not everything at once.\n- **Set a goal** and reward yourself for progress.\n- Tell a trusted friend or family member, so you have **support**.\n\nA budget isn't a punishment. It's a plan for where your money goes, decided by you instead of by accident.\n\n*Source: [CFPB, Budgeting: how to create a budget and stick with it](https://www.consumerfinance.gov/about-us/blog/budgeting-how-to-create-a-budget-and-stick-with-it).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "Why list bill due dates?",
+          "options": [
+           "They're required by law",
+           "Timing can leave you short even if the month adds up",
+           "To pay them all early",
+           "They don't matter"
+          ],
+          "answer": 1,
+          "why": "When money arrives and leaves matters, not just the totals."
+         },
+         {
+          "q": "What can you ask creditors to do?",
+          "options": [
+           "Forgive the bill",
+           "Move a due date to match your pay",
+           "Double the bill",
+           "Skip a year"
+          ],
+          "answer": 1,
+          "why": "The CFPB notes you can ask to change due dates."
+         },
+         {
+          "q": "How many areas should you try to cut at first?",
+          "options": [
+           "Everything",
+           "One or two",
+           "None",
+           "Ten"
+          ],
+          "answer": 1,
+          "why": "Small changes are easier to keep."
+         },
+         {
+          "q": "Which helps you stick to a budget?",
+          "options": [
+           "Keeping it secret",
+           "A goal, rewards and a support person",
+           "Never checking it",
+           "Guessing numbers"
+          ],
+          "answer": 1,
+          "why": "The CFPB lists goals, rewards and support."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Budget step 3",
+          "back": "List bills and due dates"
+         },
+         {
+          "front": "Budget step 4",
+          "back": "Combine into one budget (CFPB Budget Worksheet)"
+         },
+         {
+          "front": "Sticking with it",
+          "back": "A goal, rewards and a support person"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Build a cushion",
+     "lessons": [
+      {
+       "title": "Start an emergency fund",
+       "objective": "Set an emergency fund goal and a way to save toward it automatically.",
+       "content": "*General education, not financial advice. For decisions about your situation, talk to a qualified professional.*\n\nAn **emergency fund** is cash set aside for unplanned costs: a car repair, a medical bill, a lost paycheck. It helps you cover those without a credit card or a loan, and without dipping into retirement savings.\n\nThe CFPB's advice:\n\n- **How much:** there's no magic number. Look at the surprise costs you've had before and aim for that. Even a small amount helps.\n- **Make it automatic:** set up a recurring transfer from checking to savings, or split your direct deposit if your employer allows it.\n- **Use windfalls:** put some or all of a tax refund or a gift into the fund.\n- **Where to keep it:** a bank or credit union account is generally the safest place. Cash at home can be lost or stolen.\n- **Decide what counts as an emergency** before one happens. If you use the fund, rebuild it after.\n\nCelebrate milestones along the way. A first $100 is a real milestone.\n\n*Source: [CFPB, An essential guide to building an emergency fund](https://www.consumerfinance.gov/start-small-save-up/start-saving/an-essential-guide-to-building-an-emergency-fund/).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What is an emergency fund for?",
+          "options": [
+           "Vacations",
+           "Unplanned costs like repairs or lost income",
+           "Investing in stocks",
+           "Everyday groceries"
+          ],
+          "answer": 1,
+          "why": "It covers the unexpected so you don't need debt."
+         },
+         {
+          "q": "How much should it be, per the CFPB?",
+          "options": [
+           "Exactly $10,000",
+           "Based on surprise costs you've had before; any amount helps",
+           "One year of pay",
+           "Nothing until you're rich"
+          ],
+          "answer": 1,
+          "why": "There's no set number; start from your own past costs."
+         },
+         {
+          "q": "Where is it generally safest to keep it?",
+          "options": [
+           "Under the mattress",
+           "A bank or credit union account",
+           "In a friend's wallet",
+           "In a game"
+          ],
+          "answer": 1,
+          "why": "Cash at home can be lost, stolen or destroyed."
+         },
+         {
+          "q": "What should you do after using the fund?",
+          "options": [
+           "Close it",
+           "Rebuild it",
+           "Borrow to refill it at once",
+           "Forget about it"
+          ],
+          "answer": 1,
+          "why": "The CFPB says to rebuild it afterward."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Emergency fund",
+          "back": "Cash for unplanned costs, so you avoid debt"
+         },
+         {
+          "front": "Save automatically",
+          "back": "Recurring transfer or split direct deposit"
+         },
+         {
+          "front": "Safest place",
+          "back": "A bank or credit union account"
+         }
+        ]
+       }
+      },
+      {
+       "title": "How compound interest works",
+       "objective": "Explain compound interest and why starting early helps.",
+       "content": "*General education, not financial advice. For decisions about your situation, talk to a qualified professional.*\n\nWith **compound interest**, you earn interest on your savings *and* on the interest you've already earned.\n\nThe CFPB's example: put **$1,000** in savings at **5%** interest, compounded once a year.\n\n- After year one: $1,000 + $50 = **$1,050**.\n- After year two, interest is figured on $1,050, not $1,000: **$1,102.50**.\n\nThat extra $2.50 is interest earning interest. It looks small at first, but it keeps building on itself, so the longer money sits, the faster it grows. Three things make savings grow faster: a **higher rate**, **more frequent compounding**, and **adding more** to what you've saved.\n\nThe same math can work against you. When a debt charges interest that's added to what you owe, you can end up paying interest on interest. That's one reason paying down high-interest debt is so often recommended.\n\n*Source: [CFPB, What is compound interest?](https://www.consumerfinance.gov/ask-cfpb/what-is-compound-interest-en-1683/).*",
+       "quiz": {
+        "questions": [
+         {
+          "q": "What is compound interest?",
+          "options": [
+           "Interest only on what you deposit",
+           "Interest on your savings and on past interest",
+           "A bank fee",
+           "A type of loan"
+          ],
+          "answer": 1,
+          "why": "Compound interest earns on both principal and earlier interest."
+         },
+         {
+          "q": "$1,000 at 5% compounded yearly. How much after two years?",
+          "options": [
+           "$1,050",
+           "$1,100",
+           "$1,102.50",
+           "$2,000"
+          ],
+          "answer": 2,
+          "why": "Year two's interest is 5% of $1,050."
+         },
+         {
+          "q": "Which does NOT make savings grow faster?",
+          "options": [
+           "A higher rate",
+           "Adding more money",
+           "More frequent compounding",
+           "Withdrawing the interest each year"
+          ],
+          "answer": 3,
+          "why": "Taking interest out stops it from compounding."
+         },
+         {
+          "q": "How can compounding work against you?",
+          "options": [
+           "It can't",
+           "On debt where interest is added to what you owe",
+           "Only on savings",
+           "Only for banks"
+          ],
+          "answer": 1,
+          "why": "Unpaid interest on debt can itself grow."
+         }
+        ],
+        "cards": [
+         {
+          "front": "Compound interest",
+          "back": "Interest on savings plus on past interest"
+         },
+         {
+          "front": "$1,000 at 5% for 2 years",
+          "back": "$1,102.50"
+         },
+         {
+          "front": "Grow savings faster",
+          "back": "Higher rate, more frequent compounding, add more"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "_readme_courses": "Pre-written Library courses. Each: {\"id\",\"title\",\"tagline\",\"level\",\"units\":[{\"title\",\"lessons\":[{\"title\",\"objective\",\"content\": markdown,\"quiz\":{\"questions\":[{\"q\",\"options\":[4],\"answer\": index,\"why\"}],\"cards\":[{\"front\",\"back\"}]}}]}]}. Only add content you have reviewed and sourced.",
  "_readme_ideas": "Suggestions shown in each area so a new player starts empty but never stuck. Tapping one adds it; nothing is added on its own.",
  "ideas": {

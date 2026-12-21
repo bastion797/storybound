@@ -102,14 +102,16 @@ const spiritAsset = (r) => { const g = S.guardians[r], n = guardianStage(r).n; r
 /* ---------- tiny markdown (lessons, tutor) ---------- */
 function md(text) {
   const lines = String(text || "").split("\n"); let out = "", list = false;
-  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const inline = (s) => esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/`(.+?)`/g, "<code>$1</code>");
   for (const l of lines) {
-    if (/^\s*[-*] /.test(l)) { if (!list) { out += "<ul>"; list = true; } out += `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`; continue; }
-    if (list) { out += "</ul>"; list = false; }
+    const ol = l.match(/^\s*(\d+)\. (.*)$/);
+    if (ol) { if (list !== "ol") { if (list) out += `</${list}>`; out += `<ol start="${ol[1]}">`; list = "ol"; } out += `<li>${inline(ol[2])}</li>`; continue; }
+    if (/^\s*[-*] /.test(l)) { if (list !== "ul") { if (list) out += `</${list}>`; out += "<ul>"; list = "ul"; } out += `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`; continue; }
+    if (list) { out += `</${list}>`; list = false; }
     if (/^### /.test(l)) out += `<h4>${inline(l.slice(4))}</h4>`; else if (/^## /.test(l)) out += `<h3>${inline(l.slice(3))}</h3>`; else if (/^# /.test(l)) out += `<h3>${inline(l.slice(2))}</h3>`;
     else if (l.trim()) out += `<p>${inline(l)}</p>`;
   }
-  return out + (list ? "</ul>" : "");
+  return out + (list ? `</${list}>` : "");
 }
 const plain = (text) => String(text || "").replace(/[#*`>_-]/g, "").replace(/\n+/g, " ").trim();
 

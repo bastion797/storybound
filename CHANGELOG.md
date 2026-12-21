@@ -1,5 +1,12 @@
 # Storybound — changelog
 
+## 2.0 preview 5.5 — The Storybook and the first courses (draft, Dec 21, 2026)
+- **Storybook** under You: three books whose pages open from things you already did in real life. *The Ember* (9 pages, from the lone ember to Thornwick village), *Star Tales* (a legend for each guardian, opened when it's Grown) and *The Star Road* (the endgame: a road of light to the Upper Grove that grows with your rank; name your own constellation at Transcendent).
+- A toast tells you when a new page opens. Locked pages show what opens them. Pages can be read aloud.
+- **Course shelf** has its first three courses: *Habits that stick*, *Sleep basics* and *Money foundations*, 4 lessons each with trials and flashcards, every fact linked to its source.
+- Lessons now show links and numbered lists.
+- All words live in story.json and content.json. Pages use existing art until the Round 4 story art arrives.
+
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
 - Pick "Ticks itself from Littlespring" on any potion (Workout, Sleep or Cooking), or tap 🔗 on a quest. When you finish a workout, log sleep or cook a recipe in Littlespring, those potions and quests tick themselves that day. Undo a tick and it stays undone.
