@@ -28,26 +28,37 @@ function introRerender(act, arg) { // redraw in place after a tap, keeping focus
 const hasArt = (n) => typeof ART !== "undefined" && ART.includes(n);
 let introPlaying = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), introTimer = 0;
 const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-heart-talk" : "heart-ember"}.webp" alt="">`;
-// a dark paper hedge standing at the back edge of the book, like the cut-out bushes around a pop-up stage
-const BUSHES = `<svg viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="#06102e" stroke="#000" stroke-width="2" d="M0 100V62Q14 30 32 52Q44 18 66 44Q80 10 102 40Q118 22 134 48Q150 8 176 42Q192 26 206 50Q222 14 246 44Q262 30 278 52Q296 16 320 46Q336 24 352 50Q370 10 394 44Q410 28 426 52Q444 18 466 46Q482 26 498 50Q516 12 540 44Q556 28 572 54Q588 34 600 60V100Z"/></svg>`;
-function popLayer(cls, inner) { return `<div class="sb-pop ${cls}">${inner}</div>`; }
+// The camp is a real pop-up: each piece is folded in half at the spine and glued to both the first page and the
+// page under it. Closed, the pieces lie flat between the two pages; as the first page turns over, each half rises
+// with it, so the scene unfolds out of the book. Pieces stay inside the pages: base + height <= page depth.
+// b = base line, from the near edge of the page (share of page depth); w = width (share of the spread); ar = height / width
+function introPieces() {
+  const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp" alt="">`;
+  return [
+    { id: "back", b: .3, w: .62, ar: .9, html: hasArt("intro-pop-back") ? img("intro-pop-back") : svg(`<image href="art/camp-clearing.webp" x="0" y="0" width="941" height="1672"/>`) },
+    hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .9, ar: .62, html: img("intro-pop-trees") } : null,
+    { id: "tent", b: .16, w: .56, ar: .95, html: hasArt("intro-pop-tent") ? img("intro-pop-tent") : svg(clImg("tent", "tent")) },
+    { id: "fire", b: .06, w: .5, ar: .95, html: hasArt("intro-pop-fire") ? img("intro-pop-fire") : svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`) },
+  ].filter(Boolean);
+}
+function introHalf(pc, side, i) {
+  return `<div class="sb-half ${side} pc-${pc.id}" style="--b:${pc.b};--pw:${pc.w};--ar:${pc.ar};--z:${i + 1}"><div class="sb-art">${pc.html}</div></div>`;
+}
 function introStage() {
   const st = introState(); if (st.step > 0) introPlaying = false;
-  const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`;
-  const back = hasArt("intro-pop-back") ? `<img src="art/intro-pop-back.webp" alt="">` : svg(`<image href="art/camp-clearing.webp" x="0" y="0" width="941" height="1672"/>`);
-  const tent = hasArt("intro-pop-tent") ? `<img src="art/intro-pop-tent.webp" alt="">` : svg(clImg("tent", "tent"));
-  const fire = hasArt("intro-pop-fire") ? `<img src="art/intro-pop-fire.webp" alt="">` : svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`);
-  const trees = hasArt("intro-pop-trees") ? popLayer("p15", `<img src="art/intro-pop-trees.webp" alt="">`) : "";
+  const pcs = introPieces();
   const cover = hasArt("intro-book-cover") ? `<img src="art/intro-book-cover.webp" alt=""><div class="sb-title on-art">Storybound</div>` : `<div class="sb-title"><small>the</small>Storybound<i></i></div>`;
   const bg = (n) => hasArt(n) ? ` style="background:url(art/${n}.webp) center / cover"` : "";
   return `<div class="sb-scene${introPlaying ? " play" : " open"}" aria-hidden="true" data-act="inSkipBook">
     <div class="sb-sky"${bg("intro-sky")}></div>
     <div class="sb-cam"><div class="sb-book"><div class="sb-page sb-right"${bg("intro-book-page")}></div>
-      <div class="sb-pops">${popLayer("p0", BUSHES)}${popLayer("p1", back)}${trees}${popLayer("p2", tent)}${popLayer("p3", fire)}<div class="sb-heart">${heartFace()}</div></div>
+      ${pcs.map((pc, i) => introHalf(pc, "r", i)).join("")}<div class="sb-heart">${heartFace()}</div>
+      <div class="sb-leaf"><div class="sb-leaf-front"><div class="sb-chapter"><small>Chapter one</small>The Camp<i></i></div></div><div class="sb-leaf-back"${bg("intro-book-page")}></div>
+        ${pcs.map((pc, i) => introHalf(pc, "l", i)).join("")}</div>
       <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div></div>
     ${introPlaying ? `<button class="sb-skip" data-act="inSkipBook">Skip</button>` : ""}</div>`;
 }
-function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 4700); }
+function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 5900); }
 function endIntroBook() {
   clearTimeout(introTimer); if (!introPlaying) return; introPlaying = false;
   const sc = $(".sb-scene"); if (sc) { sc.classList.remove("play"); sc.classList.add("open"); }

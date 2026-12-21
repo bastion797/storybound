@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 4.6 — The camp unfolds out of the pages (Dec 21, 2026)
+- The pop-up now works like a real one. After the cover turns, a "Chapter one: The Camp" page turns over. The camp was folded flat between that page and the one under it, and it unfolds with the turning page. Each piece is cut at the spine, so half rides up with the turning page and half rises from the page below.
+- Everything stays inside the pages: each piece is short enough to fold flat within the page. The background hedge was removed.
+
 ## 2.0 preview 4.5 — The book opens like a pop-up book (Dec 21, 2026)
 - Reworked the opening to match Sebastian's reference: the closed book drifts toward you and settles flat. Its cover turns over around the spine, and the camp unfolds off the pages as it turns. Then the camera moves in until the camp fills the view and the night sky comes up behind it. The Heart appears over the fire and asks the first question.
 - A dark paper hedge stands behind the book like the cut-out bushes on a pop-up stage.
