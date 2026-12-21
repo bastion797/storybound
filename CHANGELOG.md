@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 4.7 — No more clipping in the pop-up (Dec 21, 2026)
+- The pieces no longer cut through the turning page or through each other. The page lands first, and then the folded pieces stand up from both pages together, so they stay parallel and never cross.
+- Paper grass is back, now inside the pages: a dark hedge behind the scene and a strip of green grass at the front. Both fold out with the rest.
+
 ## 2.0 preview 4.6 — The camp unfolds out of the pages (Dec 21, 2026)
 - The pop-up now works like a real one. After the cover turns, a "Chapter one: The Camp" page turns over. The camp was folded flat between that page and the one under it, and it unfolds with the turning page. Each piece is cut at the spine, so half rides up with the turning page and half rises from the page below.
 - Everything stays inside the pages: each piece is short enough to fold flat within the page. The background hedge was removed.

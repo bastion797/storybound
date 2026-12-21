@@ -31,14 +31,18 @@ const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-hea
 // The camp is a real pop-up: each piece is folded in half at the spine and glued to both the first page and the
 // page under it. Closed, the pieces lie flat between the two pages; as the first page turns over, each half rises
 // with it, so the scene unfolds out of the book. Pieces stay inside the pages: base + height <= page depth.
+// paper grass and hedges: a scalloped strip cut from one sheet
+const GRASS = (fill, edge) => `<svg viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="${fill}" stroke="${edge}" stroke-width="3" d="M2 98V60Q14 26 30 54Q42 14 62 46Q78 8 98 42Q114 20 130 50Q148 6 172 44Q188 24 204 52Q220 12 244 46Q260 28 276 54Q294 14 318 48Q334 22 350 52Q368 8 392 46Q408 26 424 54Q442 16 464 48Q480 24 496 52Q514 10 538 46Q554 26 570 54Q586 32 598 58V98Z"/></svg>`;
 // b = base line, from the near edge of the page (share of page depth); w = width (share of the spread); ar = height / width
 function introPieces() {
   const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp" alt="">`;
   return [
+    { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") },
     { id: "back", b: .3, w: .62, ar: .9, html: hasArt("intro-pop-back") ? img("intro-pop-back") : svg(`<image href="art/camp-clearing.webp" x="0" y="0" width="941" height="1672"/>`) },
     hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .9, ar: .62, html: img("intro-pop-trees") } : null,
     { id: "tent", b: .16, w: .56, ar: .95, html: hasArt("intro-pop-tent") ? img("intro-pop-tent") : svg(clImg("tent", "tent")) },
     { id: "fire", b: .06, w: .5, ar: .95, html: hasArt("intro-pop-fire") ? img("intro-pop-fire") : svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`) },
+    { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") },
   ].filter(Boolean);
 }
 function introHalf(pc, side, i) {
@@ -58,7 +62,7 @@ function introStage() {
       <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div></div>
     ${introPlaying ? `<button class="sb-skip" data-act="inSkipBook">Skip</button>` : ""}</div>`;
 }
-function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 5900); }
+function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 6100); }
 function endIntroBook() {
   clearTimeout(introTimer); if (!introPlaying) return; introPlaying = false;
   const sc = $(".sb-scene"); if (sc) { sc.classList.remove("play"); sc.classList.add("open"); }
