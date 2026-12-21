@@ -21,20 +21,30 @@ let campVillage = false;
 const VILLAGE_W = 3200, VILLAGE_H = 1672;
 const PLOTS = {"body": {"x": 168, "y": 1030}, "rest": {"x": 454, "y": 1195}, "nourish": {"x": 740, "y": 1030}, "mind": {"x": 1026, "y": 1195}, "order": {"x": 1312, "y": 1054}, "wealth": {"x": 1598, "y": 1195}, "kin": {"x": 1884, "y": 1054}, "craft": {"x": 2170, "y": 1195}, "voices": {"x": 2456, "y": 1030}, "wander": {"x": 2742, "y": 1195}, "inner": {"x": 3028, "y": 1030}};
 const DECOR_SLOTS = [[330, 1360], [610, 1395], [890, 1350], [1180, 1390], [2020, 1390], [2310, 1350], [2600, 1395], [2880, 1360]];
-function nestArt(r) { const t = S.nests[r] ? tierInfo(r).cur || 1 : 1; return artFor(`building-${r}-tier${t}`); }
+function nestArt(r) { const t = villageTier(r) || 1; return artFor(`building-${r}-tier${t}`); }
 function guardianArtAt(r) { const g = S.guardians[r]; if (!g || guardianStage(r).n < 2) return null; return artFor(spiritAsset(r)); }
 function villageHtml() {
   const pct = (x, w) => (x / w * 100).toFixed(2) + "%";
   const plots = REALM_IDS().filter((r) => PLOTS[r]).map((r) => {
-    const { x, y } = PLOTS[r], built = !!S.nests[r], off = S.realms[r] === false, art = nestArt(r), g = guardianArtAt(r);
+    const { x, y } = PLOTS[r], built = !!villageTier(r), off = S.realms[r] === false, art = nestArt(r);
     const label = off ? esc(S.scenery[r] || "Garden") : `${esc(R(r).building)}${built ? "" : " · empty plot"}`;
-    return `<button class="v-plot ${built ? "built" : "empty"}" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)}" data-act="villagePlot" data-arg="${r}" aria-label="${label}">
-      ${art ? `<img class="v-nest" src="art/${art}.webp" alt="" draggable="false">` : ""}${g ? `<img class="v-guard" src="art/${g}.webp" alt="" draggable="false">` : ""}<span class="v-name">${label}</span></button>`;
+    return `<button class="v-plot ${built ? "built" : "empty"}" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)};z-index:${zAt(plotBase(y))}" data-act="villagePlot" data-arg="${r}" aria-label="${label}">
+      ${art ? `<img class="v-nest" src="art/${art}.webp" alt="" draggable="false">` : ""}</button><span class="v-name${built ? "" : " empty"}" aria-hidden="true" style="left:${pct(x, VILLAGE_W)};top:${pct(y + 66, VILLAGE_H)}">${label}</span>`;
   }).join("");
-  const decor = S.placed.slice(0, DECOR_SLOTS.length).map((d, i) => artFor("decor-" + d) ? `<img class="v-decor" src="art/decor-${d}.webp" alt="${esc(decorName(d))}" title="${esc(decorName(d))}" style="left:${pct(DECOR_SLOTS[i][0], VILLAGE_W)};top:${pct(DECOR_SLOTS[i][1], VILLAGE_H)}" draggable="false">` : "").join("");
-  return `<div class="village" id="village" role="region" aria-label="Your village"><div class="v-board" style="aspect-ratio:${VILLAGE_W} / ${VILLAGE_H}"><img class="v-bg" src="art/village-panorama.webp" alt="" draggable="false">${decor}${plots}</div></div>`;
+  const decor = S.placed.slice(0, DECOR_SLOTS.length).map((d, i) => artFor("decor-" + d) ? `<img class="v-decor" src="art/decor-${d}.webp" alt="${esc(decorName(d))}" title="${esc(decorName(d))}" style="left:${pct(DECOR_SLOTS[i][0], VILLAGE_W)};top:${pct(DECOR_SLOTS[i][1], VILLAGE_H)};z-index:${zAt(DECOR_SLOTS[i][1])}" draggable="false">` : "").join("");
+  return `<div class="village" id="village" role="region" aria-label="Your village"><div class="v-board" style="aspect-ratio:${VILLAGE_W} / ${VILLAGE_H}"><img class="v-bg" src="art/village-panorama.webp" alt="" draggable="false">${decor}${plots}${folkHtml(villageFolk())}</div></div>`;
 }
-ACT.village = () => { campVillage = true; campSheet = null; render(); const v = $("#village"); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; };
+ACT.village = () => { campVillage = true; campSheet = null; render(); villageLook(); };
+// start at the home nearest the middle, so a young village doesn't open on empty plots
+function villageLook() {
+  const v = $("#village"); if (!v) return;
+  const mid = VILLAGE_W / 2, homes = REALM_IDS().filter((r) => PLOTS[r] && villageTier(r)).map((r) => PLOTS[r].x).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
+  v.scrollLeft = ((homes.length ? homes[0] : mid) / VILLAGE_W) * v.scrollWidth - v.clientWidth / 2;
+}
+function villageLine() {
+  const n = villageFolk().length;
+  return n ? msg(n === 1 ? "village.one" : "village.count", { count: n }) : msg("village.empty");
+}
 ACT.campBack = () => { campVillage = false; campSheet = null; render(); };
 ACT.villagePlot = (r) => { campSheet = "spirits"; S.selPlot = r; render(); };
 
@@ -150,7 +160,7 @@ function renderCamp() {
     ${banner ? `<div class="camp-banner">${banner}</div>` : ""}
     <div class="camp-hint" id="campHint" ${campMotion() && !S.seenCampHint ? "" : "hidden"}>Drag to explore Camp</div>
     ${campVillage ? villageHtml() : ""}
-    ${campVillage ? `<footer class="camp-foot v-foot"><h1>${esc(campStage().name)}</h1><p>Tap a plot to build, upgrade or visit its guardian.</p><div class="foot-row"><button class="gold" data-act="campBack">Back to the fire</button></div></footer>` : `<footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
+    ${campVillage ? `<footer class="camp-foot v-foot"><div class="v-words"><h1>${esc(campStage().name)}</h1><p>${esc(villageLine())}</p></div><div class="foot-row"><button class="gold" data-act="campBack">Back to the fire</button></div></footer>` : `<footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
       <div class="foot-row"><button class="gold" data-act="${m.act}" data-arg="${m.arg}">${esc(m.btn)}</button><button class="look" data-act="village" aria-label="Walk to the village">${ICON.house}Village</button><button class="look" data-act="campSheet" data-arg="stars" aria-label="Look up at the stars">${ICON.star}</button></div></footer>`}
     ${sheet ? `<div class="camp-scrim" data-act="campClose"></div><section class="camp-sheet" role="dialog" aria-modal="true" aria-labelledby="campSheetTitle"><button class="sheet-x" data-act="campClose" aria-label="Close">×</button><h2 id="campSheetTitle">${esc(sheet.title)}</h2><div class="sheet-body">${sheet.body}</div></section>` : ""}
   </div>`;

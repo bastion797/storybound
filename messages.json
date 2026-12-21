@@ -536,6 +536,19 @@
   "q2": "Is it helping?",
   "q3": "Anything feeling like pressure? You can turn it off."
  },
+ "village": {
+  "empty": "Build a nest on a plot and its spirits move in.",
+  "one": "1 spirit lives here. Tap it to say hello.",
+  "count": "{count} spirits live here. Tap one to say hello.",
+  "stranger": [
+   "Waves, but keeps a little distance. Keep doing {realm} quests and it may ride along on one.",
+   "Looks up, a bit shy. Finish more {realm} quests and you might befriend it."
+  ],
+  "villager": [
+   "Lives by the {building}.",
+   "Out for a stroll from the {building}."
+  ]
+ },
  "encounter": {
   "appears": "A {spirit} is riding on \"{quest}\". Finish it to catch it.",
   "caught": "Caught: {spirit}! It's waiting in the Bestiary.",

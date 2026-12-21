@@ -39,6 +39,7 @@ function renderDebug() {
     <h3>Shadows & bosses</h3><div class="row"><button class="btn ghost sm" data-act="dbgShadowUp">All shadows +1</button><button class="btn ghost sm" data-act="dbgShadowPure">Make shadows ready to purify</button><button class="btn ghost sm" data-act="dbgTrial">Finish trials</button><button class="btn ghost sm" data-act="dbgBoss">Win this week's boss</button></div>
     <h3>Campfire day</h3><div class="row"><button class="btn sm" data-act="dbgGather">Gather now (${pendingCount()} waiting)</button><button class="btn ghost sm" data-act="dbgAway">Pretend 6 h away (quiet)</button><button class="btn ghost sm" data-act="dbgNewPlan">Reset today's board</button><label class="row"><input type="checkbox" data-chg="dbgQuiet" ${S.settings.quietMode ? "checked" : ""}> Quiet mode</label></div>
     <div class="row"><button class="btn ghost sm" data-act="dbgCamp" data-arg="300">Camp: sapling</button><button class="btn ghost sm" data-act="dbgCamp" data-arg="1500">Camp: Hearth-Tree</button></div>
+    <div class="row"><span class="small">Village preview (not saved):</span>${[[0, "mine"], [1, "new"], [3, "growing"], [5, "full"]].map(([t, l]) => `<button class="btn ${FOLK_DEMO === t ? "" : "ghost"} sm" data-act="dbgFolk" data-arg="${t}">${l}</button>`).join("")}</div>
     <h3>Energy today</h3><div class="row">${["", "low", "okay", "good"].map((e) => `<button class="btn ${energyToday() === e ? "" : "ghost"} sm" data-act="dbgEnergy" data-arg="${e}">${e || "unset"}</button>`).join("")}</div>
     <h3>Unlocks & intro</h3><div class="row"><button class="btn ghost sm" data-act="dbgUnlockAll">Unlock every tool</button><button class="btn ghost sm" data-act="dbgAutoUnlock">Back to automatic</button><button class="btn ghost sm" data-act="redoIntro">Redo intro</button><button class="btn ghost sm" data-act="dbgSkipIntro">Skip intro (sample)</button></div>
     <h3>Presets</h3><div class="row"><button class="btn ghost sm" data-act="dbgPreset" data-arg="fresh">Day 1</button><button class="btn ghost sm" data-act="dbgPreset" data-arg="twoweeks">Two weeks in</button><button class="btn ghost sm" data-act="dbgPreset" data-arg="month">A month in</button><button class="btn ghost sm" data-act="dbgPreset" data-arg="returning">Back after 14 quiet days</button></div>
@@ -47,6 +48,7 @@ function renderDebug() {
 }
 Object.assign(ACT, {
   dbgClose: () => openDebug(false),
+  dbgFolk: (t) => { FOLK_DEMO = Number(t); S.tab = "home"; S.sub = null; ACT.village(); },
   dbgSetTime: () => setClockTo(clock.today(), $("#dbgTime").value || "12:00"),
   dbgReal: () => { clock.offset = 0; persist(); render(); },
   dbgShift: (ms) => { clock.offset += Number(ms); persist(); render(); },
