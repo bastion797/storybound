@@ -631,5 +631,30 @@
   "transcend_ask": "Transcend with {spirit}? You go up to its star-realm. It returns to the stars as a Star-Elder and comes down again as a star-egg with a prestige star. Your {realm} essence and stats stay.",
   "transcend_done": "You stood among the stars with {spirit}. It will come down again, brighter.",
   "camp_next": "{left} more essence across all realms grows your camp into: {next}."
+ },
+ "remind": {
+  "_note": "Reminder notifications (js/remind.js). One line is picked per day. {name} is filled in.",
+  "morning_title": [
+   "The quest board is up",
+   "Fresh notices at camp",
+   "Morning, {name}"
+  ],
+  "morning": [
+   "Pick what you'll carry today. One small quest is enough.",
+   "New notices are pinned to the board. Choose your road.",
+   "The Heart is awake and the board is waiting. What's worth the walk today?",
+   "A new page of the story starts. Pick a quest or two before the day runs off."
+  ],
+  "evening_title": [
+   "The fire is lit",
+   "Back to camp, {name}",
+   "Evening at the campfire"
+  ],
+  "evening": [
+   "Come tell the fire about your day. Your rewards are waiting.",
+   "Gather what you earned today before the night lock.",
+   "The spirits are gathering at the firelight. One line in the log is enough.",
+   "Rest your boots. Tick off what you did and gather your rewards."
+  ]
  }
 }

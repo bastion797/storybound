@@ -42,4 +42,13 @@ if (!m.includes('LinkReceiver')) m = m.replace('</application>', '    <receiver 
 must(m.includes('LinkReceiver'), 'could not add LinkReceiver to the manifest');
 fs.writeFileSync(mf, m);
 
+// 5. Reminders: a small white campfire for the status bar (Android tints it; see capacitor.config.json LocalNotifications.smallIcon)
+const dr = path.join(res, 'drawable'); fs.mkdirSync(dr, { recursive: true });
+fs.writeFileSync(path.join(dr, 'ic_stat_storybound.xml'), `<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#FFFFFFFF" android:pathData="M12,2.5C12.6,5.6 16.5,7.4 16.5,11.6C16.5,14.3 14.5,16.4 12,16.4C9.5,16.4 7.5,14.3 7.5,11.8C7.5,9.6 8.8,8.3 9.6,7.3C9.8,8.6 10.5,9.6 11.4,9.9C11,7.5 11.2,4.6 12,2.5Z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M3.6,18.2L19.9,21.4L20.4,19.6L4.1,16.4Z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M20.4,18.2L4.1,21.4L3.6,19.6L19.9,16.4Z"/>
+</vector>
+`);
+
 console.log('apply-native: version', vc, vn);

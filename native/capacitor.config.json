@@ -9,5 +9,11 @@
   },
   "android": {
     "backgroundColor": "#051652"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_storybound",
+      "iconColor": "#F2B544"
+    }
   }
 }

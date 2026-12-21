@@ -200,7 +200,7 @@ function renderIntro() {
   $("#tabs").hidden = true; document.body.classList.add("intro-mode");
   const st = introState(), step = INTRO_STEPS[st.step]; let h = "";
   if (step === "name") h = introCard("Welcome to Storybound", "I'm the Heart, the little fire at the center of your camp. What should I call you?",
-    `<form data-sub="inName" class="intro-form"><input id="inName" type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(st.name)}" aria-label="Your name"><button class="gold">Let's go</button></form><p class="intro-note">Four quick taps. You can change anything later.</p>`);
+    `<form data-sub="inName" class="intro-form"><input id="inName" type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(st.name)}" aria-label="Your name"><button class="gold">Let's go</button></form><p class="intro-note">Four quick taps. You can change anything later.</p><button class="linkish" data-act="inHaveCamp">Already have a camp? Restore it or link this device</button>`);
   else if (step === "focus") h = introCard(`What do you want to grow, ${st.name || "friend"}?`, "Pick up to three. These get suggestions first; everything else still counts.",
     `<div class="intro-tiles">${REALM_IDS().map((k) => { const on = st.focus.includes(k); return `<button class="intro-tile ${on ? "on" : ""}" data-act="inFocus" data-arg="${k}" aria-pressed="${on}" style="--rc:${R(k).color}"><b>${esc(R(k).name)}</b><small>${esc(R(k).creature)}</small></button>`; }).join("")}</div>`,
     `<button class="gold wide" data-act="inNext" ${st.focus.length ? "" : "disabled"}>${st.focus.length ? `Next (${st.focus.length} of ${FOCUS_MAX})` : "Pick at least one"}</button>`);
@@ -394,6 +394,8 @@ function bannersToday() {
   if (sr && clock.today().slice(8) <= "07") out.push(`<div class="banner">🌙 ${esc(msg("heart.season", { creature: creatureOf(sr), realm: R(sr).name }))}</div>`);
   const mk = monthKey();
   if (!S.checkins[mk] && S.created && dayDiff(dayKey(new Date(S.created)), clock.today()) >= 3) out.push(`<div class="banner row"><span class="grow">Monthly check-in: ${esc(msg("checkin.q1"))}</span><button class="btn sm" data-act="open" data-arg="chronicle">Answer</button></div>`);
+  if (typeof remindCardHtml === "function" && S.introDone && !S.settings.remindAsked && !Object.values(S.settings.remind || {}).some((r) => r && r.on)) out.push(`<div class="banner row"><span class="grow">🕊 Want a nudge each morning for the quest board and each evening for the campfire?</span><button class="btn sm" data-act="remindYes">Yes please</button><button class="btn ghost sm" data-act="remindNo">No thanks</button></div>`);
+  if (typeof backupNudgeDue === "function" && backupNudgeDue()) out.push(`<div class="banner row"><span class="grow">🎒 Keep a copy of your camp somewhere safe, in case this device is lost.</span><button class="btn sm" data-act="backupNudgeGo">Back up</button><button class="btn ghost sm" data-act="backupNudgeLater">Later</button></div>`);
   if (dow() === 0 && !S.reflectionsSeen[weekKey()]) out.push(`<div class="banner row"><span class="grow">It's Sunday — see your week.</span><button class="btn sm" data-act="reflection">Weekly reflection</button></div>`);
   return out.join("");
 }
@@ -504,7 +506,7 @@ function renderToolsHub() {
   return `<h2 style="margin-top:4px">Tools</h2><p class="small muted">New tools arrive as you use the app — or skip ahead any time. ${activeDays()} active days so far.</p>
     <div class="grid2">${tools.map((t) => { const u = toolUnlocked(t.id), left = Math.max(0, (t.days || 0) - activeDays());
       return `<div class="card tool ${u ? "" : "locked"}" data-act="open" data-arg="${t.id}"><div class="px">${u ? "" : "🔒 "}${esc(t.name)}</div><div class="small muted">${esc(t.where)}</div><div class="small" style="margin-top:4px">${esc(t.blurb)}</div>${u ? "" : `<div class="small muted" style="margin-top:4px">in ${left} active day${left === 1 ? "" : "s"}, or when its nest is built</div>`}</div>`; }).join("")}</div>
-    <div class="card" style="margin-top:12px" data-act="open" data-arg="settings"><b>Settings</b><div class="small muted">Routine times, difficulty, accountability, pinned tools, realms, export.</div></div>
+    <div class="card" style="margin-top:12px" data-act="open" data-arg="settings"><b>Settings</b><div class="small muted">Reminders, backup and sync, routine times, difficulty, pinned tools, realms.</div></div>
     <div class="card" style="margin-top:8px" data-act="open" data-arg="platform"><b>What needs a phone or desktop app</b><div class="small muted">Pop-ups, notifications, screen time, GPS and more.</div></div>${ver()}`;
 }
 function renderLocked(id) {
@@ -594,7 +596,9 @@ function renderSettings() {
   <div class="card"><b>Realms</b><div class="small muted">Turning a realm off makes its plot scenery. Its spirit and history are kept.</div><div class="realms">${REALM_IDS().map((k) => `<button data-act="toggleRealm" data-arg="${k}" class="${S.realms[k] ? "on" : ""}"><span>${esc(R(k).name)}</span></button>`).join("")}</div>
     <div class="small muted">Delivery allowance per week (for the goblin): <input type="number" min="0" max="7" value="${st.deliveryAllowance}" data-chg="deliv" style="width:60px"></div></div>
   ${linkSettingsCard()}
-  <div class="card"><b>Your data is yours</b><div class="small muted">Everything is saved in this browser only.</div><div class="row wrap" style="margin-top:6px"><button class="btn ghost sm" data-act="exportData">Export (copy JSON)</button><button class="btn ghost sm" data-act="startOver" style="border-color:#c9644f;color:#ffb3a1">Start over</button>${CAP.downloads ? `<button class="btn ghost sm" data-act="downloadData">Download file</button>` : ""}<button class="btn ghost sm" data-act="importData">Import</button><button class="btn ghost sm" data-act="redoIntro">Retake the Heart's intro</button></div></div>${ver()}`;
+  ${remindCardHtml()}
+  ${backupCardHtml()}
+  <div class="card"><b>Start fresh</b><div class="row wrap" style="margin-top:6px"><button class="btn ghost sm" data-act="redoIntro">Retake the Heart's intro</button><button class="btn ghost sm" data-act="startOver" style="border-color:#c9644f;color:#ffb3a1">Start over</button></div></div>${ver()}`;
 }
 SUB.setBasics = (d) => { S.name = d.name.trim() || S.name; S.birthday = d.birthday || ""; for (const k of ["morning", "main", "night"]) S.mantras[k] = d["m_" + k] || S.mantras[k]; persist(); render(); toast("Saved."); };
 SUB.setWindows = (d) => { for (const w of C.windows) S.settings.windows[w.id] = { start: d["s_" + w.id] || w.start, end: d["e_" + w.id] || w.end, on: !!d["on_" + w.id] }; const n = S.settings.night; n.checkInAfter = Number(d.n_after) || 21; n.hardLock = Number(d.n_hard) || 23; n.wake = Number(d.n_wake) || 6; persist(); render(); toast("Saved."); };
@@ -605,13 +609,9 @@ ACT.pin = (id) => { const p = S.settings.pinned; if (p.includes(id)) S.settings.
 ACT.hideTool = (id) => { S.settings.hidden[id] = !S.settings.hidden[id]; persist(); render(); };
 ACT.toggleRealm = (r) => { S.realms[r] = !S.realms[r]; if (!S.realms[r]) S.profile.focus = S.profile.focus.filter((x) => x !== r); persist(); render(); };
 ACT.startOver = async () => {
-  if (!(await confirmBox("Start over from the beginning? This erases your camp, guardians, potions, quests and history on this device. Export first if you want a copy.", "Erase and start over", "Keep my camp"))) return;
+  if (!(await confirmBox("Start over from the beginning? This erases your camp, guardians, potions, quests and history on this device. Save a backup file first if you want a copy.", "Erase and start over", "Keep my camp"))) return;
   storage.wipe(); S = defaultState(); persist(); if (typeof flushSave === "function") flushSave(); location.reload();
 };
-ACT.exportData = async () => { const txt = JSON.stringify(S); try { await navigator.clipboard.writeText(txt); toast("Copied your data to the clipboard."); } catch (e) { overlay(`<b>Your data</b><textarea style="width:100%" rows="8" readonly>${esc(txt)}</textarea><button class="btn" data-act="ovClose">Done</button>`); } };
-ACT.downloadData = async () => { try { await CAP.downloads.save({ filename: `storybound-${clock.today()}.json`, data: JSON.stringify(S, null, 1) }); } catch (e) { toast("Download cancelled."); } };
-ACT.importData = () => overlay(`<form data-sub="importData"><b>Paste exported data</b><textarea name="json" rows="8" style="width:100%"></textarea><div class="row"><span class="grow"></span><button type="button" class="btn ghost" data-act="ovClose">Cancel</button><button class="btn">Import</button></div></form>`);
-SUB.importData = (d) => { try { const o = JSON.parse(d.json); if (!o || !o.log) throw 0; S = Object.assign(defaultState(), o); persist(); ACT.ovClose(); render(); toast("Imported."); } catch (e) { toast("That didn't look like Storybound data."); } };
 ACT.redoIntro = () => { S.introDone = false; S.intro = null; persist(); render(); };
 function renderPlatform() {
   return `${back()}<h2>What needs a phone or desktop app</h2><p class="small muted">This prototype is a web page inside Claude, so a few parts of the design wait for a native or standalone app.</p>
