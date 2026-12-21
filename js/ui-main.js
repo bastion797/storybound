@@ -35,6 +35,31 @@ const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-hea
 const GRASS = (fill, edge) => `<svg viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="${fill}" stroke="${edge}" stroke-width="3" d="M2 98V60Q14 26 30 54Q42 14 62 46Q78 8 98 42Q114 20 130 50Q148 6 172 44Q188 24 204 52Q220 12 244 46Q260 28 276 54Q294 14 318 48Q334 22 350 52Q368 8 392 46Q408 26 424 54Q442 16 464 48Q480 24 496 52Q514 10 538 46Q554 26 570 54Q586 32 598 58V98Z"/></svg>`;
 // b = base line, from the near edge of the page (share of page depth); w = width (share of the spread); ar = height / width
 // One pop-up scene per setup question. Stand-ins use the current sticker art until the Round 3 papercraft pieces arrive.
+/* ---------- every tab opens as its own pop-up book (same paper engine as the opening) ----------
+   A small open book sits at the top of each tab page. Its pieces lie flat on the pages and stand up once the page has
+   turned, back row first. x = centre across the spread, b = base line (share of page depth from the near edge),
+   w = width (share of the spread), ar = height / width, g = empty space under the art's feet (share of its height).
+   Each piece must fit on the page when it lies flat: b * .62 + w * ar <= .62. */
+const TAB_BOOKS = {
+  board: [["intro-pop-morning", .5, .32, .56, .726], ["decor-banner", .27, .16, .2, 1, .03], ["minor-hare", .74, .14, .2, 1, .03], ["decor-pathStones", .5, .03, .22, 1, .06]],
+  potions: [["intro-pop-grove", .5, .32, .56, .73], ["decor-spiritShelf", .5, .15, .3, 1, .13], ["incense-burner", .23, .04, .18, 1, .03], ["minor-sprout", .77, .04, .18, 1, .03]],
+  map: [["map-pop-forest", .29, .36, .32, .945], ["map-pop-hills", .71, .36, .34, .758], ["decor-pathStones", .5, .17, .24, 1, .06], ["map-pop-flag", .72, .05, .17, 1.183], ["@avatar", .33, .03, .16, 1.25, .04]],
+  campfire: [["intro-pop-dusk", .5, .32, .56, .729], ["spirit-owl-young", .21, .14, .2, 1.25, .11], ["spirit-tortoise-young", .79, .14, .2, 1.25, .14], ["intro-pop-fire", .5, .04, .22, 1.072]],
+  tools: [["intro-pop-back", .5, .32, .56, .735], ["decor-studioEasel", .23, .14, .22, 1, .03], ["decor-libraryStatue", .78, .14, .2, 1, .03], ["decor-lantern", .5, .03, .18, 1, .03]],
+  you: [["camp-paper-hearthtree", .5, .34, .5, .761], ["decor-dawnBanner", .2, .16, .2, 1, .07], ["decor-moonBanner", .8, .16, .2, 1, .03], ["@avatar", .5, .04, .2, 1.25, .04]],
+  shop: [["decor-nightSky", .5, .3, .4, 1, .03], ["decor-rareVase", .2, .14, .17, 1, .03], ["decor-goldStatue", .8, .14, .2, 1, .03], ["chest-open", .5, .03, .22, 1, .03]],
+};
+function tabBook(stage, still) {
+  const list = TAB_BOOKS[stage]; if (!list || !hasArt("intro-book-page")) return "";
+  const outfit = () => { const a = (typeof OUTFITS !== "undefined" && OUTFITS[(S.look || {}).cls]) || "avatar-base"; return hasArt(a) ? a : "avatar-base"; };
+  const pcs = list.map(([n, x, b, w, ar, g = 0], i) => {
+    const file = n === "@avatar" ? outfit() : n; if (!hasArt(file)) return "";
+    const ww = b < .25 ? w * 1.2 : w; // the near pieces read a little larger
+    return `<div class="tb-pc" style="--x:${x};--b:${b};--w:${ww.toFixed(3)};--z:${((i + 1) * 0.4).toFixed(1)}px;--d:${(b > .25 ? 0 : b > .1 ? .1 : .2).toFixed(2)}s"><img src="art/${file}.webp" alt="" draggable="false"${g ? ` style="margin-bottom:-${(g * ar * 100).toFixed(1)}%"` : ""}></div>`;
+  }).join("");
+  const grass = `<div class="tb-pc tb-grass" style="--x:.5;--b:.012;--w:.94;--z:3px;--d:.24s">${GRASS("#2f8a3e", "#0f3a1e")}</div>`;
+  return `<div class="tb${still ? " up still" : ""}" aria-hidden="true"><div class="tb-book"><div class="tb-cover"></div><div class="tb-page l"></div><div class="tb-page r"></div>${pcs}${grass}</div></div>`;
+}
 const INTRO_SCENES = 4;
 /* drag the book (or tip the phone) and it leans a little, then settles back */
 const lean = { x: 0, y: 0, tx: 0, ty: 0, drag: null, raf: 0, last: 0 };

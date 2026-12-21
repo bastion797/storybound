@@ -1,11 +1,23 @@
 # Storybound — changelog
 
-## 2.0 preview 5.5 — The Storybook and the first courses (draft, Dec 21, 2026)
+## 2.0 preview 5.8 — The Storybook and the first courses (draft, Dec 21, 2026)
 - **Storybook** under You: three books whose pages open from things you already did in real life. *The Ember* (9 pages, from the lone ember to Thornwick village), *Star Tales* (a legend for each guardian, opened when it's Grown) and *The Star Road* (the endgame: a road of light to the Upper Grove that grows with your rank; name your own constellation at Transcendent).
 - A toast tells you when a new page opens. Locked pages show what opens them. Pages can be read aloud.
 - **Course shelf** has its first three courses: *Habits that stick*, *Sleep basics* and *Money foundations*, 4 lessons each with trials and flashcards, every fact linked to its source.
 - Lessons now show links and numbered lists.
 - All words live in story.json and content.json. Pages use existing art until the Round 4 story art arrives.
+
+## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
+- Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
+  - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
+  - **Potions:** the tree house, a shelf of glowing jars, incense and a sprout.
+  - **Map:** pines, hills, path stones, a flag and your traveler.
+  - **Campfire:** the dusk sky, Owl and Tortoise by the fire.
+  - **Tools:** the night camp, an easel, the library owl and a lantern.
+  - **You:** the hearth tree, dawn and moon banners, and you in your outfit.
+  - **Shop:** the star tent, a vase, a golden statue and an open chest.
+- Each tab's backdrop now shows as the room behind the book.
+- Built from art already in the app; no new images needed.
 
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
