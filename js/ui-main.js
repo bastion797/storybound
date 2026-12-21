@@ -28,6 +28,8 @@ function introRerender(act, arg) { // redraw in place after a tap, keeping focus
 const hasArt = (n) => typeof ART !== "undefined" && ART.includes(n);
 let introPlaying = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), introTimer = 0;
 const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-heart-talk" : "heart-ember"}.webp" alt="">`;
+// a dark paper hedge standing at the back edge of the book, like the cut-out bushes around a pop-up stage
+const BUSHES = `<svg viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="#06102e" stroke="#000" stroke-width="2" d="M0 100V62Q14 30 32 52Q44 18 66 44Q80 10 102 40Q118 22 134 48Q150 8 176 42Q192 26 206 50Q222 14 246 44Q262 30 278 52Q296 16 320 46Q336 24 352 50Q370 10 394 44Q410 28 426 52Q444 18 466 46Q482 26 498 50Q516 12 540 44Q556 28 572 54Q588 34 600 60V100Z"/></svg>`;
 function popLayer(cls, inner) { return `<div class="sb-pop ${cls}">${inner}</div>`; }
 function introStage() {
   const st = introState(); if (st.step > 0) introPlaying = false;
@@ -40,12 +42,12 @@ function introStage() {
   const bg = (n) => hasArt(n) ? ` style="background:url(art/${n}.webp) center / cover"` : "";
   return `<div class="sb-scene${introPlaying ? " play" : " open"}" aria-hidden="true" data-act="inSkipBook">
     <div class="sb-sky"${bg("intro-sky")}></div>
-    <div class="sb-book"><div class="sb-page sb-right"${bg("intro-book-page")}></div>
-      <div class="sb-pops">${popLayer("p1", back)}${trees}${popLayer("p2", tent)}${popLayer("p3", fire)}<div class="sb-heart">${heartFace()}</div></div>
-      <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div>
+    <div class="sb-cam"><div class="sb-book"><div class="sb-page sb-right"${bg("intro-book-page")}></div>
+      <div class="sb-pops">${popLayer("p0", BUSHES)}${popLayer("p1", back)}${trees}${popLayer("p2", tent)}${popLayer("p3", fire)}<div class="sb-heart">${heartFace()}</div></div>
+      <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div></div>
     ${introPlaying ? `<button class="sb-skip" data-act="inSkipBook">Skip</button>` : ""}</div>`;
 }
-function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 4300); }
+function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 4700); }
 function endIntroBook() {
   clearTimeout(introTimer); if (!introPlaying) return; introPlaying = false;
   const sc = $(".sb-scene"); if (sc) { sc.classList.remove("play"); sc.classList.add("open"); }

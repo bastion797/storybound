@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 4.5 — The book opens like a pop-up book (Dec 21, 2026)
+- Reworked the opening to match Sebastian's reference: the closed book drifts toward you and settles flat. Its cover turns over around the spine, and the camp unfolds off the pages as it turns. Then the camera moves in until the camp fills the view and the night sky comes up behind it. The Heart appears over the fire and asks the first question.
+- A dark paper hedge stands behind the book like the cut-out bushes on a pop-up stage.
+
 ## 2.0 preview 4.4 — Pop-up storybook (Dec 21, 2026)
 - **New intro:** a storybook drifts in through the night sky, its cover swings open, the camp folds up off the page in layers, and the Heart floats above the fire and asks the setup questions in a speech bubble. Tap anywhere or **Skip** to jump ahead. It plays once; later steps keep the open book.
 - **Page turns:** switching screens now turns the page (forward or back), and each screen's cards fold up off the page one after another.
