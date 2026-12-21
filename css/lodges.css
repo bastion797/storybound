@@ -54,7 +54,7 @@
 .circle-h { margin: 14px 2px 6px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .person { cursor: pointer; }
 .ember, .ember-img { flex: none; width: 34px; height: 34px; display: grid; place-items: center; font-size: 24px; }
-.ember.blaze { font-size: 28px; filter: drop-shadow(0 0 8px #ff8a2a); animation: flick 1.6s ease-in-out infinite; }
+.ember.blazing { font-size: 28px; filter: drop-shadow(0 0 8px #ff8a2a); animation: flick 1.6s ease-in-out infinite; }
 .ember.warm { filter: drop-shadow(0 0 4px #ff8a2a); }
 .ember.cool { font-size: 18px; filter: saturate(.5) brightness(.85); }
 .ember.ash { font-size: 14px; filter: grayscale(.8) brightness(.7); }
@@ -69,5 +69,5 @@
 .rumor { border-style: dashed; border-color: var(--gold); }
 .set-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .set.done { border-color: var(--gold); }
-@media (prefers-reduced-motion: reduce) { .tower i.cur, .ember.blaze { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tower i.cur, .ember.blazing { animation: none; } }
 .li.row > .btn.sm { white-space: nowrap; flex: none; }

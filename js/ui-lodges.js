@@ -207,14 +207,14 @@ const HALL = [[0, "Cold hall"], [25, "A few embers"], [50, "Warm hall"], [75, "B
 function ember(p) {
   if (!p.last) return { k: "unlit", name: "Not lit yet", ic: "🕯" };
   const r = dayDiff(p.last, clock.today()) / (p.cadence || 14);
-  return r <= 0.5 ? { k: "blaze", name: "Blazing", ic: "🔥" } : r <= 1 ? { k: "warm", name: "Warm", ic: "🔥" } : r <= 1.5 ? { k: "cool", name: "Cooling", ic: "🔥" } : { k: "ash", name: "Embers", ic: "🔥" };
+  return r <= 0.5 ? { k: "blazing", name: "Blazing", ic: "🔥" } : r <= 1 ? { k: "warm", name: "Warm", ic: "🔥" } : r <= 1.5 ? { k: "cool", name: "Cooling", ic: "🔥" } : { k: "ash", name: "Embers", ic: "🔥" };
 }
 const emberHtml = (p) => { const e = ember(p); return hasArt("ember-" + e.k) ? `<img class="ember-img" src="art/ember-${e.k}.webp" alt="${esc(e.name)}">` : `<span class="ember ${e.k}" title="${esc(e.name)}">${e.ic}</span>`; };
 const nextBday = (p) => { if (!p.birthday) return null; const t = clock.today(); let d = t.slice(0, 4) + "-" + p.birthday; if (d < t) d = (Number(t.slice(0, 4)) + 1) + "-" + p.birthday; return dayDiff(t, d); };
 function renderPeople(sub) {
   if (sub.id) return renderPerson(sub);
   const t = clock.today(), wk = weekKey(), P = S.people;
-  const warm = P.length ? Math.round((P.filter((p) => ["blaze", "warm"].includes(ember(p).k)).length / P.length) * 100) : 0;
+  const warm = P.length ? Math.round((P.filter((p) => ["blazing", "warm"].includes(ember(p).k)).length / P.length) * 100) : 0;
   const weekPeople = new Set(actLog().filter((e) => e.kind === "contact" && e.day >= wk).map((e) => e.ref)).size;
   const soon = P.map((p) => ({ p, n: nextBday(p) })).filter((x) => x.n != null && x.n <= 21).sort((a, b) => a.n - b.n);
   const due = (p) => (p.last ? dayDiff(p.last, t) / (p.cadence || 14) : 9);
