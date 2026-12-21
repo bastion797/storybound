@@ -1,5 +1,10 @@
 # Storybound — changelog
 
+## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
+- **The tabs share one pop-up book.** Switching tabs turns its page, just like the opening. The pieces fold flat, the page turns, then the new tab's pieces stand up and the menus below change.
+- **It turns like a real book.** Going forward (to the right in the tab bar, or deeper into a tool), the page turns from right to left. Going back, it turns from left to right. The tab order is Camp, Potions, Board, Map, Campfire, then Tools and You.
+- The whole screen no longer turns over when you switch tabs; the book above the menus does instead. Going to and from the camp still turns the full page.
+
 ## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
 - Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
   - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
