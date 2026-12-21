@@ -23,11 +23,42 @@ function introRerender(act, arg) { // redraw in place after a tap, keeping focus
   const c2 = $(".intro-card"); if (c2) c2.scrollTop = top; window.scrollTo(0, y);
   const b = $(`.intro [data-act="${act}"][data-arg="${CSS.escape(arg)}"]`); if (b) b.focus({ preventScroll: true });
 }
+/* ---------- the storybook: flies in, opens, the camp pops up, the Heart speaks ---------- */
+// Sebastian's own art replaces each stand-in as soon as a file with that name is in art/ (see the art brief, Round 3).
+const hasArt = (n) => typeof ART !== "undefined" && ART.includes(n);
+let introPlaying = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), introTimer = 0;
+const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-heart-talk" : "heart-ember"}.webp" alt="">`;
+function popLayer(cls, inner) { return `<div class="sb-pop ${cls}">${inner}</div>`; }
+function introStage() {
+  const st = introState(); if (st.step > 0) introPlaying = false;
+  const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`;
+  const back = hasArt("intro-pop-back") ? `<img src="art/intro-pop-back.webp" alt="">` : svg(`<image href="art/camp-clearing.webp" x="0" y="0" width="941" height="1672"/>`);
+  const tent = hasArt("intro-pop-tent") ? `<img src="art/intro-pop-tent.webp" alt="">` : svg(clImg("tent", "tent"));
+  const fire = hasArt("intro-pop-fire") ? `<img src="art/intro-pop-fire.webp" alt="">` : svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`);
+  const trees = hasArt("intro-pop-trees") ? popLayer("p15", `<img src="art/intro-pop-trees.webp" alt="">`) : "";
+  const cover = hasArt("intro-book-cover") ? `<img src="art/intro-book-cover.webp" alt=""><div class="sb-title on-art">Storybound</div>` : `<div class="sb-title"><small>the</small>Storybound<i></i></div>`;
+  const bg = (n) => hasArt(n) ? ` style="background:url(art/${n}.webp) center / cover"` : "";
+  return `<div class="sb-scene${introPlaying ? " play" : " open"}" aria-hidden="true" data-act="inSkipBook">
+    <div class="sb-sky"${bg("intro-sky")}></div>
+    <div class="sb-book"><div class="sb-page sb-right"${bg("intro-book-page")}></div>
+      <div class="sb-pops">${popLayer("p1", back)}${trees}${popLayer("p2", tent)}${popLayer("p3", fire)}<div class="sb-heart">${heartFace()}</div></div>
+      <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div>
+    ${introPlaying ? `<button class="sb-skip" data-act="inSkipBook">Skip</button>` : ""}</div>`;
+}
+function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 4300); }
+function endIntroBook() {
+  clearTimeout(introTimer); if (!introPlaying) return; introPlaying = false;
+  const sc = $(".sb-scene"); if (sc) { sc.classList.remove("play"); sc.classList.add("open"); }
+  const sk = $(".sb-skip"); if (sk) sk.remove();
+  const c = $(".intro-card.wait"); if (c) c.classList.remove("wait");
+  const f = $("#inName"); if (f && !introState().name) f.focus({ preventScroll: true });
+}
+ACT.inSkipBook = () => endIntroBook();
 function introCard(title, line, body, foot) {
   const st = introState(), enter = st.step !== introShownStep; introShownStep = st.step; introEnter = enter;
   const dots = INTRO_STEPS.map((_, i) => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("");
-  return `<div class="intro"><div class="intro-art" aria-hidden="true"></div>
-    <section class="intro-card${enter ? " enter" : ""}" aria-labelledby="inTitle"><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
+  return `<div class="intro">${introStage()}
+    <section class="intro-card${enter ? " enter" : ""}${introPlaying ? " wait" : ""}" aria-labelledby="inTitle"><div class="intro-speaker" aria-hidden="true">${heartFace()}<span>The Heart</span></div><div class="intro-top">${st.step > 0 ? `<button class="intro-back" data-act="inBack" aria-label="Back">‹ Back</button>` : "<span></span>"}<div class="intro-dots" aria-label="Step ${st.step + 1} of ${INTRO_STEPS.length}">${dots}</div><span class="intro-step">${st.step + 1} / ${INTRO_STEPS.length}</span></div>
       <h1 id="inTitle">${esc(title)}</h1>${line ? `<p class="intro-line">${esc(line)}</p>` : ""}${body}${foot || ""}</section></div>`;
 }
 function renderIntro() {
@@ -48,8 +79,10 @@ function renderIntro() {
   const card = $("#app .intro-card");
   if (card && !introEnter) { // same step: swap only the card's contents so nothing flashes or slides in again
     const tmp = document.createElement("div"); tmp.innerHTML = h; card.innerHTML = tmp.querySelector(".intro-card").innerHTML;
-  } else $("#app").innerHTML = h;
-  const f = $("#inName"); if (f && !st.name) f.focus({ preventScroll: true });
+  } else if (card && $("#app .sb-scene")) { // new step: keep the open book, slide in only the Heart's next question
+    const tmp = document.createElement("div"); tmp.innerHTML = h; card.replaceWith(tmp.querySelector(".intro-card"));
+  } else { $("#app").innerHTML = h; if (introPlaying) playIntroBook(); }
+  const f = $("#inName"); if (f && !st.name && !introPlaying) f.focus({ preventScroll: true });
 }
 const introGo = (d) => { const st = introState(); st.step = clamp(st.step + d, 0, INTRO_STEPS.length - 1); persist(); render(); window.scrollTo(0, 0); };
 ACT.inBack = () => introGo(-1);

@@ -1,5 +1,11 @@
 # Storybound — changelog
 
+## 2.0 preview 4.4 — Pop-up storybook (Dec 21, 2026)
+- **New intro:** a storybook drifts in through the night sky, its cover swings open, the camp folds up off the page in layers, and the Heart floats above the fire and asks the setup questions in a speech bubble. Tap anywhere or **Skip** to jump ahead. It plays once; later steps keep the open book.
+- **Page turns:** switching screens now turns the page (forward or back), and each screen's cards fold up off the page one after another.
+- Papercraft art from the Round 3 brief drops in by file name and replaces the stand-ins as it arrives.
+- Turned off automatically when the device asks for reduced motion.
+
 ## 2.0 preview 4.3 — Start over button (Dec 21, 2026)
 - **Settings → Your data → Start over** erases this device's save and takes you back to the intro, so you can see the fresh, empty start. It asks first, and you can export a copy before.
 - Fixed: Settings opened a "locked" screen instead of the settings page.

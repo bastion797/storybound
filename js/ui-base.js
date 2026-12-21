@@ -209,10 +209,26 @@ function render() {
   const notices = LOAD_ERR.length ? `<div class="notice">${esc(LOAD_ERR.join(" "))}</div>` : "";
   const dbg = clock.offset ? `<div class="notice">Debug clock: it's ${esc(fmtDay(clock.today()))} ${esc(fmtTime(clock.hhmm()))} in the app.</div>` : "";
   $("#app").innerHTML = notices + dbg + html;
+  pageTurn();
   afterRender();
   renderDebug();
   flushQueue();
   if (!nudged && Date.now() - sessionStart > 10 * 60000) { nudged = true; toast(msg("heart.session_nudge"), 6000); }
+}
+/* ---------- pop-up book feel: a page turns when the screen changes, then its cards fold up off the page ---------- */
+const TAB_ORDER = ["home", "today", "potions", "map", "log", "tools", "you"];
+let lastPage = null, turnTimer = 0;
+function pageTurn() {
+  const key = S.sub ? [S.tab, S.sub.tool, S.sub.id || ""].join("/") : String(S.tab);
+  if (lastPage === null || key === lastPage) { lastPage = key; return; }
+  const prev = lastPage; lastPage = key;
+  if (REDUCE || S.settings.pageTurns === false) return;
+  const depth = (k) => k.split("/").length, tabAt = (k) => TAB_ORDER.indexOf(k.split("/")[0]);
+  const fwd = depth(key) !== depth(prev) ? depth(key) > depth(prev) : tabAt(key) >= tabAt(prev);
+  // the camp is pinned to the screen, so it turns as its own page (turning #app would unpin it mid-turn)
+  const app = $("#camp") || $("#app"); app.classList.remove("turn-fwd", "turn-back"); void app.offsetWidth; app.classList.add(fwd ? "turn-fwd" : "turn-back");
+  [...app.querySelectorAll(".card")].slice(0, 8).forEach((c, i) => { c.classList.add("pop-up"); c.style.setProperty("--pd", `${0.18 + i * 0.06}s`); });
+  clearTimeout(turnTimer); turnTimer = setTimeout(() => app.classList.remove("turn-fwd", "turn-back"), 700);
 }
 const AFTER = [];
 function afterRender() { for (const f of AFTER) try { f(); } catch (e) { console.error(e); } }

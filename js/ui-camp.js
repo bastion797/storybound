@@ -168,7 +168,7 @@ const _open = ACT.open; ACT.open = (id) => { campSheet = null; planDraft = null;
 const cam = { x: 0, target: 0, start: null, raf: 0, last: 0 };
 function campFit() {
   const root = $("#camp"), board = $("#campBoard"); if (!root || !board) return;
-  const r = root.getBoundingClientRect(), wide = r.width / r.height > 0.8;
+  const r = { width: root.offsetWidth, height: root.offsetHeight }, wide = r.width / r.height > 0.8;
   // phones cover the screen, cropping more sky than ground on short screens; wide screens get a centered stage
   const sw = wide ? Math.min(r.width, r.height * 0.52) : r.width, s = Math.max(sw / CAMP_W, r.height / CAMP_H);
   const cut = Math.max(0, (CAMP_W * s - sw) / 2 / s);
@@ -195,7 +195,7 @@ AFTER.push(() => {
   if (!campMotion()) { cam.x = cam.target = 0; }
   campApply();
   const world = $("#campWorld");
-  world.onpointerdown = (e) => { if (!campMotion() || e.button > 0) return; cam.start = e.clientX; cam.w = root.getBoundingClientRect().width; cam.captured = false; campWake(); };
+  world.onpointerdown = (e) => { if (!campMotion() || e.button > 0) return; cam.start = e.clientX; cam.w = root.offsetWidth; cam.captured = false; campWake(); };
   world.onpointermove = (e) => {
     if (cam.start === null) return;
     // capture only once it's really a drag, so taps on the bear, egg and stars still click
