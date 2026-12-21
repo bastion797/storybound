@@ -142,6 +142,7 @@
 <script src="js/ui-library.js"></script>
 <script src="js/ui-day.js"></script>
 <script src="js/ui-camp.js"></script>
+<script src="js/link.js"></script>
 <script src="js/debug.js"></script>
 <script>
 "use strict";
@@ -157,6 +158,7 @@ async function boot() {
   noteOpen();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { noteOpen(); render(); } });
   render();
+  checkLink();
   loadCaps().then(() => render());
   requestAnimationFrame(avatarLoop);
   setInterval(() => { const a = document.activeElement; if (!document.hidden && !$("#ov") && !$("#full") && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render(); }, 60000);

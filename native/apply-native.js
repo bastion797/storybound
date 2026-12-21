@@ -25,4 +25,21 @@ if (fs.existsSync(icon)) for (const d of fs.readdirSync(res)) {
 const colors = path.join(res, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(colors)) fs.writeFileSync(colors, fs.readFileSync(colors, 'utf8').replace(/#[0-9A-Fa-f]{6}/, '#051652'));
 
+// 4. Littlespring link: a receiver for Littlespring's note and the SBLink plugin that hands it to the page
+const pkgDir = path.join(SRC, 'java', 'app', 'storybound');
+for (const f of fs.readdirSync(path.join(__dirname, 'android-src'))) fs.copyFileSync(path.join(__dirname, 'android-src', f), path.join(pkgDir, f));
+const ma = path.join(pkgDir, 'MainActivity.java');
+let a = fs.readFileSync(ma, 'utf8');
+if (!a.includes('LinkPlugin')) {
+  if (a.includes('super.onCreate(savedInstanceState);')) a = a.replace('super.onCreate(savedInstanceState);', 'registerPlugin(LinkPlugin.class);\n        super.onCreate(savedInstanceState);');
+  else a = a.replace(/public class MainActivity extends BridgeActivity \{\s*\}/, 'public class MainActivity extends BridgeActivity {\n    @Override\n    protected void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(LinkPlugin.class);\n        super.onCreate(savedInstanceState);\n    }\n}');
+  must(a.includes('registerPlugin(LinkPlugin.class)'), 'could not register LinkPlugin in MainActivity');
+  fs.writeFileSync(ma, a);
+}
+const mf = path.join(SRC, 'AndroidManifest.xml');
+let m = fs.readFileSync(mf, 'utf8');
+if (!m.includes('LinkReceiver')) m = m.replace('</application>', '    <receiver android:name=".LinkReceiver" android:exported="true"><intent-filter><action android:name="app.storybound.LITTLESPRING_NOTE" /></intent-filter></receiver>\n    </application>');
+must(m.includes('LinkReceiver'), 'could not add LinkReceiver to the manifest');
+fs.writeFileSync(mf, m);
+
 console.log('apply-native: version', vc, vn);

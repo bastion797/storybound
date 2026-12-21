@@ -49,6 +49,7 @@ SUB.postQuest = (d) => { const l = (d.label || "").trim(); if (!l) return; addQu
 SUB.brewPotion = (d) => {
   const l = (d.label || "").trim(); if (!l) return;
   const p = { id: "p" + uid(), label: l, cue: (d.cue || "").trim(), realm: d.realm || "order", xp: 15, time: d.time || "09:00" };
+  if (linkKindOf(d.ls)) p.ls = d.ls;
   S.rituals.push(p); togglePick("p:" + p.id); persist(); render(); toast(`New potion brewed: ${l}.`);
 };
 function noticeCard(k) {
@@ -206,10 +207,10 @@ ACT.editPotion = (id) => {
   const r = S.rituals.find((x) => x.id === id); if (!r) return;
   overlay(`<form data-sub="editPotion" class="col"><div class="px" style="font-size:18px">Label the bottle</div><input type="hidden" name="id" value="${id}">
     <input type="text" name="label" value="${esc(r.label)}" maxlength="80" required><input type="text" name="cue" value="${esc(r.cue || "")}" placeholder="When… I will…" maxlength="120">
-    <div class="row"><select name="realm">${realmOptions(r.realm)}</select><input type="time" name="time" value="${esc(r.time)}"></div>
+    <div class="row"><select name="realm">${realmOptions(r.realm)}</select><input type="time" name="time" value="${esc(r.time)}"></div>${linkSelect(r.ls || "")}
     <div class="row"><button type="button" class="btn ghost sm" data-act="pourOut" data-arg="${id}">Pour it out</button><span class="grow"></span><button type="button" class="btn ghost" data-act="ovClose">Cancel</button><button class="btn">Save</button></div></form>`);
 };
-SUB.editPotion = (d) => { const r = S.rituals.find((x) => x.id === d.id); if (!r) return; r.label = d.label.trim() || r.label; r.cue = (d.cue || "").trim(); r.realm = d.realm || r.realm; r.time = d.time || r.time; persist(); ACT.ovClose(); render(); };
+SUB.editPotion = (d) => { const r = S.rituals.find((x) => x.id === d.id); if (!r) return; r.label = d.label.trim() || r.label; r.cue = (d.cue || "").trim(); r.realm = d.realm || r.realm; r.time = d.time || r.time; if (linkOn()) r.ls = linkKindOf(d.ls); persist(); ACT.ovClose(); render(); };
 ACT.pourOut = async (id) => {
   const r = S.rituals.find((x) => x.id === id); if (!r) return;
   if (!(await confirmBox(`Pour out ${r.label}? Days you already took it keep their rewards.`, "Pour it out", "Keep it"))) return;
@@ -224,7 +225,7 @@ function potionBottle(r, slot) {
 }
 function potionRow(r) {
   const st = potionState(r), wk = potionWeek(r.id);
-  return `<div class="li row">${bottleArt(R(r.realm).color, st, 30)}<div class="grow"><div class="label">${esc(r.label)}</div><div class="small muted">${esc(R(r.realm).name)} · ${esc(fmtTime(r.time))}${st === "chosen" ? " · set out" : ""}</div>
+  return `<div class="li row">${bottleArt(R(r.realm).color, st, 30)}<div class="grow"><div class="label">${esc(r.label)}</div><div class="small muted">${esc(R(r.realm).name)} · ${esc(fmtTime(r.time))}${st === "chosen" ? " · set out" : ""} ${linkChip(r.ls)}</div>
     <div class="pweek" style="justify-content:flex-start" aria-label="Taken ${wk.filter(Boolean).length} of the last 7 days">${wk.map((x) => `<i class="${x ? "on" : ""}"></i>`).join("")}</div></div>
     ${st === "taken" ? `<button class="btn ghost sm" data-act="ritual" data-arg="${r.id}">Undo</button>` : `<button class="btn sm" data-act="drink" data-arg="${r.id}">Drink</button>`}<button class="btn ghost sm" data-act="editPotion" data-arg="${r.id}" aria-label="Edit ${esc(r.label)}">Edit</button></div>`;
 }
@@ -238,5 +239,5 @@ function renderCabinet() {
     ${rs.length ? `<h2>Labels</h2><div class="card list">${rs.map(potionRow).join("")}</div>` : ""}
     ${ideasCard("potions", "Potion ideas", (x) => S.rituals.some((r) => r.label.toLowerCase() === x.label.toLowerCase()), (x) => x.label, 6, (x) => (chosenRealms().slice(0, 3).includes(x.realm) ? 0 : 1))}
     <h2>Brew a new potion</h2><form class="card col" data-sub="brewPotion"><input type="text" name="label" placeholder="e.g. Ten pages before bed" maxlength="80" required>
-      <input type="text" name="cue" placeholder="When… I will… (optional, helps it stick)" maxlength="120"><div class="row"><select name="realm" aria-label="Realm">${realmOptions("order")}</select><input type="time" name="time" value="09:00" aria-label="Usual time"><span class="grow"></span><button class="btn">Brew</button></div></form>${ver()}`;
+      <input type="text" name="cue" placeholder="When… I will… (optional, helps it stick)" maxlength="120"><div class="row"><select name="realm" aria-label="Realm">${realmOptions("order")}</select><input type="time" name="time" value="09:00" aria-label="Usual time"><span class="grow"></span><button class="btn">Brew</button></div>${linkSelect()}</form>${ver()}`;
 }

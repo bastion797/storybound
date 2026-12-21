@@ -31,6 +31,7 @@ function renderDebug() {
     <div class="row">${["06:45", "12:30", "15:30", "18:30", "20:30", "21:50", "23:30"].map((t) => `<button class="btn ghost sm" data-act="dbgAt" data-arg="${t}">${t}</button>`).join("")}</div>
     <label class="row"><input type="checkbox" data-chg="dbgNight" ${S.nightLockOff ? "" : "checked"}> Night lock on (${nightLocked() ? "locked" : "open"})</label>
     <h3>Realm</h3><div class="row"><select data-chg="dbgRealm">${REALM_IDS().map((k) => `<option value="${k}" ${k === dbgRealm ? "selected" : ""}>${esc(R(k).name)}</option>`).join("")}</select><span class="muted">${lifetimeEssence(dbgRealm)} es · ${S.nests[dbgRealm] ? "nest t" + (S.tiers[dbgRealm] || 1) : "no nest"} · ${g ? guardianStage(dbgRealm).name : "no guardian"}</span></div>
+    <div class="row"><span class="small">Littlespring note:</span><button class="btn ghost sm" data-act="dbgLs" data-arg="workout">workout</button><button class="btn ghost sm" data-act="dbgLs" data-arg="sleep">sleep</button><button class="btn ghost sm" data-act="dbgLs" data-arg="cook">cooked</button></div>
     <div class="row"><button class="btn ghost sm" data-act="dbgEss" data-arg="50">+50 es</button><button class="btn ghost sm" data-act="dbgEss" data-arg="500">+500 es</button><button class="btn ghost sm" data-act="dbgNest" ${S.nests[dbgRealm] ? "disabled" : ""}>Nest</button><button class="btn ghost sm" data-act="dbgEgg" ${g ? "disabled" : ""}>Egg</button><button class="btn sm" data-act="dbgGrow" ${g && nx ? "" : "disabled"}>${g && nx ? "→ " + nx.name : "Grow"}</button></div>
     <div class="row"><button class="btn ghost sm" data-act="dbgIncense">Fill incense</button><span class="muted">${Math.min(incenseNow(), incenseCap())}/${incenseCap()} · ${incenseStatus()}</span></div>
     <h3>Give</h3><div class="row"><button class="btn ghost sm" data-act="dbgXP" data-arg="250">+250 XP</button><button class="btn ghost sm" data-act="dbgLevel">Level up</button><button class="btn ghost sm" data-act="dbgGold">+500 gold</button><button class="btn ghost sm" data-act="dbgShards">+5 shards</button><button class="btn ghost sm" data-act="dbgChest">+1 chest</button></div>
@@ -80,3 +81,15 @@ Object.assign(ACT, {
 CHG.dbgNight = (v, el) => { S.nightLockOff = !el.checked; persist(); render(); };
 CHG.dbgRealm = (v) => { dbgRealm = v; renderDebug(); };
 CHG.dbgQuiet = (v, el) => { S.settings.quietMode = el.checked; persist(); render(); };
+
+/* pretend Littlespring wrote today's note (web only; Android reads the native copy) */
+ACT.dbgLs = (k) => {
+  let n = null; try { n = JSON.parse(localStorage.getItem(LINK_KEY) || "null"); } catch (e) {}
+  if (!n || n.v !== 1) n = { v: 1, at: 0, days: {} };
+  const d = clock.today(), f = (n.days[d] = n.days[d] || { workout: [], sleep: null, cook: [] });
+  if (k === "workout") f.workout.push({ id: "dbg" + uid(), n: "Test workout", m: 30 });
+  if (k === "sleep") f.sleep = { h: 7.5, bed: "23:00", wake: "06:30" };
+  if (k === "cook") f.cook.push("Test recipe");
+  n.at = Date.now(); localStorage.setItem(LINK_KEY, JSON.stringify(n));
+  if (!linkOn()) toast("Saved the note. Turn on the Littlespring link in Settings to read it."); else checkLink();
+};
