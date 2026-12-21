@@ -1,6 +1,6 @@
 {
- "version": "2.0 preview 5.8",
- "build": "ccaa40b79f",
+ "version": "2.0 preview 6.4",
+ "build": "771ce93baf",
  "minShell": 0,
  "apk": "https://github.com/bastion797/storybound/releases/latest/download/Storybound.apk"
 }
