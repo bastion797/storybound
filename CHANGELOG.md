@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 4.3 — Start over button (Dec 21, 2026)
+- **Settings → Your data → Start over** erases this device's save and takes you back to the intro, so you can see the fresh, empty start. It asks first, and you can export a copy before.
+- Fixed: Settings opened a "locked" screen instead of the settings page.
+
 ## 2.0 preview 4.2 — Ideas in every area (Dec 21, 2026)
 - Everything starts empty, but each area now has a suggestions card you can tap to add from. It covers potion ideas (your focus realms first), budget categories, savings goals, treats for the reward shop, campaigns with ready-made milestones, and grocery staples. Tap **More ideas** to see others. The quest board's suggestions and the map's suggested roads were already there.
 

@@ -177,7 +177,7 @@ function renderNav() {
   nav.innerHTML = TABS.map((t) => (t ? `<button data-act="tab" data-arg="${t.id}" class="${S.tab === t.id && !S.sub ? "on" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICON[t.id]}</svg><span>${esc(t.label)}</span>${t.id === "log" && pend ? `<b class="dot" aria-label="${pend} waiting"></b>` : ""}</button>` : `<button class="cap" data-act="capture" aria-label="Quick capture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`)).join("");
 }
 ACT.tab = (id) => { S.tab = id; S.sub = null; persist(); render(); window.scrollTo(0, 0); };
-ACT.open = (id) => { if (!toolUnlocked(id)) { S.sub = { tool: "locked", id }; } else S.sub = { tool: id }; persist(); render(); window.scrollTo(0, 0); };
+ACT.open = (id) => { if (TOOL(id) && !toolUnlocked(id)) { S.sub = { tool: "locked", id }; } else S.sub = { tool: id }; persist(); render(); window.scrollTo(0, 0); };
 ACT.back = () => { if (S.sub && S.sub.parent) S.sub = S.sub.parent; else S.sub = null; persist(); render(); window.scrollTo(0, 0); };
 ACT.skip = (id) => { S.unlocks[id] = true; S.sub = { tool: id }; persist(); render(); };
 let verTaps = 0, verTimer = null;
