@@ -1,5 +1,8 @@
 # Storybound — changelog
 
+## 2.0 preview 4.2 — Ideas in every area (Dec 21, 2026)
+- Everything starts empty, but each area now has a suggestions card you can tap to add from. It covers potion ideas (your focus realms first), budget categories, savings goals, treats for the reward shop, campaigns with ready-made milestones, and grocery staples. Tap **More ideas** to see others. The quest board's suggestions and the map's suggested roads were already there.
+
 ## 2.0 preview 4.1 — Empty start, Android updates itself (Dec 21, 2026)
 - **New players start with an empty camp.** No sample potions, quests, budget categories or treasury rewards. You add your own. Built-in actions such as "I cooked tonight" in the kitchen still work.
 - **The Android app now loads its code from the website,** so every update arrives the next time you open it, with no APK to install. It keeps an offline copy after the first launch. If it has never connected, it shows a "Try again" page. An "Update" bar appears only if the Android shell itself ever needs replacing.

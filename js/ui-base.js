@@ -35,6 +35,18 @@ function artFor(name) {
 let FORM_PREVIEW = false; // true only while the form picker is drawing its choices
 const artSrc = (name) => { const a = artFor(name); return a ? `art/${a}.webp` : null; };
 const ph = (name, w, h, scale = 1, extra = "") => artFor(name) ? `<img class="art" src="${artSrc(name)}" alt="" style="width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;${extra}">` : `<div class="ph" style="width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;${extra}" title="${esc(name)}">${esc(name)}<br>${w}×${h}</div>`;
+/* ---------- suggestions: every area starts empty, with ideas you can tap to add ---------- */
+const IDEA_OFF = {}, IDEA_USE = {};
+function ideasCard(kind, title, have, label, n = 6, order) {
+  let left = ((C.ideas || {})[kind] || []).map((x, i) => [x, i]).filter(([x]) => !have(x));
+  if (order) left = left.sort((a, b) => order(a[0]) - order(b[0]));
+  if (!left.length) return "";
+  const off = (IDEA_OFF[kind] || 0) % left.length, show = [...left.slice(off), ...left.slice(0, off)].slice(0, n);
+  return `<div class="card ideas"><div class="row"><b class="grow">${esc(title)}</b>${left.length > n ? `<button class="btn ghost sm" data-act="moreIdeas" data-arg="${kind}">More ideas</button>` : ""}</div>
+    <div class="idea-chips">${show.map(([x, i]) => `<button class="idea" data-act="useIdea" data-arg="${kind}|${i}">＋ ${esc(label(x))}</button>`).join("")}</div></div>`;
+}
+ACT.moreIdeas = (k) => { IDEA_OFF[k] = (IDEA_OFF[k] || 0) + 6; render(); };
+ACT.useIdea = (a) => { const [k, i] = a.split("|"), x = ((C.ideas || {})[k] || [])[Number(i)]; if (!x || !IDEA_USE[k]) return; IDEA_USE[k](x); persist(); render(); };
 const chip = (t, cls = "") => `<span class="chip ${cls}">${esc(t)}</span>`;
 const bar = (pct, cls = "") => `<div class="bar ${cls}"><i style="width:${clamp(Math.round(pct), 0, 100)}%"></i></div>`;
 const realmChip = (r) => (r ? `<span class="chip" style="border-color:${R(r).color}88">${esc(R(r).name)}</span>` : chip("tiny step"));

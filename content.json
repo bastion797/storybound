@@ -2368,5 +2368,277 @@
   }
  ],
  "courses": [],
- "_readme_courses": "Pre-written Library courses. Each: {\"id\",\"title\",\"tagline\",\"level\",\"units\":[{\"title\",\"lessons\":[{\"title\",\"objective\",\"content\": markdown,\"quiz\":{\"questions\":[{\"q\",\"options\":[4],\"answer\": index,\"why\"}],\"cards\":[{\"front\",\"back\"}]}}]}]}. Only add content you have reviewed and sourced."
+ "_readme_courses": "Pre-written Library courses. Each: {\"id\",\"title\",\"tagline\",\"level\",\"units\":[{\"title\",\"lessons\":[{\"title\",\"objective\",\"content\": markdown,\"quiz\":{\"questions\":[{\"q\",\"options\":[4],\"answer\": index,\"why\"}],\"cards\":[{\"front\",\"back\"}]}}]}]}. Only add content you have reviewed and sourced.",
+ "_readme_ideas": "Suggestions shown in each area so a new player starts empty but never stuck. Tapping one adds it; nothing is added on its own.",
+ "ideas": {
+  "potions": [
+   {
+    "label": "Up by 7 AM",
+    "cue": "When my alarm rings, I get up and open the curtains.",
+    "realm": "rest",
+    "time": "07:00"
+   },
+   {
+    "label": "Glass of water first thing",
+    "cue": "When I get up, I drink a full glass of water before coffee.",
+    "realm": "nourish",
+    "time": "07:05"
+   },
+   {
+    "label": "Make the bed",
+    "cue": "After I get up, I make the bed.",
+    "realm": "order",
+    "time": "07:10"
+   },
+   {
+    "label": "Morning stretch",
+    "cue": "After the bed is made, I stretch for 5 minutes.",
+    "realm": "body",
+    "time": "07:15"
+   },
+   {
+    "label": "Plan the day",
+    "cue": "With my first coffee, I pick today's three quests.",
+    "realm": "order",
+    "time": "07:30"
+   },
+   {
+    "label": "Workday walk",
+    "cue": "After lunch, I walk for 15 minutes.",
+    "realm": "body",
+    "time": "12:30"
+   },
+   {
+    "label": "Ten pages",
+    "cue": "On the bus or at lunch, I read ten pages.",
+    "realm": "mind",
+    "time": "12:45"
+   },
+   {
+    "label": "Gym after work",
+    "cue": "After work, I go to the gym.",
+    "realm": "body",
+    "time": "17:30"
+   },
+   {
+    "label": "Cook dinner at home",
+    "cue": "When I get home, I start dinner before opening my phone.",
+    "realm": "nourish",
+    "time": "18:30"
+   },
+   {
+    "label": "Eat a vegetable with dinner",
+    "cue": "When I plate dinner, I add something green.",
+    "realm": "nourish",
+    "time": "18:45"
+   },
+   {
+    "label": "Message a friend",
+    "cue": "After dinner, I send one message to someone I miss.",
+    "realm": "kin",
+    "time": "19:30"
+   },
+   {
+    "label": "Practise a language",
+    "cue": "After dinner, I do one short lesson.",
+    "realm": "voices",
+    "time": "20:00"
+   },
+   {
+    "label": "Draw or play for 15 minutes",
+    "cue": "After the dishes, I make something for 15 minutes.",
+    "realm": "craft",
+    "time": "20:15"
+   },
+   {
+    "label": "Log today's spending",
+    "cue": "Before bed, I write down what I spent today.",
+    "realm": "wealth",
+    "time": "21:00"
+   },
+   {
+    "label": "Tidy for 10 minutes",
+    "cue": "At 9 PM, I tidy one surface for 10 minutes.",
+    "realm": "order",
+    "time": "21:00"
+   },
+   {
+    "label": "Three good things",
+    "cue": "When I get into bed, I write three good things from today.",
+    "realm": "inner",
+    "time": "21:45"
+   },
+   {
+    "label": "Screens off by 10 PM",
+    "cue": "At 10 PM, I put my phone on the charger outside the bedroom.",
+    "realm": "rest",
+    "time": "22:00"
+   },
+   {
+    "label": "Journal 10 minutes",
+    "cue": "After screens off, I journal for 10 minutes.",
+    "realm": "order",
+    "time": "22:05"
+   },
+   {
+    "label": "Two minutes of breathing",
+    "cue": "When I sit on the bed, I breathe slowly for two minutes.",
+    "realm": "inner",
+    "time": "22:10"
+   },
+   {
+    "label": "Step outside",
+    "cue": "Before work, I step outside for five minutes of daylight.",
+    "realm": "wander",
+    "time": "08:00"
+   }
+  ],
+  "budget": [
+   {
+    "name": "Groceries",
+    "limit": 400
+   },
+   {
+    "name": "Eating out",
+    "limit": 150
+   },
+   {
+    "name": "Fun",
+    "limit": 150
+   },
+   {
+    "name": "Transport",
+    "limit": 120
+   },
+   {
+    "name": "Bills",
+    "limit": 300
+   },
+   {
+    "name": "Gifts",
+    "limit": 50
+   },
+   {
+    "name": "Health",
+    "limit": 80
+   },
+   {
+    "name": "Other",
+    "limit": 100
+   }
+  ],
+  "savings": [
+   {
+    "name": "Emergency fund",
+    "target": 1000
+   },
+   {
+    "name": "A trip",
+    "target": 1500
+   },
+   {
+    "name": "New laptop",
+    "target": 1200
+   },
+   {
+    "name": "Holiday gifts",
+    "target": 300
+   }
+  ],
+  "rewards": [
+   {
+    "name": "Movie night",
+    "price": 300
+   },
+   {
+    "name": "Fancy coffee",
+    "price": 120
+   },
+   {
+    "name": "A new book",
+    "price": 500
+   },
+   {
+    "name": "Takeout night",
+    "price": 600
+   },
+   {
+    "name": "A day trip",
+    "price": 1500
+   },
+   {
+    "name": "New game",
+    "price": 2000
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Plan a trip",
+    "realm": "wander",
+    "milestones": [
+     "Pick where and when",
+     "Set a budget",
+     "Book travel",
+     "Book a place to stay",
+     "Make a rough plan for each day"
+    ]
+   },
+   {
+    "name": "Clear out the closet",
+    "realm": "order",
+    "milestones": [
+     "Empty one shelf",
+     "Sort keep, donate, toss",
+     "Drop off the donations",
+     "Put everything back neatly"
+    ]
+   },
+   {
+    "name": "Run a 5K",
+    "realm": "body",
+    "milestones": [
+     "Walk-run 20 minutes, three times",
+     "Run 1 km without stopping",
+     "Run 3 km",
+     "Sign up for a race",
+     "Run the 5K"
+    ]
+   },
+   {
+    "name": "Finish a creative project",
+    "realm": "craft",
+    "milestones": [
+     "Decide what done looks like",
+     "Make a rough first version",
+     "Finish the middle",
+     "Polish it",
+     "Share it with someone"
+    ]
+   },
+   {
+    "name": "Build an emergency fund",
+    "realm": "wealth",
+    "milestones": [
+     "Open a separate savings account",
+     "Save the first 100",
+     "Save one month of rent",
+     "Save three months of costs"
+    ]
+   }
+  ],
+  "groceries": [
+   "Eggs",
+   "Rice",
+   "Oats",
+   "Bananas",
+   "Spinach",
+   "Chicken",
+   "Beans",
+   "Yogurt",
+   "Bread",
+   "Onions",
+   "Garlic",
+   "Frozen vegetables"
+  ]
+ }
 }

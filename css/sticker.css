@@ -249,3 +249,8 @@ body.intro-mode #app { max-width: none; padding: 0; margin: 0; }
 .avatar-st .aura { inset: -14%; width: 128%; height: 128%; top: auto; bottom: -6%; }
 .camp-sheet .card .btn.ghost { color: var(--ivory); border-color: #6476b1; }
 .camp .foot-row .look { padding: 13px 10px; }
+/* suggestion chips */
+.ideas { margin: 10px 0; }
+.idea-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.idea { background: #12235f; color: var(--ivory); border: 2px dashed #6476b1; border-radius: 14px; padding: 7px 11px; font: 700 13px var(--head); cursor: pointer; }
+.idea:hover, .idea:focus-visible { border-style: solid; border-color: var(--gold); }

@@ -211,6 +211,7 @@ ACT.pourOut = async (id) => {
   S.rituals = S.rituals.filter((x) => x.id !== id); for (const d of Object.keys(S.plans)) S.plans[d].picks = S.plans[d].picks.filter((k) => k !== "p:" + id); persist(); render();
 };
 const SHELF_Y = [33.8, 48.8, 63.2, 77.9]; // where the shelves are in potion-cabinet art, % from the top
+IDEA_USE.potions = (x) => { S.rituals.push({ id: "p" + uid(), label: x.label, cue: x.cue, realm: S.realms[x.realm] ? x.realm : "order", xp: 15, time: x.time }); toast(`Brewed: ${x.label}. Tap its bottle to set it out.`); };
 function potionState(r) { return ritualEntry(r.id) ? "taken" : isPicked("p:" + r.id) ? "chosen" : "rest"; }
 function potionBottle(r, slot) {
   const st = potionState(r), row = Math.floor(slot / 3), col = slot % 3;
@@ -230,6 +231,7 @@ function renderCabinet() {
     ${(cabs.length ? cabs : [[]]).map((c) => `<div class="cabinet-art">${c.map(potionBottle).join("")}${c.length ? "" : `<div class="cab-empty">The cabinet is empty. Brew your first potion below.</div>`}</div>`).join("")}
     <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="chooseAllPotions">Set out every potion</button><span class="grow"></span><button class="btn sm" data-act="tab" data-arg="today">To the quest board</button></div>
     ${rs.length ? `<h2>Labels</h2><div class="card list">${rs.map(potionRow).join("")}</div>` : ""}
+    ${ideasCard("potions", "Potion ideas", (x) => S.rituals.some((r) => r.label.toLowerCase() === x.label.toLowerCase()), (x) => x.label, 6, (x) => (chosenRealms().slice(0, 3).includes(x.realm) ? 0 : 1))}
     <h2>Brew a new potion</h2><form class="card col" data-sub="brewPotion"><input type="text" name="label" placeholder="e.g. Ten pages before bed" maxlength="80" required>
       <input type="text" name="cue" placeholder="When… I will… (optional, helps it stick)" maxlength="120"><div class="row"><select name="realm" aria-label="Realm">${realmOptions("order")}</select><input type="time" name="time" value="09:00" aria-label="Usual time"><span class="grow"></span><button class="btn">Brew</button></div></form>${ver()}`;
 }
