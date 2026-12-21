@@ -208,8 +208,9 @@ function render() {
   } catch (e) { console.error(e); html = `<div class="notice">Something broke on this screen: ${esc(e.message)}</div>${back()}${ver()}`; }
   const notices = LOAD_ERR.length ? `<div class="notice">${esc(LOAD_ERR.join(" "))}</div>` : "";
   const dbg = clock.offset ? `<div class="notice">Debug clock: it's ${esc(fmtDay(clock.today()))} ${esc(fmtTime(clock.hhmm()))} in the app.</div>` : "";
+  const leaf = pageLeaf();
   $("#app").innerHTML = notices + dbg + html;
-  pageTurn();
+  pageTurn(leaf);
   afterRender();
   renderDebug();
   flushQueue();
@@ -218,17 +219,36 @@ function render() {
 /* ---------- pop-up book feel: a page turns when the screen changes, then its cards fold up off the page ---------- */
 const TAB_ORDER = ["home", "today", "potions", "map", "log", "tools", "you"];
 let lastPage = null, turnTimer = 0;
-function pageTurn() {
-  const key = S.sub ? [S.tab, S.sub.tool, S.sub.id || ""].join("/") : String(S.tab);
-  if (lastPage === null || key === lastPage) { lastPage = key; return; }
+const pageKey = () => S.sub ? [S.tab, S.sub.tool, S.sub.id || ""].join("/") : String(S.tab);
+const turnsOn = () => !REDUCE && S.settings.pageTurns !== false;
+// Before a new screen is drawn, the old one is kept as a real page: it stays on top and turns over to reveal the new one.
+function pageLeaf() {
+  const key = pageKey(), app = $("#app");
+  if (lastPage === null || key === lastPage || !turnsOn() || !app || !app.firstElementChild) return null;
+  document.querySelectorAll(".page-leaf").forEach((e) => e.remove());
+  const r = app.getBoundingClientRect(), leaf = app;
+  leaf.removeAttribute("id"); leaf.classList.add("page-leaf");
+  const fresh = document.createElement("div"); fresh.id = "app"; fresh.className = "wrap"; leaf.parentNode.insertBefore(fresh, leaf);
+  leaf.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+  const top = Math.max(0, r.top), nav = $("#tabs"), navH = nav && !nav.hidden ? nav.offsetHeight : 0;
+  Object.assign(leaf.style, { top: `${top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${innerHeight - top - navH}px` });
+  if (r.top < 0) leaf.firstElementChild.style.marginTop = `${r.top}px`;
+  leaf.setAttribute("aria-hidden", "true"); leaf.inert = true;
+  return leaf;
+}
+function pageTurn(leaf) {
+  const key = pageKey();
+  if (lastPage === null || key === lastPage) { lastPage = key; if (leaf) leaf.remove(); return; }
   const prev = lastPage; lastPage = key;
-  if (REDUCE || S.settings.pageTurns === false) return;
+  if (!turnsOn()) { if (leaf) leaf.remove(); return; }
   const depth = (k) => k.split("/").length, tabAt = (k) => TAB_ORDER.indexOf(k.split("/")[0]);
   const fwd = depth(key) !== depth(prev) ? depth(key) > depth(prev) : tabAt(key) >= tabAt(prev);
-  // the camp is pinned to the screen, so it turns as its own page (turning #app would unpin it mid-turn)
-  const app = $("#camp") || $("#app"); app.classList.remove("turn-fwd", "turn-back"); void app.offsetWidth; app.classList.add(fwd ? "turn-fwd" : "turn-back");
-  [...app.querySelectorAll(".card")].slice(0, 8).forEach((c, i) => { c.classList.add("pop-up"); c.style.setProperty("--pd", `${0.18 + i * 0.06}s`); });
-  clearTimeout(turnTimer); turnTimer = setTimeout(() => app.classList.remove("turn-fwd", "turn-back"), 700);
+  if (leaf) { leaf.classList.add(fwd ? "fwd" : "back"); setTimeout(() => leaf.remove(), 900); }
+  // the new page's pieces fold up off the paper once the old page is out of the way
+  const app = $("#app"), heroes = [...app.querySelectorAll(".cabinet-art, svg.parchment, .board-head, img.art")].slice(0, 2);
+  heroes.forEach((h) => h.classList.add("pop-hero"));
+  [...app.querySelectorAll(".card")].filter((c) => !c.classList.contains("pop-hero")).slice(0, 8).forEach((c, i) => { c.classList.add("pop-up"); c.style.setProperty("--pd", `${0.42 + i * 0.06}s`); });
+  const camp = $("#camp"); if (camp) { camp.classList.add("camp-unfold"); setTimeout(() => camp.classList.remove("camp-unfold"), 1800); }
 }
 const AFTER = [];
 function afterRender() { for (const f of AFTER) try { f(); } catch (e) { console.error(e); } }

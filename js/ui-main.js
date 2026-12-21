@@ -34,33 +34,70 @@ const heartFace = () => `<img src="art/${hasArt("intro-heart-talk") ? "intro-hea
 // paper grass and hedges: a scalloped strip cut from one sheet
 const GRASS = (fill, edge) => `<svg viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="${fill}" stroke="${edge}" stroke-width="3" d="M2 98V60Q14 26 30 54Q42 14 62 46Q78 8 98 42Q114 20 130 50Q148 6 172 44Q188 24 204 52Q220 12 244 46Q260 28 276 54Q294 14 318 48Q334 22 350 52Q368 8 392 46Q408 26 424 54Q442 16 464 48Q480 24 496 52Q514 10 538 46Q554 26 570 54Q586 32 598 58V98Z"/></svg>`;
 // b = base line, from the near edge of the page (share of page depth); w = width (share of the spread); ar = height / width
-function introPieces() {
+// One pop-up scene per setup question. Stand-ins use the current sticker art until the Round 3 papercraft pieces arrive.
+const INTRO_SCENES = 4;
+function introPieces(k) {
+  const crop = (file) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet"><image href="art/${file}.webp" x="0" y="0" width="941" height="1672"/></svg>`;
   const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp" alt="">`;
-  return [
-    { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") },
-    { id: "back", b: .3, w: .62, ar: .9, html: hasArt("intro-pop-back") ? img("intro-pop-back") : svg(`<image href="art/camp-clearing.webp" x="0" y="0" width="941" height="1672"/>`) },
-    hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .9, ar: .62, html: img("intro-pop-trees") } : null,
-    { id: "tent", b: .16, w: .56, ar: .95, html: hasArt("intro-pop-tent") ? img("intro-pop-tent") : svg(clImg("tent", "tent")) },
-    { id: "fire", b: .06, w: .5, ar: .95, html: hasArt("intro-pop-fire") ? img("intro-pop-fire") : svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`) },
-    { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") },
-  ].filter(Boolean);
+  const art = (n, fb) => hasArt(n) ? img(n) : fb;
+  const row = (w, h, items) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet">${items.map(([f, x, y, iw, ih]) => `<image href="art/${f}.webp" x="${x}" y="${y}" width="${iw}" height="${ih}"/>`).join("")}</svg>`;
+  const hedge = { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") }, grass = { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") };
+  const scenes = [
+    [hedge, // 0 · name: the camp
+      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-back", crop("camp-clearing")) },
+      hasArt("intro-pop-trees") ? { id: "trees", b: .22, w: .9, ar: .62, html: img("intro-pop-trees") } : null,
+      { id: "tent", b: .16, w: .56, ar: .95, html: art("intro-pop-tent", svg(clImg("tent", "tent"))) },
+      { id: "fire", b: .06, w: .5, ar: .95, html: art("intro-pop-fire", svg(`${clImg("fire-logs", "logs")}<g class="cl-flames">${clImg("flames", "flames")}</g>`)) }, grass],
+    [hedge, // 1 · focus: guardian eggs waiting in the clearing
+      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-grove", crop("camp-clearing-tree")) },
+      { id: "eggs2", b: .24, w: .45, ar: .39, html: art("intro-pop-eggs-back", row(330, 130, [["spirit-owl-star-egg", 0, 5, 100, 125], ["spirit-moth-star-egg", 115, 0, 100, 125], ["spirit-koi-star-egg", 230, 5, 100, 125]])) },
+      { id: "eggs1", b: .1, w: .7, ar: .3, html: art("intro-pop-eggs-front", row(440, 132, [["spirit-bear-star-egg", 0, 7, 100, 125], ["spirit-stag-star-egg", 112, 0, 100, 125], ["spirit-kitsune-star-egg", 228, 0, 100, 125], ["spirit-wolves-star-egg", 340, 7, 100, 125]])) }, grass],
+    [hedge, // 2 · rhythm: dusk, the moon and a sleepy moth
+      { id: "back", b: .3, w: .78, ar: .56, html: art("intro-pop-dusk", `<svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice"><image href="art/campfire-evening.webp" x="0" y="0" width="1200" height="675"/></svg>`) },
+      { id: "sky", b: .2, w: .9, ar: .42, html: art("intro-pop-moon", row(900, 380, [["quiet-moon", 30, 0, 200, 200], ["night-moth-sleep", 690, 60, 180, 180]])) }, grass],
+    [hedge, // 3 · energy: the Iron Bear warming up by the fire
+      { id: "back", b: .3, w: .62, ar: .9, html: art("intro-pop-morning", crop("camp-clearing-sapling")) },
+      { id: "friends", b: .08, w: .8, ar: .55, html: art("intro-pop-bear", row(800, 440, [["spirit-bear-young", 0, 40, 320, 400], ["camp-fire-logs", 430, 330, 300, 123], ["camp-flames", 490, 90, 190, 266]])) }, grass],
+  ];
+  return scenes[k].filter(Boolean);
 }
-function introHalf(pc, side, i) {
-  return `<div class="sb-half ${side} pc-${pc.id}" style="--b:${pc.b};--pw:${pc.w};--ar:${pc.ar};--z:${i + 1}"><div class="sb-art">${pc.html}</div></div>`;
+// Leaves stack in thin layers; a scene's right halves ride on the front of the next leaf (the last scene's on the bottom page)
+// and its left halves on the back of its own leaf. dz sinks the half on the taller stack so both halves meet at the spine.
+const LEAF_RZ = (j) => j >= INTRO_SCENES ? 0 : (5 - j) * 1.5, LEAF_LZ = (j) => 2 + j * 1.5;
+function introHalf(pc, side, i, k) {
+  const d = LEAF_LZ(k) - LEAF_RZ(k + 1), dz = side === "r" ? Math.min(0, d) : Math.max(0, d);
+  return `<div class="sb-half ${side} s${k} pc-${pc.id}${introState().step === k ? " up" : ""}" style="--b:${pc.b};--pw:${pc.w};--ar:${pc.ar};--off:${(.2 + (i + 1) * .15).toFixed(2)}px;--dz:${dz}px"><div class="sb-art">${pc.html}</div></div>`;
 }
 function introStage() {
   const st = introState(); if (st.step > 0) introPlaying = false;
-  const pcs = introPieces();
   const cover = hasArt("intro-book-cover") ? `<img src="art/intro-book-cover.webp" alt=""><div class="sb-title on-art">Storybound</div>` : `<div class="sb-title"><small>the</small>Storybound<i></i></div>`;
   const bg = (n) => hasArt(n) ? ` style="background:url(art/${n}.webp) center / cover"` : "";
+  const halves = (k, side) => introPieces(k).map((pc, i) => introHalf(pc, side, i, k)).join("");
+  let leaves = "";
+  for (let j = INTRO_SCENES - 1; j >= 0; j--) leaves += `<div class="sb-leaf${j <= st.step ? " t" : ""}" data-leaf="${j}" style="--rz:${LEAF_RZ(j)}px;--lz:${LEAF_LZ(j)}px">
+      <div class="sb-leaf-front">${j === 0 ? `<div class="sb-chapter"><small>Chapter one</small>The Camp<i></i></div>` : ""}</div><div class="sb-leaf-back"${bg("intro-book-page")}></div>
+      ${j > 0 ? halves(j - 1, "r") : ""}${halves(j, "l")}</div>`;
   return `<div class="sb-scene${introPlaying ? " play" : " open"}" aria-hidden="true" data-act="inSkipBook">
     <div class="sb-sky"${bg("intro-sky")}></div>
     <div class="sb-cam"><div class="sb-book"><div class="sb-page sb-right"${bg("intro-book-page")}></div>
-      ${pcs.map((pc, i) => introHalf(pc, "r", i)).join("")}<div class="sb-heart">${heartFace()}</div>
-      <div class="sb-leaf"><div class="sb-leaf-front"><div class="sb-chapter"><small>Chapter one</small>The Camp<i></i></div></div><div class="sb-leaf-back"${bg("intro-book-page")}></div>
-        ${pcs.map((pc, i) => introHalf(pc, "l", i)).join("")}</div>
+      ${halves(INTRO_SCENES - 1, "r")}<div class="sb-heart">${heartFace()}</div>${leaves}
       <div class="sb-cover"><div class="sb-front">${cover}</div><div class="sb-back"${bg("intro-book-endpaper")}></div></div></div></div>
     ${introPlaying ? `<button class="sb-skip" data-act="inSkipBook">Skip</button>` : ""}</div>`;
+}
+// turning to another question: the open scene folds flat, the page turns, the next scene stands up
+let introTurning = false;
+function introTurn(from, to, done) {
+  const book = $(".sb-book"); if (!book) return done();
+  introTurning = true; const card = $(".intro-card"); if (card) card.classList.add("wait");
+  const each = (sel, f) => book.querySelectorAll(sel).forEach(f);
+  book.classList.add("turning"); each(`.sb-half.s${from}`, (e) => e.classList.remove("up"));
+  setTimeout(() => {
+    const leaf = book.querySelector(`[data-leaf="${Math.max(from, to)}"]`); if (leaf) leaf.classList.toggle("t", to > from);
+    setTimeout(() => {
+      each(`.sb-half.s${to}`, (e) => e.classList.add("up"));
+      setTimeout(() => { book.classList.remove("turning"); introTurning = false; done(); }, 650);
+    }, 950);
+  }, 450);
 }
 function playIntroBook() { clearTimeout(introTimer); introTimer = setTimeout(endIntroBook, 6100); }
 function endIntroBook() {
@@ -101,7 +138,14 @@ function renderIntro() {
   } else { $("#app").innerHTML = h; if (introPlaying) playIntroBook(); }
   const f = $("#inName"); if (f && !st.name && !introPlaying) f.focus({ preventScroll: true });
 }
-const introGo = (d) => { const st = introState(); st.step = clamp(st.step + d, 0, INTRO_STEPS.length - 1); persist(); render(); window.scrollTo(0, 0); };
+const introGo = (d) => {
+  const st = introState(), from = st.step, to = clamp(from + d, 0, INTRO_STEPS.length - 1);
+  if (introTurning || to === from) return;
+  const go = () => { st.step = to; persist(); render(); window.scrollTo(0, 0); };
+  if (introPlaying) endIntroBook();
+  if (REDUCE || !$(".sb-book")) { const b = $(".sb-book"); if (b) { b.querySelectorAll(".sb-half").forEach((e) => e.classList.toggle("up", e.classList.contains(`s${to}`))); b.querySelectorAll("[data-leaf]").forEach((l) => l.classList.toggle("t", +l.dataset.leaf <= to)); } return go(); }
+  introTurn(from, to, go);
+};
 ACT.inBack = () => introGo(-1);
 ACT.inNext = () => introGo(1);
 SUB.inName = (d) => { const st = introState(); st.name = (d.name || "").trim().slice(0, 24); persist(); introGo(1); };
