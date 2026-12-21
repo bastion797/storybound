@@ -1,5 +1,15 @@
 # Storybound — changelog
 
+## 2.0 preview 5.5 — the camp's smaller tools grow up (Dec 21, 2026)
+- **Speaking tower (Language).** Add the languages you're learning; each raises its own tower that lights floor by floor with practice minutes, from the Doorstep to the Spire. Log lessons, conversations, reading, listening or writing, set a weekly goal and keep a practice streak. Your first logged conversation earns Polyglot's Step (any language now, not only Spanish).
+- **Phrasebook flashcards.** Phrases belong to a language and sit in five boxes: Got it moves a card to a later box, Again sends it back. Five boxes and it's mastered.
+- **Stables (Outings).** Every new place stamps your passport, and you climb from Homebody to Cartographer. A someday list keeps places you want to go (going earns extra XP), and a seasonal wander asks for four kinds of outing each season. New kinds: food spots, new neighborhoods, events.
+- **Shrine garden (Practices).** A lantern lights for each day you practice, the garden grows from bare stones to a moonlit shrine, practices bloom petals at 1, 5, 15 and 30 times, and you can pin favorites. The spirits' suggestions for today now show here too, with a "Just breathe" shortcut.
+- **Hearth hall (People).** Everyone gets an ember that blazes after you reach out and cools as time passes. Sort people into circles (closest, family, friends, wider), log a message, call, meet-up or kind deed, keep notes and "ask about next time" (you get a reminder when you log contact), and track Bridge Builder progress.
+- **Bestiary.** Hints for spirits you haven't found, a daily rumor at the campfire, field notes for the ones you have, and realm sets that give a chest when complete.
+- Nothing is pre-filled: Language, Outings and People offer suggestion cards (languages, tower challenges, outing ideas, ways to reach out) that you tap to add.
+- Each of these tools will use its own papercraft art when it arrives (stage-<tool>, lodge-<tool>, shrine-garden-1…6, ember-*); until then it uses the current art.
+
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
 - Pick "Ticks itself from Littlespring" on any potion (Workout, Sleep or Cooking), or tap 🔗 on a quest. When you finish a workout, log sleep or cook a recipe in Littlespring, those potions and quests tick themselves that day. Undo a tick and it stays undone.

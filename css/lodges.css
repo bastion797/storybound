@@ -1,0 +1,73 @@
+/* Lodges: Speaking tower, Stables, Shrine garden, Hearth hall, Bestiary (js/ui-lodges.js) */
+.lodge-head { display: flex; gap: 12px; align-items: center; margin-top: 8px; background: linear-gradient(180deg, #1b2f6b, var(--panel)); }
+.lodge-head h2 { margin: 0 0 4px; }
+.lodge-where { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lodge-badge { flex: none; width: 64px; height: 64px; display: grid; place-items: center; font-size: 34px; background: var(--ivory); border: 3px solid var(--contour); border-radius: 50%; box-shadow: 0 0 0 4px #fff7e2aa, 0 4px 0 #030a24; rotate: -4deg; }
+.lodge-art { width: 88px; height: 88px; object-fit: contain; flex: none; }
+.lodge-rank { margin-bottom: 4px; }
+.lodge-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bar.done > i { background: var(--teal); box-shadow: inset 0 2px #c9fff4; }
+
+/* choice pills used in the log forms */
+.pick-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span { display: inline-block; padding: 6px 10px; border: 2px solid #3a4f8a; border-radius: 12px; background: #12235f; color: var(--ivory); font-size: 13px; cursor: pointer; }
+.pick input:checked + span { background: var(--gold); color: #231935; border-color: var(--contour); }
+.pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Speaking tower: paper blocks stacked up, lit floor by floor */
+.tower-card { align-items: flex-end; gap: 14px; }
+.tower { flex: none; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 14px; position: relative; }
+.tower::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; border: 12px solid transparent; border-bottom: 14px solid #6b4bb0; border-top: 0; }
+.tower i { display: block; width: var(--w); height: 13px; background: #1a2a5e; border: 2px solid var(--contour); border-radius: 3px; }
+.tower i.lit { background: linear-gradient(90deg, #ffce51 0 20%, #ffe58a 20% 30%, #ffce51 30% 70%, #ffe58a 70% 80%, #ffce51 80%); }
+.tower i.cur { box-shadow: 0 0 10px #ffce51; animation: towerGlow 2.4s ease-in-out infinite; }
+@keyframes towerGlow { 50% { box-shadow: 0 0 18px #ffe58a; } }
+.boxes { display: inline-flex; gap: 2px; margin-right: 4px; } .boxes i { width: 6px; height: 14px; border-radius: 2px; background: #22346c; } .boxes i.on { background: var(--teal); }
+.flash { margin: 12px auto; min-height: 110px; display: grid; place-items: center; text-align: center; background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 14px; padding: 14px; transition: transform .3s; }
+.flash.flip { transform: rotateX(360deg); }
+.flash-b { margin-top: 8px; font-size: 17px; color: #5a3d7a; }
+
+/* Stables: passport stamps */
+.kinds { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.kind { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 2px dashed #4a5d97; font-size: 18px; filter: grayscale(1); opacity: .45; }
+.kind.on { border: 2px solid var(--gold); filter: none; opacity: 1; background: #12306e; }
+.passport { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 12px 0; padding: 12px; background: var(--ivory); border: 3px solid var(--contour); border-radius: 12px; }
+.passport > .card { grid-column: 1 / -1; background: none; border: 0; box-shadow: none; color: var(--ink); }
+.stamp { rotate: var(--r); text-align: center; color: var(--c); border: 3px double var(--c); border-radius: 50%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; mix-blend-mode: multiply; }
+.stamp-ic { font-size: 26px; line-height: 1; }
+.stamp-name { font: 800 11px var(--head); text-transform: uppercase; line-height: 1.1; margin-top: 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.stamp-day { font-size: 10px; opacity: .8; }
+
+/* Shrine garden */
+.garden-row { display: flex; justify-content: space-between; font-size: 26px; margin-bottom: 10px; }
+.garden-row span { filter: grayscale(1); opacity: .35; } .garden-row span.on { filter: none; opacity: 1; }
+.garden-art { display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; margin-bottom: 8px; }
+.lanterns { display: flex; justify-content: space-between; margin: 8px 0 4px; }
+.lantern { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 22px; }
+.lantern span { filter: grayscale(1) brightness(.6); opacity: .5; } .lantern.lit span { filter: drop-shadow(0 0 8px #ff9b3d); opacity: 1; }
+.lantern small { font-size: 11px; color: var(--muted); }
+.pin { background: none; border: 0; color: #4a5d97; font-size: 18px; cursor: pointer; padding: 0 4px; } .pin.on { color: var(--gold); }
+.petals i { font-style: normal; color: #33467e; margin-right: 1px; } .petals i.on { color: #ff9ec8; }
+
+/* Hearth hall: embers */
+.circle-h { margin: 14px 2px 6px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.person { cursor: pointer; }
+.ember, .ember-img { flex: none; width: 34px; height: 34px; display: grid; place-items: center; font-size: 24px; }
+.ember.blaze { font-size: 28px; filter: drop-shadow(0 0 8px #ff8a2a); animation: flick 1.6s ease-in-out infinite; }
+.ember.warm { filter: drop-shadow(0 0 4px #ff8a2a); }
+.ember.cool { font-size: 18px; filter: saturate(.5) brightness(.85); }
+.ember.ash { font-size: 14px; filter: grayscale(.8) brightness(.7); }
+.ember.unlit { opacity: .6; font-size: 20px; }
+@keyframes flick { 50% { transform: scale(1.08) rotate(-3deg); } }
+.lodge-head > .ember, .lodge-head > .ember-img { width: 64px; height: 64px; font-size: 40px; }
+
+/* Bestiary */
+.spirit-card { text-align: center; border-color: var(--rc); }
+.spirit-card.got { cursor: pointer; box-shadow: 0 4px 0 #030a24, 0 0 0 2px var(--rc) inset; }
+.spirit-card .hint { margin-top: 4px; color: var(--muted); font-style: italic; }
+.rumor { border-style: dashed; border-color: var(--gold); }
+.set-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.set.done { border-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .tower i.cur, .ember.blaze { animation: none; } }
+.li.row > .btn.sm { white-space: nowrap; flex: none; }

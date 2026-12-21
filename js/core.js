@@ -6,7 +6,7 @@
    log plus a little state. Content (numbers, names, lines) lives in
    content.json / messages.json / quiz.json / research.json.
    ===================================================================== */
-const VERSION = "2.0 preview 5.4";
+const VERSION = "2.0 preview 5.5";
 const KEY = "liferpg.v10";
 let C = {}, MSG = {}, QUIZ = {}, RES = { entries: [] }, LOAD_ERR = [];
 let S = null;
@@ -127,6 +127,7 @@ function defaultState() {
     boards: [], people: [],
     treasury: { cats: [], expenses: [], goals: [], noSpend: [], rewards: [], goldenChest: 0, treats: [] },
     screen: { limit: 120, days: {} }, sleep: [], phrases: [], outings: [], journal: [],
+    langs: [], langLog: [], langSel: "", wishlist: [], shrinePins: [], bestiarySets: {},
     practiceDay: {}, practiceSkips: {}, research: { queue: [], shelf: [], flags: {} },
     settings: { windows: Object.fromEntries((C.windows || []).map((w) => [w.id, { start: w.start, end: w.end, on: true }])), difficulty: "standard", accountability: false,
                 pinned: ["capture", "habits", "focus", "library", "chronicle"], night: { checkInAfter: 21, hardLock: 23, wake: 6 }, deliveryAllowance: 1, hidden: {}, quietMode: false, lsLink: false },

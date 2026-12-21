@@ -153,7 +153,7 @@
    "name": "People",
    "where": "Hearth hall",
    "days": 18,
-   "blurb": "Who to reach out to, birthdays, last time you talked."
+   "blurb": "Embers to keep warm, circles, birthdays and notes on what to ask next time."
   },
   {
    "id": "treasury",
@@ -188,7 +188,7 @@
    "name": "Shrine garden",
    "where": "Shrine garden",
    "days": 33,
-   "blurb": "Research-backed practices with 'Why this works' cards."
+   "blurb": "A garden that grows with research-backed practices: lanterns, petals and 'Why this works' cards."
   },
   {
    "id": "chronicle",
@@ -209,14 +209,14 @@
    "name": "Language practice",
    "where": "Speaking tower",
    "days": 39,
-   "blurb": "Practice minutes and a phrasebook."
+   "blurb": "A tower for each language that lights floor by floor, plus a flashcard phrasebook."
   },
   {
    "id": "outings",
    "name": "Outings",
    "where": "Stables",
    "days": 42,
-   "blurb": "Nature, museums, concerts and trips."
+   "blurb": "A passport of stamps for every new place, a someday list and seasonal wanders."
   },
   {
    "id": "challenges",
@@ -230,7 +230,7 @@
    "name": "Bestiary",
    "where": "Bestiary hub",
    "days": 0,
-   "blurb": "Minor spirits you've caught, and the silhouettes still out there."
+   "blurb": "Spirits you've caught, hints for the ones still out there, and realm sets with chests."
   },
   {
    "id": "skills",
@@ -1190,7 +1190,7 @@
   {
    "id": "polyglotsStep",
    "name": "Polyglot's Step",
-   "desc": "A whole conversation in Spanish (claim it in Language practice).",
+   "desc": "Have a whole conversation in a language you're learning (log a Conversation in the Speaking tower).",
    "reward": {
     "shards": 2,
     "title": "Polyglot"
@@ -2639,6 +2639,114 @@
    "Onions",
    "Garlic",
    "Frozen vegetables"
+  ],
+  "languages": [
+   "Spanish",
+   "French",
+   "German",
+   "Italian",
+   "Portuguese",
+   "Japanese",
+   "Korean",
+   "Mandarin",
+   "Arabic",
+   "Hindi",
+   "Dutch",
+   "Greek",
+   "Russian",
+   "Turkish",
+   "Swedish",
+   "American Sign Language"
+  ],
+  "voicesQuests": [
+   "Label ten things in your room in your new language",
+   "Switch your phone to your new language for a day",
+   "Shadow a podcast for 10 minutes",
+   "Watch an episode with subtitles in your new language",
+   "Write a short diary entry in your new language",
+   "Order something in your new language",
+   "Learn the lyrics to one song",
+   "Book a conversation exchange",
+   "Read a children's book in your new language",
+   "Think out loud in your new language on a walk"
+  ],
+  "outings": [
+   {
+    "text": "A sunrise walk",
+    "type": "nature"
+   },
+   {
+    "text": "A botanical garden",
+    "type": "nature"
+   },
+   {
+    "text": "A local hike",
+    "type": "nature"
+   },
+   {
+    "text": "A lake or beach day",
+    "type": "nature"
+   },
+   {
+    "text": "Stargazing away from city lights",
+    "type": "nature"
+   },
+   {
+    "text": "A free museum day",
+    "type": "museum"
+   },
+   {
+    "text": "A small gallery",
+    "type": "museum"
+   },
+   {
+    "text": "Live music at a small venue",
+    "type": "concert"
+   },
+   {
+    "text": "A play or comedy show",
+    "type": "concert"
+   },
+   {
+    "text": "A farmers market",
+    "type": "food"
+   },
+   {
+    "text": "A café across town",
+    "type": "food"
+   },
+   {
+    "text": "A food from a cuisine you've never tried",
+    "type": "food"
+   },
+   {
+    "text": "A neighborhood you've never walked",
+    "type": "explore"
+   },
+   {
+    "text": "A library you've never visited",
+    "type": "explore"
+   },
+   {
+    "text": "A street fair or festival",
+    "type": "event"
+   },
+   {
+    "text": "A town you've never been to",
+    "type": "trip"
+   }
+  ],
+  "kinQuests": [
+   "Send a photo that reminded you of someone",
+   "Leave a voice note for a friend",
+   "Plan a walk with a friend",
+   "Write a thank-you note",
+   "Call an older relative",
+   "Invite someone to cook together",
+   "Ask a friend for a recommendation",
+   "Reply to the message you've been putting off",
+   "Make a list of birthdays for the year",
+   "Check in on someone who's having a hard time"
   ]
  }
 }

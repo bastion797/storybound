@@ -171,19 +171,6 @@ SUB.logWorkout = (d) => {
   persist(); render();
 };
 
-/* =================== People (Hearth hall) =================== */
-function renderPeople() {
-  const t = clock.today(), due = (p) => (p.last ? dayDiff(p.last, t) - p.cadence : 999);
-  const soon = S.people.filter((p) => p.birthday).map((p) => { let d = t.slice(0, 4) + "-" + p.birthday; if (d < t) d = (Number(t.slice(0, 4)) + 1) + "-" + p.birthday; return { p, d, n: dayDiff(t, d) }; }).filter((x) => x.n <= 21).sort((a, b) => a.n - b.n);
-  return `${head2("People", "Hearth hall")}${soon.length ? `<div class="banner">🎂 ${soon.map((x) => `${esc(x.p.name)} in ${x.n} day${x.n === 1 ? "" : "s"}`).join(" · ")}</div>` : ""}
-    <div class="card list">${[...S.people].sort((a, b) => due(b) - due(a)).map((p) => `<div class="li row"><div class="grow"><b>${esc(p.name)}</b><div class="small muted">${p.last ? "Last talked " + dayDiff(p.last, t) + " days ago" : "Not logged yet"} · every ${p.cadence} days${due(p) > 0 ? " · <span style='color:var(--brass)'>reach out</span>" : ""}</div></div><button class="btn sm" data-act="talked" data-arg="${p.id}">Talked today</button><button class="btn ghost sm" data-act="delPerson" data-arg="${p.id}">×</button></div>`).join("") || `<div class="li small muted">Add the people you want to stay close to.</div>`}</div>
-    <form class="card" data-sub="addPerson" style="margin-top:8px"><b>Add someone</b><input type="text" name="name" placeholder="Name" required><div class="row wrap"><label class="small">Birthday <input type="text" name="birthday" placeholder="MM-DD" pattern="\\d{2}-\\d{2}" style="width:80px"></label><label class="small">Reach out every <input type="number" name="cadence" value="14" min="1" max="365" style="width:70px"> days</label><button class="btn sm">Add</button></div></form>
-    <p class="small muted">Social connection is one of the strongest predictors of health and well-being. <a href="#" data-act="research" data-arg="holtlunstad2010">Source</a></p>${ver()}`;
-}
-SUB.addPerson = (d) => { S.people.push({ id: uid(), name: d.name.trim(), birthday: d.birthday || "", cadence: Number(d.cadence) || 14, last: "" }); persist(); render(); };
-ACT.delPerson = (id) => { S.people = S.people.filter((p) => p.id !== id); persist(); render(); };
-ACT.talked = (id) => { const p = S.people.find((x) => x.id === id); if (p.last === clock.today()) return toast("Already logged today."); p.last = clock.today(); logAction({ kind: "contact", realm: "kin", base: 20, ref: id, label: "Talked with " + p.name }); render(); };
-
 /* =================== Treasury =================== */
 function renderTreasury(sub) {
   const v = sub.view || "budget", T = S.treasury, mo = monthKey();
@@ -340,11 +327,6 @@ SUB.practiceDone = (d) => {
   ACT.ovClose(); logAction({ kind: "practice", realm: S.realms[p.realm] ? p.realm : null, base: 15, ref: p.id, label: p.name });
   UI_QUEUE.push({ type: "toast", text: msg("practice.done", { spirit: p.spirit === "heart" ? "Heart" : p.spirit }) }); render();
 };
-function renderPractices() {
-  return `${head2("Shrine garden", "Practices")}<p class="small muted">Short, well-studied practices. The spirits suggest at most ${C.practicesPerDay} a day; skipping is free, and ones you skip often show up less.</p>
-    <div class="card list">${(C.practices || []).map((p) => `<div class="li row"><div class="grow"><b>${esc(p.name)}</b><div class="small muted">${p.minutes} min · ${esc(p.evidence)} · ${p.spirit === "heart" ? "Heart" : esc(p.spirit)}</div></div><button class="btn sm" data-act="doPractice" data-arg="${p.id}">Do it</button></div>`).join("")}</div>${ver()}`;
-}
-
 /* =================== Chronicle =================== */
 function renderChronicle(sub) {
   const v = sub.view || "journal";
@@ -377,7 +359,7 @@ SUB.journal = (d) => {
 };
 SUB.checkin = (d) => { S.checkins[monthKey()] = { fun: d.fun, help: d.help, note: d.note }; persist(); render(); toast("Thanks. I'll keep this light."); };
 
-/* =================== Small logs: sleep, voices, outings =================== */
+/* =================== Sleep log (Language, Outings, People, Shrine and Bestiary live in ui-lodges.js) =================== */
 function renderSleep() {
   const ch = S.profile.chrono;
   return `${head2("Sleep log", "Bedchamber")}<form class="card" data-sub="logSleep"><div class="row wrap"><label class="small">Asleep <input type="time" name="bed" value="23:00"></label><label class="small">Awake <input type="time" name="wake" value="07:00"></label><button class="btn sm">Log last night</button></div></form>
@@ -385,23 +367,6 @@ function renderSleep() {
     <div class="card list">${S.sleep.slice(0, 14).map((s) => { const c = chronoOf(s.bed, s.wake); let dur = toMin(s.wake) - toMin(s.bed); if (dur <= 0) dur += 1440; return `<div class="li small row"><span class="grow">${esc(fmtDay(s.day))}</span><span>${fmtTime(s.bed)} → ${fmtTime(s.wake)} · ${(dur / 60).toFixed(1)} h · mid ${fmtMin(c.mid)}</span></div>`; }).join("") || `<div class="li small muted">No nights logged.</div>`}</div>${ver()}`;
 }
 SUB.logSleep = (d) => { if (S.sleep.some((s) => s.day === clock.today())) return toast("Already logged today."); S.sleep.unshift({ day: clock.today(), bed: d.bed, wake: d.wake }); logAction({ kind: "sleep", realm: "rest", base: 10, label: "Sleep logged" }); render(); };
-function renderVoices() {
-  return `${head2("Language practice", "Speaking tower")}<div class="card row"><div class="grow"><b>Practice session</b><div class="small muted">Spanish, German, anything.</div></div><select id="vMin">${[5, 15, 30, 45, 60].map((m) => `<option ${m === 15 ? "selected" : ""}>${m}</option>`).join("")}</select><button class="btn sm" data-act="voicesLog">Log</button></div>
-    <div class="card row"><span class="grow small">Had a whole conversation in Spanish?</span><button class="btn ghost sm" data-act="polyglot" ${S.feats.polyglotsStep ? "disabled" : ""}>${S.feats.polyglotsStep ? "✓ Claimed" : "Claim Polyglot's Step"}</button></div>
-    <h2>Phrasebook</h2><form class="card" data-sub="addPhrase"><div class="row wrap"><input type="text" name="a" placeholder="Phrase" required><input type="text" name="b" placeholder="Meaning" required><button class="btn sm">Add</button></div></form>
-    <div class="card list">${S.phrases.map((p) => `<div class="li row"><b class="grow">${esc(p.a)}</b><span class="small">${esc(p.b)}</span>${CAP.tts ? `<button class="btn ghost sm" data-act="speak" data-arg="${encodeURIComponent(p.a)}">🔊</button>` : ""}</div>`).join("") || `<div class="li small muted">No phrases yet.</div>`}</div>${ver()}`;
-}
-ACT.voicesLog = () => { const m = Number($("#vMin").value) || 15; logAction({ kind: "voices", realm: "voices", base: Math.max(5, m), label: `Language practice ${m} min` }); render(); };
-ACT.polyglot = () => { awardFeat("polyglotsStep"); persist(); render(); };
-SUB.addPhrase = (d) => { S.phrases.unshift({ a: d.a, b: d.b }); persist(); render(); };
-function renderOutings() {
-  const wk = weekKey(), nat = sum(S.outings.filter((o) => o.day >= wk && o.type === "nature"), (o) => o.minutes);
-  return `${head2("Outings", "Stables")}<div class="card"><b>Nature this week: ${nat} / 120 min</b>${bar((nat / 120) * 100)}<div class="small muted">About two hours a week in nature is linked to better well-being (an association, not proof). <a href="#" data-act="research" data-arg="white2019">Source</a></div></div>
-    <form class="card" data-sub="logOuting"><input type="text" name="place" placeholder="Where? (e.g. Prospect Park, the Met)" required><div class="row wrap"><select name="type"><option value="nature">Nature</option><option value="museum">Museum</option><option value="concert">Concert / show</option><option value="trip">Trip</option></select><input type="number" name="minutes" value="60" min="5" style="width:80px"> <span class="small">min</span><button class="btn sm">Log</button></div></form>
-    <div class="card list">${S.outings.slice(0, 12).map((o) => `<div class="li small">${esc(fmtDay(o.day))} · <b>${esc(o.place)}</b> · ${esc(o.type)} · ${o.minutes} min</div>`).join("") || `<div class="li small muted">No outings yet.</div>`}</div>${ver()}`;
-}
-SUB.logOuting = (d) => { S.outings.unshift({ day: clock.today(), place: d.place, type: d.type, minutes: Number(d.minutes) || 30 }); logAction({ kind: "outing", realm: "wander", base: 30, label: d.place }); render(); };
-
 /* =================== Personal challenges =================== */
 const SERIOUS = /\b(suicid|kill myself|end it all|self[- ]?harm|hurt myself|hopeless|can'?t go on)\b/i;
 function renderChallenges(sub) {
@@ -441,15 +406,6 @@ ACT.beastEdit = (id) => { S.beasts.find((b) => b.id === id).status = "draft"; pe
 ACT.beastPause = (id) => { const b = S.beasts.find((x) => x.id === id); b.status = b.status === "paused" ? "active" : "paused"; persist(); render(); };
 ACT.beastDel = async (id) => { if (await confirmBox("Remove this challenge? This can't be undone.", "Remove", "Keep")) { S.beasts = S.beasts.filter((b) => b.id !== id); S.sub = { tool: "challenges" }; persist(); render(); } };
 ACT.beastChapter = (a) => { const [id, i] = a.split("|"), b = S.beasts.find((x) => x.id === id); b.chapters[i].done = true; logAction({ kind: "challenge", realm: S.realms.inner ? "inner" : null, base: 40, label: b.name + ": " + b.chapters[i].title }); if (b.chapters.every((c) => c.done)) { b.status = "won"; S.chests++; UI_QUEUE.push({ type: "toast", text: `${b.name} is overcome. A chest appeared.`, ms: 6000 }); } persist(); render(); };
-
-/* =================== Bestiary =================== */
-function renderBestiary() {
-  const all = C.minorSpirits || [];
-  return `${head2("Bestiary", `${Object.keys(S.caught).length}/${all.length} found`)}<p class="small muted">Minor spirits ride on quests you choose and appear in special moments. They live in the Bestiary hub until their realm's guardian hatches, then move in.</p>
-    <div class="grid2">${all.map((m) => { const c = S.caught[m.id], lore = S.inventory.lore.includes(m.id);
-      if (!c) return `<div class="card feat">${ph("minor-" + m.id, 64, 64, 0.6, "filter:brightness(.3)")}<b>${m.rarity === "mythic" ? "???" : "?? " + esc(R(m.realm).name)}</b><div class="small muted">${esc(m.rarity)}${lore ? " · lore: " + esc(m.lore) : ""}</div></div>`;
-      return `<div class="card feat got">${ph("minor-" + m.id, 64, 64, 0.6)}<b>${esc(m.name)}</b><div class="small muted">${esc(m.rarity)} · ${esc(R(m.realm).name)} · ×${c.n}</div><div class="small">${esc(m.lore)}</div><div class="small muted">Lives in: ${esc(spiritHome(m.id))}</div></div>`; }).join("")}</div>${ver()}`;
-}
 
 /* =================== Meridians (skill tree) =================== */
 function renderSkills() {
