@@ -9,6 +9,7 @@
 - **Hearth hall (People).** Everyone gets an ember that blazes after you reach out and cools as time passes. Sort people into circles (closest, family, friends, wider), log a message, call, meet-up or kind deed, keep notes and "ask about next time" (you get a reminder when you log contact), and track Bridge Builder progress.
 - **Bestiary.** Hints for spirits you haven't found, a daily rumor at the campfire, field notes for the ones you have, and realm sets that give a chest when complete.
 - Nothing is pre-filled: Language, Outings and People offer suggestion cards (languages, tower challenges, outing ideas, ways to reach out) that you tap to add.
+- Notices now sit below the phone's status bar instead of under it.
 - Each of these tools will use its own papercraft art when it arrives (stage-<tool>, lodge-<tool>, shrine-garden-1…6, ember-*); until then it uses the current art.
 =======
 ## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
