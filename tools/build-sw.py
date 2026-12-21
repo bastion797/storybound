@@ -34,10 +34,18 @@ self.addEventListener("fetch", (e) => {{
     }}
   }}));
 }});
+// reminder notifications (js/remind.js): a tap focuses Storybound and opens the Board or the Campfire
+self.addEventListener("notificationclick", (e) => {{
+  e.notification.close(); const go = (e.notification.data && e.notification.data.go) || "";
+  e.waitUntil(self.clients.matchAll({{ type: "window", includeUncontrolled: true }}).then((cs) => {{
+    for (const c of cs) if ("focus" in c) {{ c.postMessage({{ storyboundGo: go }}); return c.focus(); }}
+    return self.clients.openWindow("./" + (go ? "?go=" + go : ""));
+  }}));
+}});
 """
 (root / "sw.js").write_text(sw)
 import re
-MIN_SHELL = 0  # raise to the Android build number (the run number in the APK release name) when the Android shell itself changes
+MIN_SHELL = 23  # 23: reminders (LocalNotifications) and backup files (Filesystem, Share). raise to the Android build number (the run number in the APK release name) when the Android shell itself changes
 app_version = re.search(r'const VERSION = "([^"]+)"', (root / "js/core.js").read_text()).group(1)
 (root / "version.json").write_text(json.dumps({"version": app_version, "build": version, "minShell": MIN_SHELL, "apk": "https://github.com/bastion797/storybound/releases/latest/download/Storybound.apk"}, indent=1) + "\n")
 print(f"sw.js: {len(files)} files, cache storybound-{version}")

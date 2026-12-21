@@ -16,6 +16,7 @@ Opening `index.html` straight from disk mostly works, but offline mode and insta
 ## Files
 - `index.html` — page shell and base styles; `css/sticker.css` — the Cartoon Stickers theme and Camp screen styles.
 - `js/` — engine (`core.js`, `day.js`), screens (`ui-*.js`; Camp is `ui-camp.js`), avatar, debug panel (tap the version label 5 times).
+- `js/backup.js` — backup file, restore, and optional encrypted sync between devices (a private GitHub repo the player owns). `js/remind.js` — morning and evening reminders (Android notifications, web notifications, calendar file).
 - `content.json`, `messages.json`, `quiz.json`, `research.json` — all numbers, names and lines, editable without code.
 - `art/` — images. Any file listed in `js/art.js` replaces its placeholder automatically.
 - `sw.js` — offline cache, generated. After changing files run `python3 tools/build-sw.py`.

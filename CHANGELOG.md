@@ -1,5 +1,13 @@
 # Storybound — changelog
 
+## 2.0 preview 5.5 — Backup, sync and reminders (Dec 21, 2026)
+- **Backup file.** Settings › Backup and sync › Save a backup file. On Android it opens the share sheet so you can keep it in Drive, Files or an email; on PC it goes to your downloads. Restore picks the file (or pasted text), shows what's in it, and keeps the camp you had before so you can undo. After two weeks without a backup, the camp shows a gentle reminder.
+- **Sync between your devices (optional).** Your phone and PC share one camp. Storybound stays offline-first: everything works without a connection, and changes sync when you're back online. Your save is locked with your own passphrase before it leaves the device and kept in a private GitHub repository that only you own. Edits on both devices are merged item by item, so nothing added on either side is lost. A second device joins with a link code.
+- **Reminders.** A morning nudge for the quest board and an evening nudge for the campfire, timed to the wake and sleep times from the Heart's intro (change them in Settings › Reminders). A nudge is skipped on days you've already set out or already gathered at the fire. Tapping one opens the Board or the Campfire.
+  - Android: real phone notifications, even when the app is closed. **Needs the new Android app** (one install): the Update bar appears on its own.
+  - Web and PC: notifications while Storybound is open, plus "Add to your calendar" so the alerts come even when it's closed.
+- After the intro, the camp asks once whether you'd like the reminders.
+
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).
 - Pick "Ticks itself from Littlespring" on any potion (Workout, Sleep or Cooking), or tap 🔗 on a quest. When you finish a workout, log sleep or cook a recipe in Littlespring, those potions and quests tick themselves that day. Undo a tick and it stays undone.
