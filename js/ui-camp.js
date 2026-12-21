@@ -175,7 +175,7 @@ const _tab = ACT.tab; ACT.tab = (id) => { campSheet = null; planDraft = null; ca
 const _open = ACT.open; ACT.open = (id) => { campSheet = null; planDraft = null; _open(id); };
 
 /* ---------- layout, camera and focus (runs after every render) ---------- */
-const cam = { x: 0, target: 0, start: null, raf: 0, last: 0 };
+const cam = { x: 0, y: 0, target: 0, ty: 0, start: null, raf: 0, last: 0 };
 function campFit() {
   const root = $("#camp"), board = $("#campBoard"); if (!root || !board) return;
   const r = { width: root.offsetWidth, height: root.offsetHeight }, wide = r.width / r.height > 0.8;
@@ -187,30 +187,34 @@ function campFit() {
   board.style.transform = `translate(${(r.width - CAMP_W * s) / 2}px, ${(r.height - CAMP_H * s) * (wide ? 0.4 : 0.55)}px) scale(${s})`;
   cam.scale = s;
 }
-function campApply() { for (const p of $$("#campBoard .plane")) p.style.transform = `translateX(${(cam.x * p.dataset.depth).toFixed(2)}px)`; }
+function campApply() { for (const p of $$("#campBoard .plane")) p.style.transform = `translateX(${(cam.x * p.dataset.depth).toFixed(2)}px)` + (cam.y ? ` translateY(${(cam.y * p.dataset.depth * 0.5).toFixed(2)}px)` : ""); }
 function campTick(t) {
   const dt = Math.min(0.1, (t - (cam.last || t)) / 1000); cam.last = t;
-  cam.x += (cam.target - cam.x) * (1 - Math.exp(-dt * 6)); // frame-rate independent damping
+  const k = 1 - Math.exp(-dt * 6); // frame-rate independent damping
+  cam.x += (cam.target - cam.x) * k; cam.y += (cam.ty - cam.y) * k;
   if (Math.abs(cam.target - cam.x) < 0.0015) cam.x = cam.target;
+  if (Math.abs(cam.ty - cam.y) < 0.0015) cam.y = cam.ty;
   campApply();
-  if (cam.x !== cam.target || cam.start !== null) cam.raf = requestAnimationFrame(campTick); else { cam.raf = 0; cam.last = 0; }
+  if (cam.x !== cam.target || cam.y !== cam.ty || cam.start !== null) cam.raf = requestAnimationFrame(campTick); else { cam.raf = 0; cam.last = 0; }
 }
 const campWake = () => { if (!cam.raf && $("#campBoard")) cam.raf = requestAnimationFrame(campTick); };
-function campRelease() { cam.start = null; cam.target = 0; campWake(); }
+const campRest = () => { cam.target = campMotion() ? tilt.x * 0.8 : 0; cam.ty = campMotion() ? tilt.y * 0.7 : 0; };
+function campRelease() { cam.start = null; campRest(); campWake(); }
+tilt.hooks.push(() => { if (cam.start === null && $("#campBoard") && !campSheet) { campRest(); campWake(); } });
 AFTER.push(() => {
   const root = $("#camp");
   document.body.classList.toggle("camp-mode", !!root);
-  if (!root) { cam.x = cam.target = 0; cam.start = null; return; }
+  if (!root) { cam.x = cam.target = cam.y = cam.ty = 0; cam.start = null; return; }
   campFit();
-  if (!campMotion()) { cam.x = cam.target = 0; }
+  if (!campMotion()) { cam.x = cam.target = cam.y = cam.ty = 0; } else if (cam.start === null) { campRest(); campWake(); }
   campApply();
   const world = $("#campWorld");
-  world.onpointerdown = (e) => { if (!campMotion() || e.button > 0) return; cam.start = e.clientX; cam.w = root.offsetWidth; cam.captured = false; campWake(); };
+  world.onpointerdown = (e) => { if (!campMotion() || e.button > 0) return; cam.start = e.clientX; cam.sy = e.clientY; cam.w = root.offsetWidth; cam.h = root.offsetHeight; cam.captured = false; campWake(); };
   world.onpointermove = (e) => {
     if (cam.start === null) return;
     // capture only once it's really a drag, so taps on the bear, egg and stars still click
-    if (!cam.captured && Math.abs(e.clientX - cam.start) > 6) { cam.captured = true; try { world.setPointerCapture(e.pointerId); } catch (x) {} }
-    cam.target = clamp(((e.clientX - cam.start) * 3) / cam.w, -1, 1); if (!S.seenCampHint) { S.seenCampHint = true; persist(); const h = $("#campHint"); if (h) h.classList.add("gone"); } };
+    if (!cam.captured && Math.hypot(e.clientX - cam.start, e.clientY - cam.sy) > 6) { cam.captured = true; try { world.setPointerCapture(e.pointerId); } catch (x) {} }
+    cam.target = clamp(((e.clientX - cam.start) * 3) / cam.w, -1, 1); cam.ty = clamp(((e.clientY - cam.sy) * 3) / cam.h, -1, 1); if (!S.seenCampHint) { S.seenCampHint = true; persist(); const h = $("#campHint"); if (h) h.classList.add("gone"); } };
   world.onpointerup = world.onpointercancel = world.onlostpointercapture = campRelease;
   if (campMotion() && !S.seenCampHint) setTimeout(() => { const h = $("#campHint"); if (h) h.classList.add("gone"); }, 4500);
   const sheet = $(".camp-sheet");

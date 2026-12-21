@@ -36,6 +36,29 @@ const GRASS = (fill, edge) => `<svg viewBox="0 0 600 100" preserveAspectRatio="n
 // b = base line, from the near edge of the page (share of page depth); w = width (share of the spread); ar = height / width
 // One pop-up scene per setup question. Stand-ins use the current sticker art until the Round 3 papercraft pieces arrive.
 const INTRO_SCENES = 4;
+/* drag the book (or tip the phone) and it leans a little, then settles back */
+const lean = { x: 0, y: 0, tx: 0, ty: 0, drag: null, raf: 0, last: 0 };
+function leanTick(t) {
+  const dt = Math.min(0.1, (t - (lean.last || t)) / 1000); lean.last = t;
+  const k = 1 - Math.exp(-dt * 7); lean.x += (lean.tx - lean.x) * k; lean.y += (lean.ty - lean.y) * k;
+  if (Math.abs(lean.tx - lean.x) < 0.002 && Math.abs(lean.ty - lean.y) < 0.002) { lean.x = lean.tx; lean.y = lean.ty; }
+  const cam = $(".sb-cam"), a = Math.hypot(lean.x, lean.y);
+  if (cam) cam.style.rotate = a < 0.002 ? "" : `${(-lean.y / a).toFixed(3)} ${(lean.x / a).toFixed(3)} 0 ${(a * 9).toFixed(2)}deg`;
+  if (cam && (lean.x !== lean.tx || lean.y !== lean.ty || lean.drag)) lean.raf = requestAnimationFrame(leanTick); else { lean.raf = 0; lean.last = 0; }
+}
+const leanWake = () => { if (!lean.raf && $(".sb-cam")) lean.raf = requestAnimationFrame(leanTick); };
+const leanRest = () => { lean.tx = tilt.x * 0.7; lean.ty = tilt.y * 0.7; };
+tilt.hooks.push(() => { if (!lean.drag && $(".sb-cam")) { leanRest(); leanWake(); } });
+document.addEventListener("pointerdown", (e) => {
+  if (REDUCE || e.button > 0 || !e.target.closest(".sb-scene") || e.target.closest("button, .intro-card")) return;
+  lean.drag = { x: e.clientX, y: e.clientY, w: innerWidth, h: innerHeight }; leanWake();
+});
+document.addEventListener("pointermove", (e) => {
+  if (!lean.drag) return; const d = lean.drag;
+  lean.tx = clamp(((e.clientX - d.x) * 2.5) / d.w, -1, 1); lean.ty = clamp(((e.clientY - d.y) * 2.5) / d.h, -1, 1);
+});
+const leanEnd = () => { if (!lean.drag) return; lean.drag = null; leanRest(); leanWake(); };
+document.addEventListener("pointerup", leanEnd); document.addEventListener("pointercancel", leanEnd);
 function introPieces(k) {
   const crop = (file) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet"><image href="art/${file}.webp" x="0" y="0" width="941" height="1672"/></svg>`;
   const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp?v=${encodeURIComponent(VERSION)}" alt="" onerror="this.style.visibility='hidden'">`;

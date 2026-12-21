@@ -1,5 +1,10 @@
 # Storybound — changelog
 
+## 2.0 preview 5.2 — Tilt the pop-ups (Dec 21, 2026)
+- **Tip your phone** and the paper layers shift with it: the camp's layers (sky, mountains, forest, camp, framing trees) slide at their own depths, and the opening pop-up book leans a little. The angle you usually hold the phone at counts as level.
+- **Hold and drag** works the same way. The camp now follows your finger up and down as well as sideways, and you can drag the opening book to lean it. Let go and it settles back.
+- Turned off when the device asks for reduced motion, and in the camp when Camp motion is off in Settings.
+
 ## 2.0 preview 5.1 — Opening fix (Dec 21, 2026)
 - Fixed the first pop-up page on Android, where the row of paper pines didn't load. It showed a broken image box with dark blocks beside it. The pop-up images now always load fresh with each new version, and a piece that can't load hides itself instead of showing a broken box.
 - Removed the old stand-in hedge behind the scenes. Your papercraft backdrops have their own trees.

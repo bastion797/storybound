@@ -127,6 +127,24 @@ function avatarStateFor() {
            owl: Object.keys(S.guardians).some((r) => guardianStage(r).n >= 2), medal: Object.keys(S.feats).length >= 5, ember: st >= 3, flame: st >= 7, blue: st >= 30 };
 }
 const REDUCE = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+
+/* ---------- tilt: tipping the phone gently leans the pop-up scenes (camp layers, the opening book) ----------
+   x / y run from -1 to 1. The angle you normally hold the phone at slowly becomes "level". */
+const tilt = { x: 0, y: 0, base: null, on: false, hooks: [] };
+function tiltListen() {
+  if (tilt.on || REDUCE || typeof window.DeviceOrientationEvent === "undefined") return; tilt.on = true;
+  window.addEventListener("deviceorientation", (e) => {
+    if (e.beta == null || e.gamma == null) return;
+    if (!tilt.base) tilt.base = { b: e.beta, g: e.gamma };
+    tilt.base.b += (e.beta - tilt.base.b) * 0.01; tilt.base.g += (e.gamma - tilt.base.g) * 0.01;
+    tilt.x = clamp((e.gamma - tilt.base.g) / 18, -1, 1); tilt.y = clamp((e.beta - tilt.base.b) / 18, -1, 1);
+    tilt.hooks.forEach((f) => f());
+  });
+}
+// iPhones only share tilt after a tap asks for it; everywhere else it starts right away
+if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+  document.addEventListener("pointerup", function ask() { document.removeEventListener("pointerup", ask); DeviceOrientationEvent.requestPermission().then((r) => { if (r === "granted") tiltListen(); }).catch(() => {}); });
+} else tiltListen();
 const OUTFITS = { scholar: "avatar-scholar", alchemist: "avatar-alchemist", knight: "avatar-knight", necro: "avatar-necro" };
 function avatarCanvas(px = 4) { // Sebastian's sticker traveler, with the outfit set you wear and your rank's aura behind
   const a = OUTFITS[(S.look || {}).cls] || "avatar-base", rank = (S.profile && S.profile.rank) || 0, w = 32 * px, h = 40 * px;

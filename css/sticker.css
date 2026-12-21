@@ -93,7 +93,7 @@ nav.tabs .dot { background: #ff7751; box-shadow: 0 0 0 2px var(--contour); }
 body.camp-mode { overflow: hidden; background: var(--navy); }
 body.camp-mode #app { max-width: none; padding: 0; margin: 0; }
 .camp { position: fixed; inset: 0 0 calc(66px + env(safe-area-inset-bottom)) 0; overflow: hidden; background: #051652; user-select: none; -webkit-user-select: none; isolation: isolate; color: #fff; }
-.camp-world { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+.camp-world { position: absolute; inset: 0; touch-action: none; cursor: grab; }
 .camp.wide .camp-world { background: linear-gradient(90deg, #051652 0, #05165200 22%, #05165200 78%, #051652 100%), url(../art/scene-valley.webp) 50% 30% / cover; }
 .camp.wide .camp-world::before { content: ""; position: absolute; inset: 0; backdrop-filter: blur(14px) brightness(.55); }
 .camp-world:active { cursor: grabbing; }
@@ -316,7 +316,7 @@ body.intro-mode #app { max-width: none; padding: 0; margin: 0; }
 .sb-heart { position: absolute; left: 50%; bottom: 6%; width: calc(var(--w) * .14); margin-left: calc(var(--w) * -.07); transform-origin: 50% 100%; transform: translateZ(4px) rotateX(calc(var(--tilt) * -1)) translateY(calc(var(--w) * -.34)); }
 .sb-heart { transition: opacity .3s; }
 .sb-book.turning .sb-heart { opacity: 0; }
-.sb-heart img { width: 100%; display: block; filter: drop-shadow(0 0 12px #ffb347); animation: sbBob 2.6s ease-in-out infinite; }
+.sb-heart img { position: relative; width: 100%; display: block; animation: sbBob 2.6s ease-in-out infinite; }
 .sb-skip { position: absolute; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); background: #0008; color: var(--ivory); border: 2px solid #fff4; border-radius: 99px; font: 800 14px var(--head); padding: 8px 16px; cursor: pointer; z-index: 2; }
 .sb-scene.play .sb-sky { animation: sbSky 5.6s ease-in-out both; }
 .sb-scene.play .sb-cam { animation: sbCam 5.6s cubic-bezier(.45, 0, .25, 1) both; }
@@ -410,3 +410,5 @@ nav.tabs button.on .bm { transform: translateY(-7px); filter: drop-shadow(0 3px 
 @media (prefers-reduced-motion: reduce) { .parchment .mpop { animation: none; } }
 /* camp sheets are torn paper sheets (Round 3 paper-sheet-top) */
 .camp-sheet { border: 0; border-radius: 0; padding-top: 34px; background: url(../art/paper-sheet-top.webp) center top / 100% auto no-repeat, linear-gradient(#fff1cd00 24px, #fff1cd 24px); filter: drop-shadow(0 -3px 0 #1a1430) drop-shadow(0 -6px 10px #0006); }
+.sb-scene { touch-action: none; }
+.sb-heart::before { content: ""; position: absolute; inset: -25%; background: radial-gradient(closest-side, #ffb34777, #ffb34700); }
