@@ -1,7 +1,6 @@
 # Storybound — changelog
 
-<<<<<<< HEAD
-## 2.0 preview 5.6 — the camp's smaller tools grow up (Dec 21, 2026)
+## 2.0 preview 6.1 — the camp's smaller tools grow up (Dec 21, 2026)
 - **Speaking tower (Language).** Add the languages you're learning; each raises its own tower that lights floor by floor with practice minutes, from the Doorstep to the Spire. Log lessons, conversations, reading, listening or writing, set a weekly goal and keep a practice streak. Your first logged conversation earns Polyglot's Step (any language now, not only Spanish).
 - **Phrasebook flashcards.** Phrases belong to a language and sit in five boxes: Got it moves a card to a later box, Again sends it back. Five boxes and it's mastered.
 - **Stables (Outings).** Every new place stamps your passport, and you climb from Homebody to Cartographer. A someday list keeps places you want to go (going earns extra XP), and a seasonal wander asks for four kinds of outing each season. New kinds: food spots, new neighborhoods, events.
@@ -11,7 +10,12 @@
 - Nothing is pre-filled: Language, Outings and People offer suggestion cards (languages, tower challenges, outing ideas, ways to reach out) that you tap to add.
 - Notices now sit below the phone's status bar instead of under it.
 - Each of these tools will use its own papercraft art when it arrives (stage-<tool>, lodge-<tool>, shrine-garden-1…6, ember-*); until then it uses the current art.
-=======
+
+## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
+- **The tabs share one pop-up book.** Switching tabs turns its page, just like the opening. The pieces fold flat, the page turns, then the new tab's pieces stand up and the menus below change.
+- **It turns like a real book.** Going forward (to the right in the tab bar, or deeper into a tool), the page turns from right to left. Going back, it turns from left to right. The tab order is Camp, Potions, Board, Map, Campfire, then Tools and You.
+- The whole screen no longer turns over when you switch tabs; the book above the menus does instead. Going to and from the camp still turns the full page.
+
 ## 2.0 preview 5.5 — Every tab is a pop-up book (Dec 21, 2026)
 - Each tab now opens with its own small pop-up book, like the opening. When the page turns, the pieces lie flat on the pages, then stand up back row first:
   - **Board:** a sunny clearing, a notice banner, the Sprint hare and path stones.
@@ -23,7 +27,6 @@
   - **Shop:** the star tent, a vase, a golden statue and an open chest.
 - Each tab's backdrop now shows as the room behind the book.
 - Built from art already in the app; no new images needed.
->>>>>>> origin/main
 
 ## 2.0 preview 5.4 — Littlespring link (Dec 21, 2026)
 - **Optional link with Littlespring.** Turn it on in Settings › Littlespring link (it's off unless you turn it on, and Storybound works fully without it).

@@ -234,6 +234,7 @@ let lastDay = null, sessionStart = Date.now(), nudged = false;
 function render() {
   if (!S) return;
   if (lastDay !== clock.today()) { lastDay = clock.today(); evalShadows(); resolveBosses(); }
+  if ((!S.introDone || nightLocked()) && typeof bookHost === "function") bookHost(null);
   if (!S.introDone) { renderIntro(); renderDebug(); flushQueue(); return; }
   if (nightLocked()) { renderNight(); renderDebug(); return; }
   renderNav();
@@ -244,12 +245,13 @@ function render() {
   } catch (e) { console.error(e); html = `<div class="notice">Something broke on this screen: ${esc(e.message)}</div>${back()}${ver()}`; }
   const notices = LOAD_ERR.length ? `<div class="notice">${esc(LOAD_ERR.join(" "))}</div>` : "";
   const dbg = clock.offset ? `<div class="notice">Debug clock: it's ${esc(fmtDay(clock.today()))} ${esc(fmtTime(clock.hhmm()))} in the app.</div>` : "";
-  const stage = pageStage(), band = stage ? `<div class="stage-band" aria-hidden="true" style="background-image:url(art/stage-${stage}.webp)"></div>` : "";
-  const samePage = pageKey() === lastPage, book = stage && typeof tabBook === "function" ? tabBook(stage, samePage || REDUCE) : "";
-  const leaf = pageLeaf();
-  $("#app").innerHTML = band + book + notices + dbg + html;
-  $("#app").classList.toggle("booked", !!book);
-  if (book && !samePage && !REDUCE) setTimeout(() => { const tb = $("#app .tb"); if (tb) tb.classList.add("up"); }, leaf ? 620 : 120);
+  // tabs share one pop-up book above the page: switching tabs turns its page instead of turning the whole screen
+  const stage = pageStage(), samePage = pageKey() === lastPage, hadBook = !!($("#tbHost") && $("#tbHost").dataset.stage);
+  const bookTurn = !!stage && hadBook && !samePage;
+  const leaf = bookTurn ? null : pageLeaf();
+  $("#app").innerHTML = notices + dbg + html;
+  if (typeof bookHost === "function") bookHost(stage && typeof TAB_BOOKS !== "undefined" && (TAB_BOOKS[stage] || S.sub) ? stage : null, samePage, lastPage === null || turnForward(lastPage, pageKey()));
+  $("#app").classList.toggle("booked", !!stage);
   $("#app").classList.toggle("staged", !!stage);
   pageTurn(leaf);
   afterRender();
@@ -258,10 +260,15 @@ function render() {
   if (!nudged && Date.now() - sessionStart > 10 * 60000) { nudged = true; toast(msg("heart.session_nudge"), 6000); }
 }
 /* ---------- pop-up book feel: a page turns when the screen changes, then its cards fold up off the page ---------- */
-const TAB_ORDER = ["home", "today", "potions", "map", "log", "tools", "you"];
+const TAB_ORDER = ["home", "potions", "today", "map", "log", "tools", "you"];
 let lastPage = null, turnTimer = 0;
 const pageKey = () => S.sub ? [S.tab, S.sub.tool, S.sub.id || ""].join("/") : String(S.tab);
 const turnsOn = () => !REDUCE && S.settings.pageTurns !== false;
+// forward = deeper into a tool, or a tab further right in the bar (Camp, Potions, Board, Map, Campfire, then Tools and You)
+function turnForward(prev, key) {
+  const depth = (k) => k.split("/").length, tabAt = (k) => TAB_ORDER.indexOf(k.split("/")[0]);
+  return depth(key) !== depth(prev) ? depth(key) > depth(prev) : tabAt(key) >= tabAt(prev);
+}
 // Before a new screen is drawn, the old one is kept as a real page: it stays on top and turns over to reveal the new one.
 function pageLeaf() {
   const key = pageKey(), app = $("#app");
@@ -282,8 +289,7 @@ function pageTurn(leaf) {
   if (lastPage === null || key === lastPage) { lastPage = key; if (leaf) leaf.remove(); return; }
   const prev = lastPage; lastPage = key;
   if (!turnsOn()) { if (leaf) leaf.remove(); return; }
-  const depth = (k) => k.split("/").length, tabAt = (k) => TAB_ORDER.indexOf(k.split("/")[0]);
-  const fwd = depth(key) !== depth(prev) ? depth(key) > depth(prev) : tabAt(key) >= tabAt(prev);
+  const fwd = turnForward(prev, key);
   if (leaf) { leaf.classList.add(fwd ? "fwd" : "back"); setTimeout(() => leaf.remove(), 900); }
   // the new page's pieces fold up off the paper once the old page is out of the way
   const app = $("#app"), heroes = [...app.querySelectorAll(".cabinet-art, svg.parchment, .board-head, img.art")].slice(0, 2);

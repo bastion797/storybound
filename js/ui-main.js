@@ -49,16 +49,48 @@ const TAB_BOOKS = {
   you: [["camp-paper-hearthtree", .5, .34, .5, .761], ["decor-dawnBanner", .2, .16, .2, 1, .07], ["decor-moonBanner", .8, .16, .2, 1, .03], ["@avatar", .5, .04, .2, 1.25, .04]],
   shop: [["decor-nightSky", .5, .3, .4, 1, .03], ["decor-rareVase", .2, .14, .17, 1, .03], ["decor-goldStatue", .8, .14, .2, 1, .03], ["chest-open", .5, .03, .22, 1, .03]],
 };
-function tabBook(stage, still) {
-  const list = TAB_BOOKS[stage] || (S.sub ? TAB_BOOKS.tools : null); if (!list || !hasArt("intro-book-page")) return "";
+function tbPieces(stage) {
+  const list = TAB_BOOKS[stage] || (S.sub ? TAB_BOOKS.tools : null) || []; // a tool with its own backdrop still gets the tools pieces
   const outfit = () => { const a = (typeof OUTFITS !== "undefined" && OUTFITS[(S.look || {}).cls]) || "avatar-base"; return hasArt(a) ? a : "avatar-base"; };
   const pcs = list.map(([n, x, b, w, ar, g = 0], i) => {
     const file = n === "@avatar" ? outfit() : n; if (!hasArt(file)) return "";
     const ww = b < .25 ? w * 1.2 : w; // the near pieces read a little larger
     return `<div class="tb-pc" style="--x:${x};--b:${b};--w:${ww.toFixed(3)};--z:${((i + 1) * 0.4).toFixed(1)}px;--d:${(b > .25 ? 0 : b > .1 ? .1 : .2).toFixed(2)}s"><img src="art/${file}.webp" alt="" draggable="false"${g ? ` style="margin-bottom:-${(g * ar * 100).toFixed(1)}%"` : ""}></div>`;
   }).join("");
-  const grass = `<div class="tb-pc tb-grass" style="--x:.5;--b:.012;--w:.94;--z:3px;--d:.24s">${GRASS("#2f8a3e", "#0f3a1e")}</div>`;
-  return `<div class="tb${still ? " up still" : ""}" aria-hidden="true"><div class="tb-book"><div class="tb-cover"></div><div class="tb-page l"></div><div class="tb-page r"></div>${pcs}${grass}</div></div>`;
+  return pcs + `<div class="tb-pc tb-grass" style="--x:.5;--b:.012;--w:.94;--z:3px;--d:.24s">${GRASS("#2f8a3e", "#0f3a1e")}</div>`;
+}
+// the open book with its pieces (standing once .up is added)
+function tabBook(stage, still) {
+  if (!(TAB_BOOKS[stage] || S.sub) || !hasArt("intro-book-page")) return "";
+  return `<div class="tb${still ? " up still" : ""}" aria-hidden="true"><div class="tb-book"><div class="tb-cover"></div><div class="tb-page l"></div><div class="tb-page r"></div>${tbPieces(stage)}</div></div>`;
+}
+// one half of a spread with its pieces lying flat, cut at the spine (used while a page turns)
+const tbHalf = (stage, side) => `<div class="tb-half ${side}"><div class="tb-paper"></div><div class="tb-spread">${tbPieces(stage)}</div></div>`;
+/* Turning to another tab turns a page of the same book, like the opening: the pieces fold flat, the page turns
+   (right to left going forward, left to right going back), then the new page's pieces stand up. */
+let tbTimers = [];
+function bookHost(stage, still, fwd) {
+  let host = $("#tbHost");
+  if (!stage) { if (host) { host.innerHTML = ""; host.dataset.stage = ""; } return; }
+  if (!host) { host = document.createElement("div"); host.id = "tbHost"; host.setAttribute("aria-hidden", "true"); $("#app").parentNode.insertBefore(host, $("#app")); }
+  const band = (st) => `<div class="stage-band" style="background-image:url(art/stage-${st}.webp)"></div>`;
+  const prev = host.dataset.stage; host.dataset.stage = stage;
+  if (still && prev === stage && host.querySelector(".tb")) return; // same page re-drawn: leave the book as it is
+  tbTimers.forEach(clearTimeout); tbTimers = [];
+  const settle = (raise) => { host.innerHTML = band(stage) + tabBook(stage, !raise); if (raise) tbTimers.push(setTimeout(() => { const tb = host.querySelector(".tb"); if (tb) tb.classList.add("up"); }, 60)); };
+  const old = host.querySelector(".tb");
+  if (still || REDUCE || !prev || !old || !turnsOn()) { settle(!still && !REDUCE); return; }
+  const wasUp = old.classList.contains("up"); old.classList.remove("up", "still"); // fold the old pieces flat
+  tbTimers.push(setTimeout(() => {
+    const L = fwd ? prev : stage, R = fwd ? stage : prev;
+    const face = fwd ? `<div class="tb-face front">${tbHalf(prev, "r")}</div><div class="tb-face backf">${tbHalf(stage, "l")}</div>`
+                     : `<div class="tb-face front">${tbHalf(prev, "l")}</div><div class="tb-face backf">${tbHalf(stage, "r")}</div>`;
+    host.innerHTML = band(prev) + band(stage).replace('class="stage-band"', 'class="stage-band next"') +
+      `<div class="tb turning"><div class="tb-book"><div class="tb-cover"></div>${tbHalf(fwd ? prev : stage, "l").replace("tb-half l", "tb-half l base")}${tbHalf(fwd ? stage : prev, "r").replace("tb-half r", "tb-half r base")}<div class="tb-leaf ${fwd ? "fwd" : "back"}">${face}</div></div></div>`;
+    void L; void R;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const lf = host.querySelector(".tb-leaf"), nx = host.querySelector(".stage-band.next"); if (lf) lf.classList.add("go"); if (nx) nx.classList.add("in"); }));
+    tbTimers.push(setTimeout(() => settle(true), 900));
+  }, wasUp ? 420 : 0));
 }
 const INTRO_SCENES = 4;
 /* drag the book (or tip the phone) and it leans a little, then settles back */
