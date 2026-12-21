@@ -38,10 +38,11 @@ const GRASS = (fill, edge) => `<svg viewBox="0 0 600 100" preserveAspectRatio="n
 const INTRO_SCENES = 4;
 function introPieces(k) {
   const crop = (file) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet"><image href="art/${file}.webp" x="0" y="0" width="941" height="1672"/></svg>`;
-  const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp" alt="">`;
+  const svg = (body) => `<svg viewBox="40 430 860 820" preserveAspectRatio="xMidYMax meet">${body}</svg>`, img = (n) => `<img src="art/${n}.webp?v=${encodeURIComponent(VERSION)}" alt="" onerror="this.style.visibility='hidden'">`;
   const art = (n, fb) => hasArt(n) ? img(n) : fb;
   const row = (w, h, items) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet">${items.map(([f, x, y, iw, ih]) => `<image href="art/${f}.webp" x="${x}" y="${y}" width="${iw}" height="${ih}"/>`).join("")}</svg>`;
-  const hedge = { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") }, grass = { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") };
+  // the paper hedge is only a stand-in backdrop; the papercraft back pieces bring their own trees
+  const hedge = hasArt("intro-pop-back") ? null : { id: "hedge", b: .7, w: .96, ar: .15, html: GRASS("#0b2a3a", "#06141f") }, grass = { id: "grass", b: .015, w: .94, ar: .09, html: GRASS("#2f8a3e", "#0f3a1e") };
   const scenes = [
     [hedge, // 0 · name: the camp
       { id: "back", b: .3, w: hasArt("intro-pop-back") ? .7 : .62, ar: hasArt("intro-pop-back") ? .735 : .9, html: art("intro-pop-back", crop("camp-clearing")) },

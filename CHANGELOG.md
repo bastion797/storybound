@@ -1,5 +1,9 @@
 # Storybound — changelog
 
+## 2.0 preview 5.1 — Opening fix (Dec 21, 2026)
+- Fixed the first pop-up page on Android, where the row of paper pines didn't load. It showed a broken image box with dark blocks beside it. The pop-up images now always load fresh with each new version, and a piece that can't load hides itself instead of showing a broken box.
+- Removed the old stand-in hedge behind the scenes. Your papercraft backdrops have their own trees.
+
 ## 2.0 preview 5.0 — The papercraft book (Dec 21, 2026)
 - **All 44 Round 3 papercraft images are in.**
 - **Opening:** new book cover, star sky, endpapers and page paper, the Heart's talking face, and every pop-up piece in the four scenes (camp, eggs in the grove, dusk with the moon and Moth, the Iron Bear by the fire).
