@@ -18,11 +18,18 @@ const FOLK = {
   lotuskoi: { face: 1, go: "glide", v: 34 }, candle: { face: 1, go: "hop", v: 42 }, shadowpup: { face: -1, go: "walk", v: 76 },
 };
 const GUARD_GO = { moth: "fly", koi: "fly", owl: "hop", parrot: "hop" };
+const FOLK_PACE = 0.5;            // how fast everyone strolls; 1 is the speed in the table above
+const FOLK_CHATTY = 0.4;         // chance that a rested spirit walks over to someone for a chat
+const FOLK_CHATS = 5;            // most chats going on at once in the whole village
 const FOLK_SAME = 3;             // at most this many of one kind per building
 const FOLK_WANDER = 0.14;        // chance that a stroll goes to another neighborhood
 let FOLK_DEMO = 0;               // debug only, never saved: draw every building at this tier
 
-const villageTier = (r) => FOLK_DEMO || (S.nests[r] ? S.tiers[r] || 1 : 0);
+const DEMO_ORDER = ["wealth", "order", "kin", "mind", "craft", "nourish", "voices", "rest", "wander", "body", "inner"];
+const villageTree = () => { const t = treeStage(); return FOLK_DEMO ? { ...t, ...t.all[FOLK_DEMO - 1], i: FOLK_DEMO - 1, pct: 0 } : t; };
+const villageOpen = (r) => FOLK_DEMO ? DEMO_ORDER.indexOf(r) < villageTree().plots : S.realms[r] === false || plotOpen(r);
+const villageFree = () => (FOLK_DEMO ? 0 : plotsFree());
+const villageTier = (r) => FOLK_DEMO ? (villageOpen(r) ? FOLK_DEMO : 0) : S.nests[r] ? S.tiers[r] || 1 : 0;
 /* Who lives at one building. The building's tier is the number of residents. Befriended spirits come first,
    then neighbors the player has not befriended yet. Rare and mythic spirits only show once befriended. */
 function residentsOf(r) {
@@ -44,14 +51,14 @@ const villageFolk = () => REALM_IDS().flatMap(residentsOf);
 
 /* ---------- where they can walk ---------- */
 const FIELD = { x0: 70, x1: VILLAGE_W - 70, y0: 1326, y1: 1450 };   // the road and the grass around it
-const LAWN = { y0: 905, y1: 965 };                                    // the grass behind the houses, in front of the great tree
+const LAWN = { y0: 912, y1: 968 };                                    // the grass behind the houses, in front of the great tree
 const plotBase = (y) => y + 45;                                      // where a building meets the ground
 const zAt = (y) => Math.round(y / 4);
 const rnd = (a, b) => a + Math.random() * (b - a);
 /* A stroll may not pass through a building or a decoration, because a flat piece would pop from behind it to in front of it. */
 function pathClear(x0, y0, x1, y1) {
   const hits = (cx, cy, half) => { if ((y0 - cy) * (y1 - cy) >= 0) return false; const x = x0 + ((x1 - x0) * (cy - y0)) / (y1 - y0); return Math.abs(x - cx) < half; };
-  for (const r in PLOTS) if (hits(PLOTS[r].x, plotBase(PLOTS[r].y), 185)) return false;
+  for (const r in PLOTS) if (villageOpen(r) && hits(PLOTS[r].x, plotBase(PLOTS[r].y), 185)) return false;
   return !S.placed.slice(0, DECOR_SLOTS.length).some((d, i) => hits(DECOR_SLOTS[i][0], DECOR_SLOTS[i][1], 120));
 }
 function yardSpot(w) { // right by their own building
@@ -75,6 +82,7 @@ function folkTarget(w, all) {
 
 /* ---------- drawing ---------- */
 const folkState = new Map();     // survives re-renders, so nobody jumps when a sheet opens
+let folkChats = [];
 let folkLive = [], folkRaf = 0, folkLast = 0, folkK = 0, folkView = [0, 0], folkTalk = null, villageScroll = null;
 const folkStill = () => !campMotion();
 function folkHtml(list) {
@@ -122,7 +130,7 @@ function placeFolk(w) {
 
 /* ---------- moving ---------- */
 const faceTo = (w, dir) => { if (dir) w.dir = dir > 0 ? 1 : -1; };
-function restFolk(w, a = 0.8, b = 4.5) { w.mode = "idle"; w.wait = rnd(a, b); w.tx = w.x; w.ty = w.y; }
+function restFolk(w, a = 1.5, b = 6) { w.meet = null; w.mode = "idle"; w.wait = rnd(a, b); w.tx = w.x; w.ty = w.y; }
 function stepFolk(w, dt, all) {
   w.time += dt;
   if (w.delay > 0) { w.delay -= dt; return; }
@@ -131,30 +139,69 @@ function stepFolk(w, dt, all) {
   const want = w.dir === w.face ? 0 : 180, d = want - w.ry;
   if (d) w.ry += Math.sign(d) * Math.min(Math.abs(d), dt * 520);   // the paper flip, about a third of a second
   if (w.mode === "walk") {
-    const dx = w.tx - w.x, dy = w.ty - w.y, dist = Math.hypot(dx, dy), go = w.v * dt;
-    if (dist <= go) { w.x = w.tx; w.y = w.ty; restFolk(w); greetFolk(w, all); return; }
+    const dx = w.tx - w.x, dy = w.ty - w.y, dist = Math.hypot(dx, dy), go = w.v * FOLK_PACE * dt;
+    if (dist <= go) { w.x = w.tx; w.y = w.ty; const o = w.meet; restFolk(w); startChat(w, o && canChat(o) ? o : neighbor(w, all)); return; }
     w.x += (dx / dist) * go; w.y += (dy / dist) * go;
-    w.step += (dt * w.v) / (w.go === "hop" ? 46 : 24);
+    w.step += go / (w.go === "hop" ? 34 : 17);
+  } else if (w.chat) {
+    // standing still while they talk
   } else if ((w.wait -= dt) <= 0) {
-    const to = folkTarget(w, all);
+    const to = visitSpot(w, all) || folkTarget(w, all);
     if (!to) { restFolk(w, 0.5, 1.5); return; }
     [w.tx, w.ty] = to; w.mode = "walk"; w.step = 0;
     if (Math.abs(w.tx - w.x) > 6) faceTo(w, w.tx - w.x);
   }
 }
-/* Two spirits that stop near each other turn and say hello. */
-function greetFolk(w, all) {
-  if (Math.random() > 0.6) return;
-  const o = all.find((x) => x !== w && x.mode === "idle" && x.pop >= 1 && x !== folkTalk?.w && Math.abs(x.x - w.x) < 190 && Math.abs(x.x - w.x) > 60 && Math.abs(x.y - w.y) < 45);
-  if (!o) return;
-  faceTo(w, o.x - w.x); faceTo(o, w.x - o.x); w.wait = o.wait = 2.6; o.jump = 1;
-  const e = document.createElement("span"); e.className = "v-emote"; e.textContent = pick(["♥", "♪", "!", "★"]); e.style.bottom = `${o.ph + 12}px`;
-  o.el.appendChild(e); setTimeout(() => e.remove(), 1700);
+/* ---------- stopping to talk: two spirits face each other and take turns with tiny speech bubbles ---------- */
+const canChat = (o) => o.mode === "idle" && !o.chat && o.pop >= 1 && o !== folkTalk?.w && folkLive.includes(o);
+const chatGap = (a, b) => ((a.pw || 40) + (b.pw || 40)) / 2 / (folkK || 1) + 10;
+const chatRoom = (x, y) => folkChats.length < FOLK_CHATS && !folkChats.some((c) => Math.abs(c.a.x - x) < 340 && Math.abs(c.a.y - y) < 260);
+function neighbor(w, all) { return all.find((o) => o !== w && canChat(o) && Math.abs(o.x - w.x) < 200 && Math.abs(o.x - w.x) > 60 && Math.abs(o.y - w.y) < 45) || null; }
+/* Walk up beside someone who is standing around. They wait for the visitor. */
+function visitSpot(w, all) {
+  if (Math.random() > FOLK_CHATTY) return null;
+  const near = all.filter((o) => o !== w && canChat(o) && !all.some((q) => q.meet === o) && !!o.lawn === !!w.lawn && Math.abs(o.x - w.x) < 520 && chatRoom(o.x, o.y));
+  for (let i = 0; near.length && i < 4; i++) {
+    const o = pick(near), x = o.x + (w.x < o.x ? -1 : 1) * chatGap(w, o), y = o.y + 1;
+    if (x < FIELD.x0 || x > FIELD.x1 || !pathClear(w.x, w.y, x, y)) continue;
+    w.meet = o; o.wait = Math.hypot(x - w.x, y - w.y) / (w.v * FOLK_PACE) + 1.5;
+    return [x, y];
+  }
+  return null;
+}
+function startChat(a, b) {
+  if (!b || !chatRoom(a.x, a.y)) return;
+  const any = getPath("village.chats.any") || [], own = getPath("village.chats." + a.realm) || [];
+  const talk = pick(Math.random() < 0.6 && own.length ? own : any); if (!talk) return;
+  faceTo(a, b.x - a.x); faceTo(b, a.x - b.x);
+  const c = { a, b, lines: talk.map((l) => fill(l, baseVars())), i: 0, t: 0.45, line: null, el: null };
+  a.chat = b.chat = c; folkChats.push(c);
+}
+function stepChats(dt) {
+  for (const c of [...folkChats]) {
+    if ((c.t -= dt) > 0) continue;
+    if (c.el) { c.el.remove(); c.el = null; }
+    if (c.line) { c.line = null; c.t = 0.3; continue; }       // a short breath between lines
+    if (c.i >= c.lines.length) { endChat(c); continue; }
+    c.who = c.i % 2 ? c.b : c.a; c.line = c.lines[c.i++]; c.t = 1.7 + c.line.length * 0.045;
+    c.who.jump = 0.6; sayBubble(c);
+  }
+}
+function sayBubble(c) {
+  const board = $("#village .v-board"), w = c.who; if (!board || !folkK || !w.ph) return;
+  const el = document.createElement("span"); el.className = "v-chat"; el.textContent = c.line;
+  el.style.left = `${w.x * folkK}px`; el.style.top = `${w.y * folkK - w.ph * (0.88 + ((w.y - 1100) / 350) * 0.2) - (w.go === "fly" ? 62 : 8) * folkK}px`;
+  board.appendChild(el); c.el = el;
+}
+function endChat(c) {
+  if (c.el) c.el.remove();
+  folkChats = folkChats.filter((x) => x !== c); c.a.chat = c.b.chat = null; restFolk(c.a, 0.6, 3); restFolk(c.b, 0.6, 3);
 }
 function folkTick(t) {
   folkRaf = 0;
   if (!$("#village")) { folkLast = 0; folkLive = []; return; }
   const dt = Math.min(0.06, (t - (folkLast || t)) / 1000); folkLast = t;
+  stepChats(dt);
   for (const w of folkLive) {
     stepFolk(w, dt, folkLive);
     const px = w.x * folkK, seen = px > folkView[0] - 130 && px < folkView[1] + 130;
@@ -167,6 +214,7 @@ function folkTick(t) {
 ACT.folkTap = (key) => {
   const w = folkLive.find((x) => x.key === key); if (!w) return;
   if (folkTalk) endTalk();
+  if (w.chat) endChat(w.chat);
   const m = w.id && MINOR(w.id), friend = m && S.caught[m.id];
   restFolk(w, 4.2, 4.2); if (!folkStill()) w.jump = 1;
   const line = !m ? msg("village.villager", { building: buildingName(w.realm) }) : friend ? m.lore : msg("village.stranger", { realm: R(w.realm).name });
@@ -189,7 +237,7 @@ function folkLayout() {
 }
 AFTER.push(() => {
   const v = $("#village"); endTalk();
-  if (!v) { folkLive = []; folkState.clear(); villageScroll = null; return; }
+  if (!v) { folkLive = []; folkChats = []; folkState.clear(); villageScroll = null; return; }
   if (villageScroll !== null) v.scrollLeft = villageScroll;
   v.onscroll = () => { villageScroll = v.scrollLeft; folkView = [v.scrollLeft, v.scrollLeft + v.clientWidth]; for (const w of folkLive) if (folkStill()) placeFolk(w); };
   const byKey = Object.fromEntries(villageFolk().map((f) => [f.key, f])), first = !folkState.size;
@@ -209,6 +257,7 @@ AFTER.push(() => {
   });
   for (const key of [...folkState.keys()]) if (!byKey[key]) folkState.delete(key);
   folkK = 0; folkLayout();
+  for (const c of [...folkChats]) { if (folkStill() || !folkLive.includes(c.a) || !folkLive.includes(c.b)) endChat(c); else { c.el = null; if (c.line) sayBubble(c); } }
   if (!folkStill() && !folkRaf) { folkLast = 0; folkRaf = requestAnimationFrame(folkTick); }
   if (folkStill() && folkRaf) { cancelAnimationFrame(folkRaf); folkRaf = 0; }
 });

@@ -244,7 +244,7 @@ body.intro-mode #app { max-width: none; padding: 0; margin: 0; }
 .v-plot .v-nest { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 0 #030a24); }
 .v-plot.empty .v-nest { opacity: .38; filter: grayscale(.8) brightness(.9); }
 .v-name { position: absolute; z-index: 800; pointer-events: none; transform: translateX(-50%); white-space: nowrap; background: var(--ivory); color: var(--ink); border: 2px solid var(--contour); border-radius: 10px; padding: 1px 8px; font: 800 11px var(--head); }
-.v-name.empty { opacity: .85; font-weight: 700; }
+.v-name.empty { font-weight: 700; }
 .v-plot:focus-visible { outline: 3px solid #5fe0ff; border-radius: 16px; }
 .v-decor { position: absolute; width: 5.2%; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 3px 0 #030a24); }
 .camp.in-village .camp-hint { display: none; }

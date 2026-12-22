@@ -540,6 +540,83 @@
   "empty": "Build a nest on a plot and its spirits move in.",
   "one": "1 spirit lives here. Tap it to say hello.",
   "count": "{count} spirits live here. Tap one to say hello.",
+  "room": "Room for {count} more plots. Tap a + when you're ready.",
+  "room_one": "Room for 1 more plot. Tap a + when you're ready.",
+  "plot_ask": "Ready to bring some {realm} into your days? Open this plot and start small. There's no rush.",
+  "plot_locked": "This plot opens as the tree grows. Next up: {next}.",
+  "plot_opened": "A new plot is yours: the {building}.",
+  "first_steps": "One small way to start:",
+  "tree_about": "The tree grows with everything you do. Each time it grows, there's room to add something new to your days.",
+  "tree_next": "{left} more essence and it becomes: {next}. That makes room for {more} more plots.",
+  "tree_full": "The tree is fully grown. Every plot is open.",
+  "tree_grew": "The tree has grown: {tree}! There's room for something new.",
+  "chats": {
+   "any": [
+    ["Lovely night.", "The best kind."],
+    ["Going far?", "Just to the road."],
+    ["You look cheerful!", "I had a good nap."],
+    ["Did you hear that?", "Just an owl.", "Oh, good."],
+    ["Nice to see you.", "You too!"],
+    ["Is that a new roof?", "It is!"],
+    ["The lanterns are lit.", "So cozy."],
+    ["Race you to the path!", "Maybe later."]
+   ],
+   "body": [
+    ["Ten more laps!", "Ten? Already?"],
+    ["Feel that? Muscle.", "Very impressive."],
+    ["Warm up first.", "Always."]
+   ],
+   "rest": [
+    ["Sleepy yet?", "Almost."],
+    ["The moon's up.", "Then so am I."],
+    ["I dreamed of soup.", "Good soup?", "Great soup."]
+   ],
+   "nourish": [
+    ["Something smells good.", "It's the bread!"],
+    ["More basil?", "Always more basil."],
+    ["Soup's on!", "Coming!"]
+   ],
+   "mind": [
+    ["Read anything good?", "Three pages!"],
+    ["I learned a word.", "Tell me!"],
+    ["Shh, I'm reading.", "Sorry!"]
+   ],
+   "wealth": [
+    ["I saved a coin!", "Just one?", "It's a start."],
+    ["Counted twice.", "Same number?", "Yes!"],
+    ["Shiny, isn't it?", "Very."]
+   ],
+   "kin": [
+    ["I brought you a letter.", "For me?"],
+    ["Stay for supper?", "I'd love to."],
+    ["Missed you!", "I was gone an hour."]
+   ],
+   "craft": [
+    ["What are you making?", "I'm not sure yet."],
+    ["Too much blue?", "Never."],
+    ["Hum that again!", "La la la!"]
+   ],
+   "voices": [
+    ["Hola!", "Bonjour!"],
+    ["New word today?", "Ciao!"],
+    ["Say it slower.", "Buenas noches."]
+   ],
+   "wander": [
+    ["Found a new path.", "Where does it go?", "No idea!"],
+    ["Smells like rain.", "Finally!"],
+    ["Seen the river?", "Twice today."]
+   ],
+   "order": [
+    ["Right on time.", "As always."],
+    ["One thing at a time.", "That's the trick."],
+    ["Is it tidy now?", "Nearly."]
+   ],
+   "inner": [
+    ["Breathe in.", "And out."],
+    ["So quiet here.", "I like it."],
+    ["Thankful for today.", "Me too."]
+   ]
+  },
   "stranger": [
    "Waves, but keeps a little distance. Keep doing {realm} quests and it may ride along on one.",
    "Looks up, a bit shy. Finish more {realm} quests and you might befriend it."

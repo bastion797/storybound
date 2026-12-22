@@ -201,7 +201,7 @@ function renderIntro() {
   const st = introState(), step = INTRO_STEPS[st.step]; let h = "";
   if (step === "name") h = introCard("Welcome to Storybound", "I'm the Heart, the little fire at the center of your camp. What should I call you?",
     `<form data-sub="inName" class="intro-form"><input id="inName" type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(st.name)}" aria-label="Your name"><button class="gold">Let's go</button></form><p class="intro-note">Four quick taps. You can change anything later.</p>`);
-  else if (step === "focus") h = introCard(`What do you want to grow, ${st.name || "friend"}?`, "Pick up to three. These get suggestions first; everything else still counts.",
+  else if (step === "focus") h = introCard(`What do you want to grow, ${st.name || "friend"}?`, "Pick up to three. These are your first village plots. You can open more as you grow.",
     `<div class="intro-tiles">${REALM_IDS().map((k) => { const on = st.focus.includes(k); return `<button class="intro-tile ${on ? "on" : ""}" data-act="inFocus" data-arg="${k}" aria-pressed="${on}" style="--rc:${R(k).color}"><b>${esc(R(k).name)}</b><small>${esc(R(k).creature)}</small></button>`; }).join("")}</div>`,
     `<button class="gold wide" data-act="inNext" ${st.focus.length ? "" : "disabled"}>${st.focus.length ? `Next (${st.focus.length} of ${FOCUS_MAX})` : "Pick at least one"}</button>`);
   else if (step === "rhythm") {
@@ -330,9 +330,9 @@ function incenseCard() {
     ${odds.map((o) => chip(`${R(o.realm).scent} ${Math.round(o.share * 100)}%${(S.misses[o.realm] || 0) >= C.incense.pityMisses ? " · next for sure" : ""}`, o.share >= C.incense.pityShare ? "hot" : "")).join("")}</div></div></div>`;
 }
 function nestsCard() {
-  const cost = nestCost(), open = chosenRealms().filter((r) => !S.nests[r]).sort((a, b) => lifetimeEssence(b) - lifetimeEssence(a));
+  const cost = nestCost(), open = openPlots().filter((r) => !S.nests[r]).sort((a, b) => lifetimeEssence(b) - lifetimeEssence(a));
   const row = (r) => { const es = lifetimeEssence(r); return `<div class="li row">${artFor("nest-" + r) ? ph("nest-" + r, 52, 52, 1, "flex:0 0 52px;" + (S.nests[r] ? "" : "filter:grayscale(.7) brightness(.8)")) : ""}<div class="grow"><b>${esc(R(r).building)}</b> ${realmChip(r)}${bar((es / cost) * 100)}<div class="small muted">${Math.min(es, cost)} / ${cost} essence</div></div>${es >= cost ? `<button class="btn sm" data-act="build" data-arg="${r}">Build</button>` : ""}</div>`; };
-  return `<div class="card list">${open.slice(0, 3).map(row).join("") || `<div class="li small muted">Every chosen realm has a nest.</div>`}${open.length > 3 ? `<details><summary>${open.length - 3} more</summary>${open.slice(3).map(row).join("")}</details>` : ""}</div>
+  return `<div class="card list">${open.slice(0, 3).map(row).join("") || `<div class="li small muted">Every open plot has a nest.</div>`}${open.length > 3 ? `<details><summary>${open.length - 3} more</summary>${open.slice(3).map(row).join("")}</details>` : ""}</div>
     <div class="small muted" style="margin:6px 2px">Building needs essence but doesn't spend it. ${Object.keys(S.nests).length ? "Later nests need " + C.nests.later + "." : "Your first nest only needs " + C.nests.first + "."}</div>`;
 }
 ACT.build = (r) => { const res = buildNest(r); if (!res) return; render(); UI_QUEUE.push({ type: "scene", kind: "nest", realm: r }); if (res.arrived) UI_QUEUE.push({ type: "scene", kind: "arrive", realm: res.arrived }); flushQueue(); };
@@ -341,12 +341,21 @@ function plotPanel(r) {
   if (declined) return `<div class="card"><div class="px">${esc(S.scenery[r] || "Garden")}</div><p class="small muted">${esc(R(r).name)} isn't one of your realms, so this plot is scenery.</p>
     <div class="row wrap">${(C.scenery || []).map((s) => `<button class="btn ghost sm" data-act="scenery" data-arg="${r}|${s}">${esc(s)}</button>`).join("")}<button class="btn sm" data-act="restoreRealm" data-arg="${r}">Bring ${esc(R(r).name)} back</button></div></div>`;
   const { cur, curT, next } = tierInfo(r), g = S.guardians[r];
-  return `<div class="card"><div class="row"><div class="grow"><div class="px" style="font-size:18px">${esc(R(r).building)}</div><div class="small muted">${esc(R(r).name)} · ${cur ? esc(curT.name) + " (tier " + cur + ")" : "Ruin"} · lifetime essence ${lifetimeEssence(r)}</div></div>${ph(`building-${r}-tier${cur}`, 96, 96, 0.6)}</div>
-    ${!S.nests[r] ? `<p class="small">Rebuild it as a nest with ${nestCost()} ${esc(R(r).name)} essence (you have ${lifetimeEssence(r)}).</p>${canBuild(r) ? `<button class="btn" data-act="build" data-arg="${r}">Build nest</button>` : ""}` : ""}
+  return `<div class="card"><div class="row"><div class="grow"><div class="px" style="font-size:18px">${esc(R(r).building)}</div><div class="small muted">${esc(R(r).name)} · ${cur ? esc(curT.name) + " (tier " + cur + ")" : plotOpen(r) ? "Empty plot" : "Not open yet"} · lifetime essence ${lifetimeEssence(r)}</div></div>${ph(`building-${r}-tier${cur}`, 96, 96, 0.6)}</div>
+    ${!S.nests[r] && !plotOpen(r) ? `<p class="small">${esc(plotsFree() ? msg("village.plot_ask", { realm: R(r).name }) : msg("village.plot_locked", { next: treeStage().next?.name || "" }))}</p>${plotsFree() ? `<button class="btn" data-act="openPlot" data-arg="${r}">Open this plot</button>` : ""}` : !S.nests[r] ? `<p class="small">Rebuild it as a nest with ${nestCost()} ${esc(R(r).name)} essence (you have ${lifetimeEssence(r)}).</p>${canBuild(r) ? `<button class="btn" data-act="build" data-arg="${r}">Build nest</button>` : ""}` : ""}
     ${S.nests[r] && next ? `<p class="small">Next: <b>${esc(next.name)}</b> needs ${next.essence} lifetime essence and ${next.gold} gold.</p><button class="btn sm" data-act="upgrade" data-arg="${r}" ${canUpgrade(r) ? "" : "disabled"}>Upgrade</button>` : ""}
+    ${plotOpen(r) && (newPlots().includes(r) || lifetimeEssence(r) < C.nests.later) ? firstSteps(r) : ""}
     <div class="row wrap" style="margin-top:8px"><button class="btn ghost sm" data-act="open" data-arg="${R(r).tool}">Open ${esc((TOOL(R(r).tool) || {}).name || "tool")}</button>${g ? `<button class="btn ghost sm" data-act="rename" data-arg="${r}">Rename spirit</button>` : ""}${g && guardianStage(r).n >= 5 ? `<button class="btn ghost sm" data-act="prestige" data-arg="${r}">Transcend</button>` : ""}<button class="btn ghost sm" data-act="declineRealm" data-arg="${r}">Turn into scenery</button></div></div>
     ${g ? guardianCard(r) : ""}`;
 }
+/* a small way in for a new plot: a couple of easy quests and one potion, added only if the player taps them */
+function firstSteps(r) {
+  const qs = (MSG.suggestions?.[r] || []).filter((t) => !S.quests.some((q) => q.label === t && !q.entry)).slice(0, 2);
+  const i = ((C.ideas || {}).potions || []).findIndex((p) => p.realm === r && !S.rituals.some((x) => x.label === p.label));
+  const pot = i >= 0 ? C.ideas.potions[i] : null; if (!qs.length && !pot) return "";
+  return `<p class="small" style="margin:10px 0 4px"><b>${esc(msg("village.first_steps"))}</b></p><div class="idea-chips">${qs.map((t) => `<button class="idea" data-act="stepQuest" data-arg="${r}|${esc(t)}">＋ ${esc(t)}</button>`).join("")}${pot ? `<button class="idea" data-act="useIdea" data-arg="potions|${i}">＋ Potion: ${esc(pot.label)}</button>` : ""}</div>`;
+}
+ACT.stepQuest = (a) => { const i = a.indexOf("|"); addQuest(a.slice(i + 1), "small", a.slice(0, i), true); };
 ACT.upgrade = (r) => { if (upgradeBuilding(r)) { toast(`${R(r).building} upgraded!`); render(); } };
 ACT.scenery = (a) => { const [r, s] = a.split("|"); S.scenery[r] = s; persist(); render(); };
 ACT.declineRealm = async (r) => { if (await confirmBox(`Turn the ${R(r).building} into scenery? Its spirit, history and progress are kept if you come back.`, "Yes", "Cancel")) { S.realms[r] = false; S.profile.focus = S.profile.focus.filter((x) => x !== r); persist(); render(); } };
@@ -410,7 +419,7 @@ function suggestionsToday() {
   while (out.length < tiny && pool.length) out.push({ text: pool.splice(Math.floor(rnd() * pool.length), 1)[0], realm: null, size: "tiny" });
   if (e !== "low") {
     const max = e === "good" ? (b && b.C >= 14 ? 3 : 2) : 2;
-    const realms = (S.profile.focus || []).filter((r) => S.realms[r]);
+    const realms = [...new Set([...newPlots(), ...(S.profile.focus || [])])].filter((r) => S.realms[r]); // a newly opened plot gets the first suggestion for two weeks
     if (b && b.E >= 14 && S.realms.kin && !realms.includes("kin")) realms.push("kin");
     for (const r of realms) { if (out.length >= max) break; const arr = MSG.suggestions?.[r]; if (arr && arr.length) out.push({ text: arr[Math.floor(rnd() * arr.length)], realm: r, size: "small" }); }
   }

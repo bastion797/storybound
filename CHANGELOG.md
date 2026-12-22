@@ -1,13 +1,18 @@
 # Storybound — changelog
 
 ## 2.0 preview 6.3 — Spirits walk around the village (Dec 21, 2026)
-- **The village is alive.** Each building has its own spirits that stroll nearby, stop, greet each other and now and then visit another neighborhood. They are flat paper characters: they bob as they walk, and flip over like a sheet of paper when they turn. Hares hop, moths and birds fly, the gear snail takes its time.
+- **The village is alive.** Each building has its own spirits that stroll nearby at an easy pace, stop to rest and now and then visit another neighborhood. They are flat paper characters: they bob as they walk, and flip over like a sheet of paper when they turn. Hares hop, moths and birds fly, the gear snail takes its time.
 - **It fills up as you build.** A building's tier is how many spirits live there, from 1 when it's new to 5 when it's Legendary. The Treasury, Speaking tower and Studio stop at 3 for now, because they have only one common kind of spirit. Spirits you have befriended come first, and rare and mythic ones only show up once you have befriended them.
 - Guardians walk around too, instead of standing beside their building. Tap one to open its building.
+- **The tree grows with you.** The village starts with a sprout, then a sapling, a young tree, the Hearth-Tree and finally the great Hearth-Tree. It also gets a little bigger between stages. Tap it to see what's next. The stages are in content.json under campfire.tree.
+- **Plots open as the tree grows.** You start with only the plots of your focus realms (up to 3). Each growth makes room for 2 more (5, 7, 9, then all 11), and you choose which to open and when. Nests you have already built always stay.
+- A new plot offers one small way to start: two easy quests and a potion, added only if you tap them. For two weeks its realm also comes first in the daily suggestions.
+- They stop to talk: one walks up to another, they face each other and take turns with tiny speech bubbles. The little conversations are in messages.json under "village.chats", some for everyone and some for each building.
+- Building names stay hidden until you need them. On PC they show on mouse-over, and a click opens the building. On a phone the first tap shows the name and a second tap opens it.
 - Tap a spirit and it hops and says something. Its lines are in messages.json under "village".
 - The village's bottom bar is shorter, so the road stays in view. The village opens on a building you have built, and keeps its place when you close a sheet.
 - With camp motion off (or reduced motion on the device) the spirits stand still.
-- Debug has "Village preview" buttons (new, growing, full) that show a busier village without changing your save.
+- Debug has "Village preview" buttons (one for each size of the tree) that show a busier village without changing your save.
 - Ready for optional extra villagers: art/villager-<realm>-1 and -2, facing right.
 
 ## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
