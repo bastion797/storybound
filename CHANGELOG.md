@@ -13,7 +13,7 @@
 - The village's bottom bar is shorter, so the road stays in view. The village opens on a building you have built, and keeps its place when you close a sheet.
 - With camp motion off (or reduced motion on the device) the spirits stand still.
 - Debug has "Village preview" buttons (one for each size of the tree) that show a busier village without changing your save.
-- Ready for optional extra villagers: art/villager-<realm>-1 and -2, facing right.
+- Ready for optional extra villagers: art/villager-<realm>-1 to -4, facing right.
 
 ## 2.0 preview 6.0 — One storybook for every tab (Dec 21, 2026)
 - **The tabs share one pop-up book.** Switching tabs turns its page, just like the opening. The pieces fold flat, the page turns, then the new tab's pieces stand up and the menus below change.

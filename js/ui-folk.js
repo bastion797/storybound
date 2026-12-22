@@ -17,8 +17,13 @@ const FOLK = {
   gearsnail: { face: 1, go: "glide", v: 17 }, quillwren: { face: -1, go: "hop", v: 58 },
   lotuskoi: { face: 1, go: "glide", v: 34 }, candle: { face: 1, go: "hop", v: 42 }, shadowpup: { face: -1, go: "walk", v: 76 },
 };
+/* extra villagers (art/villager-<realm>-1 to -4) walk unless they are listed here */
+const VILLAGER_GO = {
+  "voices-4": { go: "fly", v: 60 }, "nourish-4": { go: "fly", v: 44 }, "rest-4": { go: "fly", v: 34 }, "mind-4": { go: "fly", v: 46 }, "inner-4": { go: "fly", v: 54 },
+  "craft-4": { go: "hop", v: 52 }, "order-4": { go: "hop", v: 44 }, "wander-4": { go: "glide", v: 18 }, "rest-3": { v: 26 }, "kin-3": { v: 36 },
+};
 const GUARD_GO = { moth: "fly", koi: "fly", owl: "hop", parrot: "hop" };
-const FOLK_PACE = 0.5;            // how fast everyone strolls; 1 is the speed in the table above
+const FOLK_PACE = 0.35;           // how fast everyone strolls; 1 is the speed in the table above
 const FOLK_CHATTY = 0.4;         // chance that a rested spirit walks over to someone for a chat
 const FOLK_CHATS = 5;            // most chats going on at once in the whole village
 const FOLK_SAME = 3;             // at most this many of one kind per building
@@ -37,7 +42,7 @@ function residentsOf(r) {
   const mine = (C.minorSpirits || []).filter((m) => m.realm === r && FOLK[m.id]);
   const kinds = mine.filter((m) => S.caught[m.id]).map((m) => ({ id: m.id, art: "minor-" + m.id, ...FOLK[m.id] }));
   kinds.push(...mine.filter((m) => !S.caught[m.id] && ["common", "uncommon"].includes(m.rarity)).map((m) => ({ id: m.id, art: "minor-" + m.id, ...FOLK[m.id] })));
-  for (let i = 1; i <= 2; i++) if (hasArt(`villager-${r}-${i}`)) kinds.push({ id: null, art: `villager-${r}-${i}`, face: 1, go: "walk", v: 58 });
+  for (let i = 1; i <= 4; i++) if (hasArt(`villager-${r}-${i}`)) kinds.push({ id: null, art: `villager-${r}-${i}`, face: 1, go: "walk", v: 58, ...VILLAGER_GO[`${r}-${i}`] });
   const out = [], total = Math.max(n, mine.filter((m) => S.caught[m.id]).length);
   for (let i = 0; kinds.length && i < Math.min(total, kinds.length * FOLK_SAME); i++) {
     const k = kinds[i % kinds.length], round = Math.floor(i / kinds.length);
@@ -130,14 +135,14 @@ function placeFolk(w) {
 
 /* ---------- moving ---------- */
 const faceTo = (w, dir) => { if (dir) w.dir = dir > 0 ? 1 : -1; };
-function restFolk(w, a = 1.5, b = 6) { w.meet = null; w.mode = "idle"; w.wait = rnd(a, b); w.tx = w.x; w.ty = w.y; }
+function restFolk(w, a = 2, b = 7.5) { w.meet = null; w.mode = "idle"; w.wait = rnd(a, b); w.tx = w.x; w.ty = w.y; }
 function stepFolk(w, dt, all) {
-  w.time += dt;
+  w.time += dt * 0.75;
   if (w.delay > 0) { w.delay -= dt; return; }
   if (w.pop < 1) { w.pop = Math.min(1, w.pop + dt / 0.55); return; }
-  if (w.jump > 0) w.jump = Math.max(0, w.jump - dt / 0.42);
+  if (w.jump > 0) w.jump = Math.max(0, w.jump - dt / 0.55);
   const want = w.dir === w.face ? 0 : 180, d = want - w.ry;
-  if (d) w.ry += Math.sign(d) * Math.min(Math.abs(d), dt * 520);   // the paper flip, about a third of a second
+  if (d) w.ry += Math.sign(d) * Math.min(Math.abs(d), dt * 380);   // the paper flip, about half a second
   if (w.mode === "walk") {
     const dx = w.tx - w.x, dy = w.ty - w.y, dist = Math.hypot(dx, dy), go = w.v * FOLK_PACE * dt;
     if (dist <= go) { w.x = w.tx; w.y = w.ty; const o = w.meet; restFolk(w); startChat(w, o && canChat(o) ? o : neighbor(w, all)); return; }
@@ -174,16 +179,16 @@ function startChat(a, b) {
   const any = getPath("village.chats.any") || [], own = getPath("village.chats." + a.realm) || [];
   const talk = pick(Math.random() < 0.6 && own.length ? own : any); if (!talk) return;
   faceTo(a, b.x - a.x); faceTo(b, a.x - b.x);
-  const c = { a, b, lines: talk.map((l) => fill(l, baseVars())), i: 0, t: 0.45, line: null, el: null };
+  const c = { a, b, lines: talk.map((l) => fill(l, baseVars())), i: 0, t: 0.8, line: null, el: null };
   a.chat = b.chat = c; folkChats.push(c);
 }
 function stepChats(dt) {
   for (const c of [...folkChats]) {
     if ((c.t -= dt) > 0) continue;
     if (c.el) { c.el.remove(); c.el = null; }
-    if (c.line) { c.line = null; c.t = 0.3; continue; }       // a short breath between lines
+    if (c.line) { c.line = null; c.t = 0.6; continue; }       // a short breath between lines
     if (c.i >= c.lines.length) { endChat(c); continue; }
-    c.who = c.i % 2 ? c.b : c.a; c.line = c.lines[c.i++]; c.t = 1.7 + c.line.length * 0.045;
+    c.who = c.i % 2 ? c.b : c.a; c.line = c.lines[c.i++]; c.t = 2.6 + c.line.length * 0.065;
     c.who.jump = 0.6; sayBubble(c);
   }
 }

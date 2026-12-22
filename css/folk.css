@@ -5,7 +5,7 @@
 .v-folk { perspective: 420px; }
 .v-paper img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
 .v-shade { position: absolute; border-radius: 50%; background: #06122e; opacity: 0; }
-.v-chat { position: absolute; z-index: 850; transform: translate(-50%, -100%); transform-origin: 50% 100%; white-space: nowrap; background: #fff; color: var(--ink); border: 2px solid var(--contour); border-radius: 9px; padding: 1px 7px 2px; font: 700 10.5px/1.35 var(--head); pointer-events: none; animation: vChat .22s both; }
+.v-chat { position: absolute; z-index: 850; transform: translate(-50%, -100%); transform-origin: 50% 100%; white-space: nowrap; background: #fff; color: var(--ink); border: 2px solid var(--contour); border-radius: 9px; padding: 1px 7px 2px; font: 700 10.5px/1.35 var(--head); pointer-events: none; animation: vChat .35s both; }
 .v-chat::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 6px; height: 6px; margin-left: -4px; background: #fff; border: solid var(--contour); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 @keyframes vChat { 0% { transform: translate(-50%, -100%) scale(0); } 70% { transform: translate(-50%, -100%) scale(1.1); } 100% { transform: translate(-50%, -100%) scale(1); } }
 .v-say { position: absolute; z-index: 900; width: max-content; max-width: 230px; transform: translate(-50%, -100%); background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 14px; padding: 7px 12px 9px; font: 600 13px/1.35 var(--head); pointer-events: none; }
