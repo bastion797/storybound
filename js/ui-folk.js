@@ -42,7 +42,8 @@ function residentsOf(r) {
   const mine = (C.minorSpirits || []).filter((m) => m.realm === r && FOLK[m.id]);
   const kinds = mine.filter((m) => S.caught[m.id]).map((m) => ({ id: m.id, art: "minor-" + m.id, ...FOLK[m.id] }));
   kinds.push(...mine.filter((m) => !S.caught[m.id] && ["common", "uncommon"].includes(m.rarity)).map((m) => ({ id: m.id, art: "minor-" + m.id, ...FOLK[m.id] })));
-  for (let i = 1; i <= 4; i++) if (hasArt(`villager-${r}-${i}`)) kinds.push({ id: null, art: `villager-${r}-${i}`, face: 1, go: "walk", v: 58, ...VILLAGER_GO[`${r}-${i}`] });
+  const turn = dayDiff("2026-01-01", clock.today()); // the extra villagers take turns by day, so a full building still shows all of them
+  for (let k = 0; k < 4; k++) { const i = ((((turn + k) % 4) + 4) % 4) + 1; if (hasArt(`villager-${r}-${i}`)) kinds.push({ id: null, art: `villager-${r}-${i}`, face: 1, go: "walk", v: 58, ...VILLAGER_GO[`${r}-${i}`] }); }
   const out = [], total = Math.max(n, mine.filter((m) => S.caught[m.id]).length);
   for (let i = 0; kinds.length && i < Math.min(total, kinds.length * FOLK_SAME); i++) {
     const k = kinds[i % kinds.length], round = Math.floor(i / kinds.length);
