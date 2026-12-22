@@ -1,0 +1,43 @@
+/* village folk: flat paper spirits (js/ui-folk.js) */
+.village { isolation: isolate; }
+.v-folk { position: absolute; left: 0; top: 0; width: 0; height: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.v-paper { position: absolute; transform-origin: 50% 100%; transform: perspective(500px) rotateX(-90deg); will-change: transform; }
+.v-folk { perspective: 420px; }
+.v-paper img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+.v-shade { position: absolute; border-radius: 50%; background: #06122e; opacity: 0; }
+.v-chat { position: absolute; z-index: 850; transform: translate(-50%, -100%); transform-origin: 50% 100%; white-space: nowrap; background: #fff; color: var(--ink); border: 2px solid var(--contour); border-radius: 9px; padding: 1px 7px 2px; font: 700 10.5px/1.35 var(--head); pointer-events: none; animation: vChat .35s both; }
+.v-chat::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 6px; height: 6px; margin-left: -4px; background: #fff; border: solid var(--contour); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@keyframes vChat { 0% { transform: translate(-50%, -100%) scale(0); } 70% { transform: translate(-50%, -100%) scale(1.1); } 100% { transform: translate(-50%, -100%) scale(1); } }
+.v-say { position: absolute; z-index: 900; width: max-content; max-width: 230px; transform: translate(-50%, -100%); background: var(--ivory); color: var(--ink); border: 3px solid var(--contour); border-radius: 14px; padding: 7px 12px 9px; font: 600 13px/1.35 var(--head); pointer-events: none; }
+.v-say b { display: block; font-size: 14px; }
+.v-say::after { content: ""; position: absolute; left: calc(50% + var(--tail, 0px)); bottom: -9px; width: 12px; height: 12px; margin-left: -6px; background: var(--ivory); border: solid var(--contour); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+/* a shorter footer, so the road and the spirits on it stay in view */
+.camp-foot.v-foot { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 26px 16px 24px; text-align: left; background: linear-gradient(transparent, #06112ee6 55%); }
+.camp-foot.v-foot h1 { font-size: 19px; line-height: 1.15; }
+.camp-foot.v-foot p { font-size: 12.5px; line-height: 1.35; margin: 3px 0 0; }
+.camp-foot.v-foot .v-words { flex: 0 1 330px; min-width: 0; }
+.camp-foot.v-foot .foot-row { flex: 0 0 auto; margin: 0; width: auto; }
+.camp-foot.v-foot .gold { width: auto; white-space: nowrap; }
+/* a building's name shows on mouse-over, keyboard focus, or once it is tapped */
+.v-name { opacity: 0; transition: opacity .15s; }
+.v-plot:focus-visible + .v-name, .v-lot:focus-visible + .v-name, .v-name.on { opacity: 1; }
+@media (hover: hover) { .v-plot:hover + .v-name, .v-lot:hover + .v-name { opacity: 1; } .v-plot:hover .v-nest { transform: scale(1.04); } }
+.v-plot .v-nest { transition: transform .15s; }
+.v-plot:has(+ .v-name.on) .v-nest { transform: scale(1.06); }
+/* the plot's grass, sign and stepping stones, cut softly out of the full panorama */
+.v-ground { position: absolute; background-image: url(../art/village-panorama.webp); background-repeat: no-repeat; pointer-events: none; -webkit-mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000) intersect, linear-gradient(#0000, #000 4%, #000 96%, #0000); }
+/* a plot you may open */
+.v-lot { position: absolute; width: 8%; aspect-ratio: 2.4; transform: translate(-50%, -50%); border: 3px dashed #fff2ceb0; border-radius: 50%; background: #fff2ce22; cursor: pointer; padding: 0; }
+.v-lot i { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid var(--contour); background: #ffce51; color: var(--ink); font: 900 22px/28px var(--head); text-align: center; animation: vLot 2.4s ease-in-out infinite; }
+.v-lot:focus-visible { outline: 3px solid #5fe0ff; }
+@keyframes vLot { 50% { transform: translateY(-5px); } }
+.camp.still .v-lot i { animation: none; }
+/* the tree */
+.v-tree { position: absolute; transform: translate(-50%, -100%); padding: 0; border: 0; background: none; cursor: pointer; }
+.v-tree img { height: 100%; width: auto; display: block; user-select: none; transform-origin: 50% 100%; }
+.v-tree:focus-visible { outline: 3px solid #5fe0ff; border-radius: 20px; }
+.v-tree.grew img { animation: vGrow 1.5s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes vGrow { 0% { transform: scale(.55); } 100% { transform: scale(1); } }
+.look { position: relative; } .grew-dot { position: absolute; right: -3px; top: -3px; width: 13px; height: 13px; border-radius: 50%; background: #8fe06a; border: 2px solid var(--contour); }
+.camp-sheet .sheet-panel .card p { color: #e4ecff; }
+.camp-sheet .stage.on i { background: #7fd45a; box-shadow: none; }

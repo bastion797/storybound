@@ -21,22 +21,55 @@ let campVillage = false;
 const VILLAGE_W = 3200, VILLAGE_H = 1672;
 const PLOTS = {"body": {"x": 168, "y": 1030}, "rest": {"x": 454, "y": 1195}, "nourish": {"x": 740, "y": 1030}, "mind": {"x": 1026, "y": 1195}, "order": {"x": 1312, "y": 1054}, "wealth": {"x": 1598, "y": 1195}, "kin": {"x": 1884, "y": 1054}, "craft": {"x": 2170, "y": 1195}, "voices": {"x": 2456, "y": 1030}, "wander": {"x": 2742, "y": 1195}, "inner": {"x": 3028, "y": 1030}};
 const DECOR_SLOTS = [[330, 1360], [610, 1395], [890, 1350], [1180, 1390], [2020, 1390], [2310, 1350], [2600, 1395], [2880, 1360]];
-function nestArt(r) { const t = S.nests[r] ? tierInfo(r).cur || 1 : 1; return artFor(`building-${r}-tier${t}`); }
+function nestArt(r) { const t = villageTier(r) || 1; return artFor(`building-${r}-tier${t}`); }
 function guardianArtAt(r) { const g = S.guardians[r]; if (!g || guardianStage(r).n < 2) return null; return artFor(spiritAsset(r)); }
 function villageHtml() {
   const pct = (x, w) => (x / w * 100).toFixed(2) + "%";
+  const free = villageFree();
   const plots = REALM_IDS().filter((r) => PLOTS[r]).map((r) => {
-    const { x, y } = PLOTS[r], built = !!S.nests[r], off = S.realms[r] === false, art = nestArt(r), g = guardianArtAt(r);
+    const { x, y } = PLOTS[r], isOpen = villageOpen(r); if (!isOpen && !free) return "";
+    const built = !!villageTier(r), off = S.realms[r] === false, art = nestArt(r);
     const label = off ? esc(S.scenery[r] || "Garden") : `${esc(R(r).building)}${built ? "" : " · empty plot"}`;
-    return `<button class="v-plot ${built ? "built" : "empty"}" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)}" data-act="villagePlot" data-arg="${r}" aria-label="${label}">
-      ${art ? `<img class="v-nest" src="art/${art}.webp" alt="" draggable="false">` : ""}${g ? `<img class="v-guard" src="art/${g}.webp" alt="" draggable="false">` : ""}<span class="v-name">${label}</span></button>`;
+    if (!isOpen) return `<button class="v-lot" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)};z-index:${zAt(plotBase(y))}" data-act="villagePlot" data-arg="${r}" aria-label="Open a plot: ${esc(R(r).building)}"><i>+</i></button><span class="v-name empty${S.selPlot === r ? " on" : ""}" aria-hidden="true" style="left:${pct(x, VILLAGE_W)};top:${pct(y + 66, VILLAGE_H)}">${esc(R(r).name)}: ${esc(R(r).building)}</span>`;
+    return `<div class="v-ground" style="left:${pct(x - 145, VILLAGE_W)};top:${pct(y - 112, VILLAGE_H)};width:${pct(290, VILLAGE_W)};height:${pct(1348 - y + 112, VILLAGE_H)};background-size:${(VILLAGE_W / 290 * 100).toFixed(2)}% ${(VILLAGE_H / (1460 - y) * 100).toFixed(2)}%;background-position:${((x - 145) / (VILLAGE_W - 290) * 100).toFixed(3)}% ${((y - 112) / (VILLAGE_H - (1460 - y)) * 100).toFixed(3)}%"></div><button class="v-plot ${built ? "built" : "empty"}" style="left:${pct(x, VILLAGE_W)};top:${pct(y, VILLAGE_H)};z-index:${zAt(plotBase(y))}" data-act="villagePlot" data-arg="${r}" aria-label="${label}">
+      ${art ? `<img class="v-nest" src="art/${art}.webp" alt="" draggable="false">` : ""}</button><span class="v-name${built ? "" : " empty"}${S.selPlot === r ? " on" : ""}" aria-hidden="true" style="left:${pct(x, VILLAGE_W)};top:${pct(y + 66, VILLAGE_H)}">${label}</span>`;
   }).join("");
-  const decor = S.placed.slice(0, DECOR_SLOTS.length).map((d, i) => artFor("decor-" + d) ? `<img class="v-decor" src="art/decor-${d}.webp" alt="${esc(decorName(d))}" title="${esc(decorName(d))}" style="left:${pct(DECOR_SLOTS[i][0], VILLAGE_W)};top:${pct(DECOR_SLOTS[i][1], VILLAGE_H)}" draggable="false">` : "").join("");
-  return `<div class="village" id="village" role="region" aria-label="Your village"><div class="v-board" style="aspect-ratio:${VILLAGE_W} / ${VILLAGE_H}"><img class="v-bg" src="art/village-panorama.webp" alt="" draggable="false">${decor}${plots}</div></div>`;
+  const decor = S.placed.slice(0, DECOR_SLOTS.length).map((d, i) => artFor("decor-" + d) ? `<img class="v-decor" src="art/decor-${d}.webp" alt="${esc(decorName(d))}" title="${esc(decorName(d))}" style="left:${pct(DECOR_SLOTS[i][0], VILLAGE_W)};top:${pct(DECOR_SLOTS[i][1], VILLAGE_H)};z-index:${zAt(DECOR_SLOTS[i][1])}" draggable="false">` : "").join("");
+  return `<div class="village" id="village" role="region" aria-label="Your village"><div class="v-board" style="aspect-ratio:${VILLAGE_W} / ${VILLAGE_H}"><img class="v-bg" src="art/village-bare.webp" alt="" draggable="false">${treeHtml()}${decor}${plots}${folkHtml(villageFolk())}</div></div>`;
 }
-ACT.village = () => { campVillage = true; campSheet = null; render(); const v = $("#village"); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; };
+/* ---------- the tree in the middle, drawn at the size it has grown to ----------
+   Art: village-tree-1..5 if it exists (one per stage), else the sapling and the great tree at smaller sizes. */
+const TREE_H = [150, 300, 470, 660, 861, 861];
+function treeHtml() {
+  const t = villageTree(), i = t.i, own = artFor("village-tree-" + t.n), h = TREE_H[i] + (TREE_H[i + 1] - TREE_H[i]) * 0.45 * t.pct;
+  const art = own || (i < 2 ? "village-sapling" : "village-tree");
+  return `<button class="v-tree" style="left:${(1545 / VILLAGE_W * 100).toFixed(2)}%;top:${(903 / VILLAGE_H * 100).toFixed(2)}%;height:${(h / VILLAGE_H * 100).toFixed(2)}%;z-index:${zAt(903)}" data-act="campSheet" data-arg="tree" aria-label="${esc(t.name)}"><img src="art/${art}.webp" alt="" draggable="false"></button>`;
+}
+ACT.openPlot = (r) => { if (!openPlot(r)) return; campSheet = "spirits"; S.selPlot = r; render(); toast(msg("village.plot_opened", { building: R(r).building })); };
+ACT.village = () => {
+  const t = treeStage(), grew = S.treeSeen && t.n > S.treeSeen; if (S.treeSeen !== t.n) { S.treeSeen = t.n; persist(); }
+  campVillage = true; campSheet = null; render(); villageLook();
+  if (grew) { const v = $("#village"), el = $(".v-tree"); v.scrollLeft = (1545 / VILLAGE_W) * v.scrollWidth - v.clientWidth / 2; if (!REDUCE) el.classList.add("grew"); toast(msg("village.tree_grew", { tree: t.name }), 6000); }
+};
+// start at the home nearest the middle, so a young village doesn't open on empty plots
+function villageLook() {
+  const v = $("#village"); if (!v) return;
+  const mid = VILLAGE_W / 2, homes = REALM_IDS().filter((r) => PLOTS[r] && villageOpen(r)).map((r) => PLOTS[r].x).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
+  v.scrollLeft = ((homes.length ? homes[0] : mid) / VILLAGE_W) * v.scrollWidth - v.clientWidth / 2;
+}
+function villageLine() {
+  const n = villageFolk().length, free = villageFree();
+  if (free) return msg(free === 1 ? "village.room_one" : "village.room", { count: free });
+  return n ? msg(n === 1 ? "village.one" : "village.count", { count: n }) : msg("village.empty");
+}
 ACT.campBack = () => { campVillage = false; campSheet = null; render(); };
-ACT.villagePlot = (r) => { campSheet = "spirits"; S.selPlot = r; render(); };
+// touch has no mouse-over: the first tap selects a building and shows its name, a second tap opens it
+const byTouch = (ev) => (ev && ev.pointerType ? ev.pointerType === "touch" : matchMedia("(hover: none)").matches);
+document.addEventListener("click", (ev) => { const p = ev.target.closest(".v-plot, .v-lot"); for (const n of $$(".v-name.on")) if (n !== p?.nextElementSibling) n.classList.remove("on"); });
+ACT.villagePlot = (r, el, ev) => {
+  const name = el && !el.classList.contains("v-folk") && el.nextElementSibling?.classList.contains("v-name") && ev && ev.detail !== 0 && byTouch(ev) ? el.nextElementSibling : null;
+  if (name && !name.classList.contains("on")) { name.classList.add("on"); return; }
+  campSheet = "spirits"; S.selPlot = r; render(); };
 
 /* Sebastian's camp layers (941×1672 space, cropped; x y w h). Back to front: tent, flames, logs, egg + glow, bear body, head (blink swaps the whole head). */
 const CL = { tent: [412, 483, 529, 614], flames: [364, 787, 254, 356], logs: [287, 1092, 405, 166], egg: [675, 968, 221, 257], glow: [679, 921, 220, 231], body: [8, 889, 366, 323], head: [36, 722, 361, 294] };
@@ -129,6 +162,11 @@ function campSheetHtml(kind) {
       <p class="muted small">${cs.next ? esc(msg("day.camp_next", { left: Math.max(0, cs.next.at - cs.tot), next: cs.next.name })) + (cs.next.guardians ? ` Needs ${cs.next.guardians} guardians living here (${cs.g} now).` : "") : "Your village is whole. Keep it lit."}</p>
       <button class="gold wide" data-act="campSheet" data-arg="spirits">Spirits and nests</button>` };
   }
+  if (kind === "tree") {
+    const t = treeStage(), left = t.next ? Math.max(0, t.next.at - t.tot) : 0;
+    return { title: t.name, body: `<p>${esc(msg("village.tree_about"))}</p><div class="stages">${t.all.map((s, k) => `<div class="stage ${k <= t.i ? "on" : ""}"><i></i><div>${esc(s.name)}<br><small>${s.plots} plots</small></div></div>`).join("")}</div>
+      ${t.next ? `<div style="margin:12px 0 4px">${bar(t.pct * 100)}</div><p class="muted small">${esc(left ? msg("village.tree_next", { left, next: t.next.name, more: t.next.plots - t.plots }) : "")}${t.next.guardians && t.g < t.next.guardians ? ` Needs ${t.next.guardians} guardians living here (${t.g} now).` : ""}</p>` : `<p class="muted small">${esc(msg("village.tree_full"))}</p>`}` };
+  }
   if (kind === "spirits") return { title: "Spirits and nests", body: `<div class="sheet-panel">${S.selPlot ? plotPanel(S.selPlot) : heartPanel()}</div>` };
   if (kind === "energy") {
     const e = energyToday();
@@ -150,8 +188,8 @@ function renderCamp() {
     ${banner ? `<div class="camp-banner">${banner}</div>` : ""}
     <div class="camp-hint" id="campHint" ${campMotion() && !S.seenCampHint ? "" : "hidden"}>Drag to explore Camp</div>
     ${campVillage ? villageHtml() : ""}
-    ${campVillage ? `<footer class="camp-foot v-foot"><h1>${esc(campStage().name)}</h1><p>Tap a plot to build, upgrade or visit its guardian.</p><div class="foot-row"><button class="gold" data-act="campBack">Back to the fire</button></div></footer>` : `<footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
-      <div class="foot-row"><button class="gold" data-act="${m.act}" data-arg="${m.arg}">${esc(m.btn)}</button><button class="look" data-act="village" aria-label="Walk to the village">${ICON.house}Village</button><button class="look" data-act="campSheet" data-arg="stars" aria-label="Look up at the stars">${ICON.star}</button></div></footer>`}
+    ${campVillage ? `<footer class="camp-foot v-foot"><div class="v-words"><h1>${esc(villageTree().name)}</h1><p>${esc(villageLine())}</p></div><div class="foot-row"><button class="gold" data-act="campBack">Back to the fire</button></div></footer>` : `<footer class="camp-foot"><h1>${esc(greeting())}</h1><p id="campMsg">${esc(m.text)}</p>
+      <div class="foot-row"><button class="gold" data-act="${m.act}" data-arg="${m.arg}">${esc(m.btn)}</button><button class="look" data-act="village" aria-label="Walk to the village">${ICON.house}Village${S.treeSeen && treeStage().n > S.treeSeen ? `<i class="grew-dot" title="The tree has grown"></i>` : ""}</button><button class="look" data-act="campSheet" data-arg="stars" aria-label="Look up at the stars">${ICON.star}</button></div></footer>`}
     ${sheet ? `<div class="camp-scrim" data-act="campClose"></div><section class="camp-sheet" role="dialog" aria-modal="true" aria-labelledby="campSheetTitle"><button class="sheet-x" data-act="campClose" aria-label="Close">×</button><h2 id="campSheetTitle">${esc(sheet.title)}</h2><div class="sheet-body">${sheet.body}</div></section>` : ""}
   </div>`;
 }

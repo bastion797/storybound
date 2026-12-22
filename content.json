@@ -2217,6 +2217,13 @@
     "quests": 8
    }
   ],
+  "tree": [
+   {"n": 1, "name": "Sprout", "at": 0, "plots": 3},
+   {"n": 2, "name": "Sapling", "at": 300, "plots": 5},
+   {"n": 3, "name": "Young tree", "at": 800, "plots": 7},
+   {"n": 4, "name": "The Hearth-Tree", "at": 1500, "plots": 9},
+   {"n": 5, "name": "The great Hearth-Tree", "at": 3000, "guardians": 3, "plots": 11}
+  ],
   "camp": [
    {
     "id": "campfire",

@@ -129,6 +129,29 @@ function stepUndo(jid) {
   undoEntry(s.entry); s.entry = null; s.day = null; persist();
 }
 
+/* ---------- the village tree: it grows with your progress, and each growth makes room for more plots ----------
+   You start with the plots of your focus realms. When the tree grows you choose which new plot to open, one at a time. */
+function treeStage() {
+  const all = CF().tree || [{ n: 1, name: "Sprout", at: 0, plots: 11 }], tot = sum(REALM_IDS(), (r) => lifetimeEssence(r));
+  const g = Object.keys(S.guardians).filter((r) => guardianStage(r).n >= 2).length;
+  let i = 0; all.forEach((s, k) => { if (tot >= s.at && g >= (s.guardians || 0)) i = k; });
+  const next = all[i + 1] || null;
+  return { ...all[i], i, tot, g, all, next, pct: next ? clamp((tot - all[i].at) / (next.at - all[i].at), 0, 1) : 1 };
+}
+function openPlots() { // built nests always stay; then the plots you chose; then your focus realms, while there is room
+  const on = chosenRealms(), built = on.filter((r) => S.nests[r]);
+  const more = [...new Set([...(S.plots || []), ...(S.profile.focus || [])])].filter((r) => on.includes(r) && !S.nests[r]);
+  return [...built, ...more.slice(0, Math.max(0, treeStage().plots - built.length))];
+}
+const plotOpen = (r) => openPlots().includes(r);
+const plotsFree = () => { const n = openPlots().length; return Math.max(0, Math.min(treeStage().plots, chosenRealms().length) - n); };
+function openPlot(r) {
+  if (!S.realms[r] || plotOpen(r) || plotsFree() < 1) return false;
+  S.plots = [...openPlots().filter((x) => !S.nests[x]), r]; // keep what is open now, even if the focus changes later
+  S.plotDay = { ...(S.plotDay || {}), [r]: clock.today() }; persist(); return true;
+}
+const newPlots = () => Object.keys(S.plotDay || {}).filter((r) => plotOpen(r) && dayDiff(S.plotDay[r], clock.today()) < 14);
+
 /* ---------- the camp grows into a village ---------- */
 function campStage() {
   const stages = CF().camp || [{ id: "campfire", name: "Campfire", at: 0 }];

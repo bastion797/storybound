@@ -6,7 +6,7 @@
    log plus a little state. Content (numbers, names, lines) lives in
    content.json / messages.json / quiz.json / research.json.
    ===================================================================== */
-const VERSION = "2.0 preview 6.0";
+const VERSION = "2.0 preview 6.3";
 const KEY = "liferpg.v10";
 let C = {}, MSG = {}, QUIZ = {}, RES = { entries: [] }, LOAD_ERR = [];
 let S = null;
@@ -133,6 +133,7 @@ function defaultState() {
     energyByDay: {}, sugDone: {}, snoozed: {}, unlocks: {}, tab: "home", sub: null,
     checkins: {}, reflectionsSeen: {}, top3: {},
     clockOffset: 0, escapeUntil: 0, nightLockOff: false, chapterRun: null,
+    plots: [], plotDay: {}, treeSeen: 0,
     plans: {}, journeys: [], selJourney: null, opens: {}, gathers: [], lsLink: { done: {}, heard: 0 },
   };
 }
@@ -332,7 +333,7 @@ const STAGES = () => C.stages || [{ n: 1, name: "Egg", at: 0 }];
 const stageFor = (es) => { let s = STAGES()[0]; for (const st of STAGES()) if (es >= st.at) s = st; return s; };
 const nextStageFor = (es) => STAGES().find((st) => st.at > es) || null;
 const nestCost = () => (Object.keys(S.nests).length === 0 ? C.nests.first : C.nests.later);
-const canBuild = (r) => S.realms[r] && !S.nests[r] && lifetimeEssence(r) >= nestCost();
+const canBuild = (r) => S.realms[r] && !S.nests[r] && plotOpen(r) && lifetimeEssence(r) >= nestCost();
 const guardianEssence = (r) => { const g = S.guardians[r]; return g ? (C.eggHeadStart || 10) + realmEssence(r, g.arrivedAt) + (g.bonus || 0) : 0; };
 const guardianStage = (r) => stageFor(guardianEssence(r));
 const waitingEgg = () => Object.keys(S.guardians).find((r) => guardianStage(r).n === 1) || null;
